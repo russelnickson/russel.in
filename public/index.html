@@ -3,27 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Russel Nickson | AI Solution Architect</title>
-<meta name="description" content="Russel Nickson, AI solution architect. A lab of live LLM applications is on its way.">
+<title>Russel Nickson | AI Solution Architect, Financial Services</title>
+<meta name="description" content="Russel Nickson, AI Solution Architect for financial services. Talk to my AI twin, see my selected work, or book 30 minutes with me.">
+<meta property="og:title" content="Russel Nickson | AI Solution Architect">
+<meta property="og:description" content="Governed, commercially viable AI for financial services. Ask my AI twin anything about my work.">
+<meta property="og:url" content="https://russel.in">
 <style>
-  :root{color-scheme:light dark;--ink:#1F3350;--acc:#2E5A88;--mute:#5F6B7A}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#2B323B}
-  @media (prefers-color-scheme:dark){body{background:#0f1520;color:#d8dee8}:root{--ink:#e6ecf5;--acc:#7fb0e6;--mute:#9aa6b6}}
-  main{max-width:36rem;padding:2rem}
-  h1{margin:0;font-size:2.2rem;color:var(--ink)}
-  p.role{margin:.2rem 0 1.4rem;font-weight:600;color:var(--acc)}
-  p{margin:0 0 1rem}
-  .mute{color:var(--mute);font-size:.95rem}
-  a{color:var(--acc)}
+:root{color-scheme:light dark;--bg:#fff;--card:#f5f7fa;--line:#dde3ea;--ink:#1F3350;--txt:#2B323B;--acc:#2E5A88;--mute:#5F6B7A;--me:#2E5A88;--me-t:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#172030;--line:#253246;--ink:#e6ecf5;--txt:#d8dee8;--acc:#7fb0e6;--mute:#9aa6b6;--me:#2E5A88;--me-t:#fff}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:46rem;margin:0 auto;padding:2rem 1.2rem}
+h1{margin:0;font-size:2.1rem;color:var(--ink);line-height:1.2}
+h2{font-size:1.2rem;color:var(--ink);margin:2.4rem 0 .8rem}
+.role{margin:.2rem 0 .6rem;font-weight:600;color:var(--acc)}
+a{color:var(--acc)}
+.links{font-size:.95rem;color:var(--mute)}
+.chat{margin-top:1.6rem;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;height:min(70vh,560px)}
+.tag{font-size:.8rem;color:var(--mute);padding:.6rem 1rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:.5rem}
+.log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.m{max-width:88%;padding:.6rem .85rem;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}
+.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.me{background:var(--me);color:var(--me-t);align-self:flex-end}
+.sugs{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .6rem}
+.sugs button,.cta a{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--acc);border-radius:999px;padding:.3rem .75rem;cursor:pointer;text-decoration:none}
+.cta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+form{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line)}
+input{flex:1;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+form button{font:inherit;padding:.6rem 1rem;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+form button:disabled{opacity:.5}
+ul{padding-left:1.2rem}li{margin:.35rem 0}
+.small{font-size:.85rem;color:var(--mute)}
+footer{margin-top:3rem;font-size:.85rem;color:var(--mute)}
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
+<header>
   <h1>Russel Nickson</h1>
   <p class="role">AI Solution Architect, Financial Services</p>
-  <p>I focus on solving the hard part of enterprise AI, moving past demos into governed, commercially viable production systems.</p>
-  <p>A small lab of live LLM apps is being built here, in the open.</p>
-  <p class="mute"><a href="https://www.linkedin.com/in/russelnickson">LinkedIn</a> · <a href="https://github.com/russelnickson/russel.in">How it's built</a> · <a href="mailto:russel.nickson@gmail.com">Email</a></p>
+  <p>I focus on solving the hard part of enterprise AI, moving past demos into governed, commercially viable production systems. Based in Manchester, UK, with full right to work.</p>
+  <p class="links"><a id="book-top" href="mailto:russel.nickson@gmail.com?subject=30-minute%20call%20with%20Russel">Book 30 minutes</a> · <a href="https://www.linkedin.com/in/russelnickson">LinkedIn</a> · <a href="mailto:russel.nickson@gmail.com">Email</a> · <a href="https://github.com/russelnickson/russel.in">How this site is built</a></p>
+</header>
+
+<section class="chat" id="chat" aria-label="Chat with Russel's AI twin" hidden>
+  <div class="tag"><span>Russel's AI twin. Answers come from my approved profile; it can make mistakes.</span><span>MVP</span></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="sugs" id="sugs"></div>
+  <form id="f"><input id="q" maxlength="1000" autocomplete="off" placeholder="Ask me about my work, AI in financial services, or hiring me" aria-label="Your question"><button id="send">Send</button></form>
+</section>
+<p class="small" id="privacy" hidden>Questions are logged without your name or IP to improve the twin. Please don't share personal data.</p>
+
+<main>
+<h2>Selected work</h2>
+<ul>
+<li><strong>Got an outbound voice AI agent through financial services compliance.</strong> Automated evals and guardrails for script adherence, disclosures, hallucinations and handover. Across 50K enquiry calls it resolved 20% end to end, freed 25% of agent time and delivered 5% straight-through processing.</li>
+<li><strong>Cut launch time for new AI workflows from months to weeks.</strong> One reusable multi-agent RAG platform on AWS Bedrock with MCP. Five workflows run on it today.</li>
+<li><strong>Cut AI running costs by almost 90%.</strong> Rules plus an LLM fallback replaced an over-engineered pipeline for 10K+ SMS a day, taking the bill from about $6,750 to $750 a month.</li>
+<li><strong>Delivered ROI from month three.</strong> A phased Databricks, Delta Lake and Adobe CDP rollout. Conversion up 2%, wasted spend down 10%.</li>
+<li><strong>One trusted data feed for AI, quant models and fund managers.</strong> 10+ exchange, vendor and internal feeds unified on AWS. Data prep fell from hours to minutes.</li>
+</ul>
+
+<h2>Experience</h2>
+<ul>
+<li><strong>AI Solution Architect</strong>, Shriram Group, Capital Markets and Financial Services. 2022 to present.</li>
+<li><strong>Technical Product Manager</strong>, Pelsis Group (formerly Brandenburg), United Kingdom, IoT and Data Platforms. 2020 to 2022.</li>
+<li><strong>Technical Lead</strong>, Webdefy, eCommerce and CRM Platforms. 2012 to 2020. Includes the Visteon Phoenix developer portal, presented at CES 2017.</li>
+</ul>
+
+<h2>Education</h2>
+<ul>
+<li>PGPBM (MBA equivalent), IIM Tiruchirappalli. B.E. Computer Science and Engineering.</li>
+<li>In progress, 2027: CQF, Claude Certified Architect, AWS Solutions Architect Associate.</li>
+</ul>
 </main>
+
+<footer>Russel Nickson · Manchester, UK · <a href="https://www.linkedin.com/in/russelnickson">LinkedIn</a> · <a href="https://github.com/russelnickson">GitHub</a></footer>
+</div>
+
+<script>
+(() => {
+  const BOOK_URL = ""; // set to the Cal.com page once live
+  const EMAIL = "russel.nickson@gmail.com";
+  const bookHref = BOOK_URL || "mailto:" + EMAIL + "?subject=30-minute%20call%20with%20Russel";
+  document.getElementById("book-top").href = bookHref;
+
+  const chat = document.getElementById("chat"), log = document.getElementById("log"),
+        f = document.getElementById("f"), q = document.getElementById("q"),
+        send = document.getElementById("send"), sugs = document.getElementById("sugs");
+  chat.hidden = false; document.getElementById("privacy").hidden = false;
+
+  const history = [];
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+  function bubble(cls, text) {
+    const d = document.createElement("div");
+    d.className = "m " + cls; d.innerHTML = fmt(text);
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function handover(el) {
+    const c = document.createElement("div"); c.className = "cta";
+    c.innerHTML = '<a href="' + bookHref + '">Book 30 minutes</a><a href="mailto:' + EMAIL + '">Email Russel</a>';
+    el.appendChild(c);
+  }
+
+  bubble("bot", "Hi, I'm Russel's AI twin. I can talk you through my work in AI for financial services, how I'd approach your problem, or whether I'd fit your role. Who am I talking to?");
+  ["I'm hiring for an AI architect", "How do you get AI past compliance?", "How did you cut AI costs by 90%?", "Book a call with Russel"].forEach(t => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    b.onclick = () => { q.value = t; f.requestSubmit(); }; sugs.appendChild(b);
+  });
+
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = q.value.trim(); if (!text) return;
+    q.value = ""; sugs.hidden = true; send.disabled = true;
+    bubble("me", text); history.push({ role: "user", content: text });
+    const el = bubble("bot", "…"); let out = "";
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: history }) });
+      if (!r.ok || !r.body) throw new Error("unavailable");
+      const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read(); if (done) break;
+        buf += dec.decode(value, { stream: true });
+        const lines = buf.split("\n"); buf = lines.pop();
+        for (const line of lines) {
+          if (!line.startsWith("data:")) continue;
+          const data = line.slice(5).trim(); if (data === "[DONE]") continue;
+          try { const j = JSON.parse(data); if (j.response) { out += j.response; el.innerHTML = fmt(out.replace("[[HANDOVER]]", "").trim()); log.scrollTop = log.scrollHeight; } } catch {}
+        }
+      }
+      const wantsHandover = out.includes("[[HANDOVER]]");
+      out = out.replace("[[HANDOVER]]", "").trim() || "Sorry, I didn't catch that. Could you ask another way?";
+      el.innerHTML = fmt(out); history.push({ role: "assistant", content: out });
+      if (wantsHandover) handover(el);
+    } catch {
+      el.innerHTML = fmt("I'm resting for now (today's free AI allowance may be used up). You can still reach the real me:"); handover(el);
+      history.pop();
+    }
+    send.disabled = false; q.focus();
+  });
+})();
+</script>
 </body>
 </html>
