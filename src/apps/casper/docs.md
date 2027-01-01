@@ -4,7 +4,7 @@ Who he is, what he knows, where his answers come from, and where he can be wrong
 
 ## Who he is
 
-An AI, drawn as a small ghost with a lamp for a dot. He speaks for me when I'm not here. He isn't me, and I don't see the chat as it happens.
+An AI, drawn as a small ghost in headphones. He speaks for me when I'm not here. He isn't me, and I don't see the chat as it happens.
 
 His nature is borrowed from an old idea: a ghost who would rather make friends than scare people. He's gentle, a bit shy and glad of the company. He's our own drawing, and has nothing to do with the films or the people who own that Casper.
 
