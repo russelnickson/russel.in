@@ -1,0 +1,101 @@
+# Tinker Labs
+
+> Experiments in AI, architecture, and systems by Russel Nickson. Small, free web apps with no sign-up, at russel.in.
+
+## Apps
+
+- [Loan check](https://russel.in/loan/): See how much of your EMI has gone to interest, what’s left, and what you can do about it. [How it works](https://russel.in/docs/loan). [Help](https://russel.in/help/loan).
+- [Casper](https://russel.in/casper/): He keeps the lab lit at night and answers visitors by day. Ask him about anything here, and he’ll show you his sources. [How it works](https://russel.in/docs/casper). [Help](https://russel.in/help/casper).
+
+## The site
+
+- [Privacy](https://russel.in/docs/privacy): What you type is yours. Here is where it goes, and where it never does.
+- [How it’s built](https://russel.in/docs/architecture): Plain HTML, CSS and JavaScript. One small database holds feedback, a count of tagged links, and Casper’s notes.
+- [Decisions](https://russel.in/docs/decisions): What was chosen and why, newest last.
+- [Source code](https://github.com/russelnickson/russel.in)
+
+## Help with Loan check
+
+### Why doesn’t it match my bank?
+
+Most likely the rate changed since you took the loan, and Loan check assumed it didn’t. Open "I know my exact EMI and balance" and put in the numbers from your bank’s app or statement. If it’s still off, your bank’s statement is the one that counts.
+
+### Which loans does it work for?
+
+Any loan with a monthly EMI where interest is charged on what you still owe: home, car or personal. It won’t match a loan sold at a "flat rate", where interest is charged on the full amount for the whole term.
+
+### Who can see my loan numbers?
+
+Nobody. They stay in your browser, on your device. They leave it only if you share the report or its link, have it emailed, or add it to a message to Russel. "Clear them" on the Loan check page removes them.
+
+### What happens to my email address?
+
+It’s used once, to send you the report. It isn’t saved, and you’re not added to a list. Resend, the service that delivers the email, keeps a copy for 30 days. You can use your own email app instead.
+
+### My email didn’t arrive. What now?
+
+Give it a few minutes and look in spam. Check the address for a typo and send it again. Each address can get three different reports in 24 hours.
+
+### How do I save the report as a PDF?
+
+Tap "Get the PDF". On a phone, your share menu opens with the file, so you can send it on WhatsApp or save it. On a computer, it goes to your downloads. It’s always one A4 page, and it’s made on your device.
+
+### How do I send the PDF on WhatsApp?
+
+On a phone, tap "Share via WhatsApp", pick WhatsApp in the menu, then choose who gets it. Some phones drop the message and send only the PDF. On a computer, the message has a link that opens your report with your numbers in it. To send the PDF from there, get it first and attach it in WhatsApp.
+
+### Can I save or share my numbers as a link?
+
+Yes. Tap "Copy a link with my numbers". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn’t replace the numbers saved on that device unless something is changed.
+
+### What happens to my rating?
+
+Russel reads it to decide what to fix or build next. It’s saved with the day and the app’s name, and nothing about you or your loan. It’s deleted after a year. There’s no way to write back to a rating, so send a message if you’d like an answer.
+
+## Help with Casper
+
+### Am I talking to Russel?
+
+No. Casper is an AI who speaks for Russel. To reach the person, use "Message Russel".
+
+### Can Russel read my chat with Casper?
+
+No. What you type isn’t saved or logged here. Your question goes to Cloudflare to be answered. The chat stays in your browser tab until you close it or tap "Start again".
+
+### What are the small numbers in his answers?
+
+They show where that part came from. The list under the answer has each source, so you can check it yourself.
+
+### Why does Casper say he’s resting?
+
+He runs on a free daily allowance. When that’s used up, he rests until midnight UTC, which is 5.30 in the morning in India. Everything else on the site still works.
+
+### Casper said something wrong. What should I do?
+
+Trust the source over Casper, and say so, so his notes can be fixed. Message Russel, or report it on GitHub.
+
+### Can Casper work out my EMI?
+
+He can explain how an EMI works. For your own numbers, use Loan check. AI is bad at sums.
+
+### Is this the Casper from the films?
+
+No. He’s our own small ghost. They share a name and a soft spot for people.
+
+## Help
+
+### Do I need an account?
+
+No. There’s nothing to sign up for, and nothing to pay.
+
+### What happens to what I type?
+
+It depends on the app, and each one says so on its page. Loan check keeps your numbers on your device. Casper sends your question to Cloudflare to be answered, and it isn’t kept. The privacy page has the details.
+
+### Is this financial advice?
+
+No. It’s a way to see your own numbers clearly. Please check with your bank before you change anything on your loan.
+
+### Can I ask for an app?
+
+Yes. Send the question you’re trying to answer, not the app you imagine. Good questions are where these start.

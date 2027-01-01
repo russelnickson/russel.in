@@ -15,6 +15,7 @@ Update this in every pull request.
 - 1 January 2027: the new look, step 2. Casper's chat panel redrawn: night colours, one box, stop, next questions, a drawer on phones that makes room for the keyboard.
 - 1 January 2027: the new look, step 3. The email and picture screens share one drawer (`drawer` in `src/casper.js`), and the PDF and email show Casper.
 - 1 January 2027: the new look, step 4. Every page opens in the studio, Casper's page is the live studio, and the words no longer say "I".
+- 1 January 2027: the new look, step 5. Page load, search, AI answers, sharing pictures, and checks for all of them.
 
 ## Next
 

@@ -23,7 +23,7 @@ else {
       if (i === 3) wrong.push(`${path} is wrong (${r.status})`);
     }
   };
-  await Promise.all([["/", "Built so far"], ["/find.json", "{"], ["/api/email", '"ok":'], ["/api/console", '"in":false'], ["/api/from", '"ok":true'], ["/api/feedback", '"ok":true'],
+  await Promise.all([["/", "Built so far"], ["/find.json", "{"], ["/llms.txt", "## Apps"], ["/sitemap.xml", "<loc>"], ["/robots.txt", "Sitemap:"], ["/api/email", '"ok":'], ["/api/console", '"in":false'], ["/api/from", '"ok":true'], ["/api/feedback", '"ok":true'],
     ...apps.flatMap((a) => [[`/${a.slug}/`, a.live], ...["docs", "help", "dev"].map((k) => [`/${k}/${a.slug}`, a.name]), ...(a.api ? [[a.api, '"ok":true']] : [])])].map((s) => see(...s)));
 }
 console.log(wrong.join("\n") || `All well: ${apps.length} apps.`);

@@ -4,6 +4,8 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
+- Casper has his own picture when his page is shared, and the site has a proper icon on a phone's home screen.
+- The studio stays a picture on slow connections.
 - Every page opens in the lab at night now, with Casper by the window. Press him to ask something.
 - Casper's page is the studio itself.
 - The words on every page were rewritten.
