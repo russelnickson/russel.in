@@ -1,5 +1,5 @@
 // The studio on the home page and on Casper's. The words and a still picture come first; the live room (room/room.js, built with
-// three.js) is fetched afterwards, and only where it can run. With reduced motion, a data saver, or no WebGL, the lit picture stays.
+// three.js) is fetched afterwards, and only where it can run. With reduced motion, a data saver, a slow connection, or no WebGL, the lit picture stays.
 const set = document.querySelector(".set"), hero = set.parentElement, ask = hero.querySelector(".askc");
 const calm = matchMedia("(prefers-reduced-motion:reduce)"), narrow = () => innerWidth <= 820;
 const still = () => { set.classList.remove("live"); set.classList.add("still"); const i = set.querySelector(".lit img"); if (!i.src) { i.previousElementSibling.srcset = "/room/phone-lit.webp"; i.src = "/room/wide-lit.webp"; } };
@@ -24,5 +24,5 @@ async function live() {
   canvas.addEventListener("webglcontextlost", () => { R.play(false); still(); });
   go();
 }
-if (calm.matches || navigator.connection?.saveData || !can()) still();
+if (calm.matches || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || !can()) still();
 else { const start = () => live().catch(still); document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); }

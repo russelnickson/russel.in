@@ -31,8 +31,15 @@ const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app=
 // What Casper offers on a page that isn’t about one app.
 const ASKS = ["What has Russel built so far?", "Big EMI or small EMI?", "Is my phone listening to me?"];
 
+// What a page is, in the form search engines and AI answers read (schema.org). It only ever repeats what the page says.
+const BY = { "@type": "Person", name: "Russel Nickson" };
+const facts = (o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replaceAll("<", "\\u003c")}</script>\n`;
+const trail = (...steps) => facts({ "@type": "BreadcrumbList", itemListElement: steps.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site.url}${path}` })) });
+// Pages for people who build, kept out of search engines: they'd compete with the pages a visitor is looking for.
+const quiet = (path) => path.startsWith("/dev") || site.quiet.includes(path);
+
 // Tells search engines the name to show for the site. They read it from the home page only.
-const NAMED = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel Nickson`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: { "@type": "Person", name: "Russel Nickson" } })}</script>\n`;
+const NAMED = facts({ "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel Nickson`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: BY });
 
 // Every page but the home page opens in the same dark room, then turns to paper for reading. His light is part of the picture.
 const opening = (title, lead, before = "") => `<div class="open ct" data-theme="night"><div class="set" aria-hidden="true"></div><div class="w">${before}<h1 class="ct-display">${title}</h1><p class="ct-lead">${lead}</p></div></div>`;
@@ -40,13 +47,13 @@ const opening = (title, lead, before = "") => `<div class="open ct" data-theme="
 const STUDIO = `<div class="set" role="img" aria-label="A dark studio at night: a desk with two screens, a chair left turned, and a city outside the window. Casper, a small ghost in headphones, floats by and lights the room."><picture class="dark"><source media="(max-width:820px)" srcset="/room/phone-dark.webp"><img src="/room/wide-dark.webp" fetchpriority="high" alt=""></picture><picture class="lit"><source media="(max-width:820px)"><img alt=""></picture><canvas aria-hidden="true"></canvas></div>`;
 
 const pages = [];
-function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes" }, body, asks = ASKS) {
+function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes", alt = `${site.name}: a dark studio at night, lit by Casper, a small ghost in headphones.`, know = "" }, body, asks = ASKS) {
   const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
   const html = `<!DOCTYPE html>
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(description)}">${index === "no" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">`}
-<meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${path}"><meta property="og:image" content="${site.url}${image}"><meta name="twitter:card" content="summary_large_image">
-${path === "/" ? NAMED : ""}<meta name="theme-color" content="#07090e"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">${index === "no" || quiet(path) ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">`}
+<meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${path}"><meta property="og:locale" content="en_GB"><meta property="og:image" content="${site.url}${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta name="twitter:card" content="summary_large_image">
+${path === "/" ? NAMED : ""}${know}<meta name="theme-color" content="#07090e"><link rel="icon" href="/mark.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest">${body.includes('class="open') || body.includes("{{open}}") ? '<link rel="preload" as="image" href="/room/band-phone.webp" media="(max-width:820px)" fetchpriority="high"><link rel="preload" as="image" href="/room/band.webp" media="(min-width:821px)" fetchpriority="high">' : ""}<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
 <body class="ct" data-theme="${theme}"${dock === "no" ? ' data-casper="no"' : ""} data-asks="${esc(JSON.stringify(asks))}"><a class="skip" href="#main">Skip to the page</a>
 <div class="w site-head"><header class="ct-header" data-theme="night"><a href="/" aria-label="${site.name}, home">${svg("word-tinker")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
 <div id="main">${fill(body).trim()}</div>
@@ -60,7 +67,7 @@ ${path === "/" ? NAMED : ""}<meta name="theme-color" content="#07090e"><link rel
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
-for (const f of ["mark.svg", "og.jpg", "og-loan.png", "mail.jpg", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
+for (const f of ["mark.svg", "og.jpg", "og-loan.png", "og-casper.jpg", "icon-180.png", "icon-512.png", "mail.jpg", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
 for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "studio.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 // The 3D studio: the bundle and its still pictures (scripts/room.mjs).
 mkdirSync(`${OUT}/room`);
@@ -86,6 +93,9 @@ const SOURCE = ["index.html", "card.html", "app.json", "voice.md", "notes.json",
 
 const rows = (list) => `<ul class="rows">${list.map(([href, name, line]) => `<li><a href="${href}"><b>${esc(name)}</b><span>${esc(line)}</span></a></li>`).join("")}</ul>`;
 const qa = (rest) => sections(rest).map(([q, a]) => `<details><summary>${esc(q)}</summary><div id="${id(q)}">${html(a)}</div></details>`).join("");
+const words = (md) => curl(plain(md.replace(/^- /gm, "")));
+const faq = (rest) => facts({ "@type": "FAQPage", mainEntity: sections(rest).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: words(a) } })) });
+const article = (d, path) => facts({ "@type": "TechArticle", headline: d.title, description: d.lead, url: `${site.url}${path}`, inLanguage: "en-GB", author: BY, isPartOf: { "@type": "WebSite", name: site.name, url: `${site.url}/` } });
 const github = (file) => `<p class="end"><a class="ct-link lk" href="${site.repo}/blob/main/${file}">See this page on GitHub</a></p>`;
 const tabs = (a, on) => `<nav class="tabs" aria-label="${esc(a.name)}"><a href="/${a.slug}/">Open ${esc(a.name)}</a>${[["docs", "How it works"], ["help", "Help"], ["dev", "Dev"]].map(([k, n]) => `<a href="/${k}/${a.slug}"${k === on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`;
 const askMe = (text) => `<h2 class="ct-heading">Still stuck?</h2><p class="ct-lead">Say what you were trying to do, and what looked wrong. It opens WhatsApp, so Russel will see your number.</p><div class="pair"><a class="ct-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${svg("whatsapp")}Message Russel</a><a class="ct-btn quiet" href="${site.repo}/issues">Report a bug on GitHub</a></div>`;
@@ -93,12 +103,15 @@ const find = `<div class="find" hidden><label for="find">Find something</label><
 
 for (const a of apps) {
   const { meta, body } = parse(read(`src/apps/${a.slug}/index.html`, "utf8"));
+  meta.know = facts({ "@type": "WebApplication", name: a.name, url: `${site.url}/${a.slug}/`, description: meta.description, applicationCategory: a.category, operatingSystem: "Any", browserRequirements: "Needs JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" }, inLanguage: "en-GB", image: `${site.url}${meta.image || "/og.jpg"}`, author: BY }) + trail([site.name, "/"], [a.name, `/${a.slug}/`]);
   page(`/${a.slug}/`, meta, body.replace("{{feedback}}", () => rate(a)), a.asks);
   for (const f of readdirSync(`src/apps/${a.slug}`)) if (!SOURCE.includes(f)) cpSync(`src/apps/${a.slug}/${f}`, `${OUT}/${a.slug}/${f}`);
   for (const k of ["docs", "help", "dev"]) {
     const d = a[k];
     const inside = k === "help" ? qa(d.rest) + askMe(`Hi Russel, I have a question about ${a.name}.`) : `<div class="md">${html(d.rest)}</div>${github(d.file)}`;
-    page(`/${k}/${a.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main>${opening(esc(d.title), esc(d.lead), tabs(a, k))}<div class="w page${k === "help" ? " qa" : ""}">${inside}</div></main>`, a.asks);
+    const path = `/${k}/${a.slug}`, app = { image: read(`src/apps/${a.slug}/index.html`, "utf8").match(/^image: (.+)$/m)?.[1], alt: read(`src/apps/${a.slug}/index.html`, "utf8").match(/^alt: (.+)$/m)?.[1] };
+    const know = trail([site.name, "/"], [a.name, `/${a.slug}/`], [d.title, path]) + (k === "help" ? faq(d.rest) : k === "docs" ? article(d, path) : "");
+    page(path, { title: `${d.title}, ${site.name}`, description: d.lead, know, ...app }, `<main>${opening(esc(d.title), esc(d.lead), tabs(a, k))}<div class="w page${k === "help" ? " qa" : ""}">${inside}</div></main>`, a.asks);
   }
 }
 
@@ -107,12 +120,14 @@ const docs = site.docs.map((slug) => ({ slug, ...md(`docs/${slug}.md`) }));
 // docs/data.md has one row for each app, from "data" in its app.json.
 const held = `| App | What it keeps | What leaves your device |\n| --- | --- | --- |\n${apps.map((a) => `| ${a.name} | ${a.data.keeps} | ${a.data.sends} |`).join("\n")}`;
 for (const d of docs) d.rest = d.rest.replace("<!-- apps -->", () => held);
-for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main>${opening(esc(d.title), esc(d.lead), '<p><a class="ct-link lk" href="/docs/">All docs</a></p>')}<div class="w page"><div class="md">${html(d.rest)}</div>${github(d.file)}</div></main>`);
+for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead, know: trail([site.name, "/"], ["Docs", "/docs/"], [d.title, `/docs/${d.slug}`]) + article(d, `/docs/${d.slug}`) }, `<main>${opening(esc(d.title), esc(d.lead), '<p><a class="ct-link lk" href="/docs/">All docs</a></p>')}<div class="w page"><div class="md">${html(d.rest)}</div>${github(d.file)}</div></main>`);
 const general = md("src/help.md");
 const hub = { find, apps: (k) => rows(apps.map((a) => [`/${k}/${a.slug}`, a.name, a[k].lead])), docs: rows(docs.map((d) => [`/docs/${d.slug}`, d.title, d.lead])), help: qa(general.rest), ask: askMe("Hi Russel, I have a question about something on russel.in.") };
 const shelf = `<ul class="shelf">${apps.map((a) => `<li><a href="/${a.slug}/"><div><h3 class="ct-heading">${esc(a.name)}</h3><p>${esc(a.line)}</p><span class="tap ct-link">Open it</span></div>${fill(read(`src/apps/${a.slug}/card.html`, "utf8").trim())}</a></li>`).join("")}</ul>`;
 for (const [file, path] of [["index", "/"], ["docs", "/docs/"], ["dev", "/dev"], ["help", "/help"], ["404", "/404"], ["console", "/console"]]) {
   const { meta, body } = parse(read(`src/pages/${file}.html`, "utf8"));
+  if (path === "/help") meta.know = faq(general.rest);
+  if (path === "/") meta.know = facts({ "@type": "ItemList", name: "Apps", itemListElement: apps.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name, url: `${site.url}/${a.slug}/` })) });
   page(path, meta, body.replace("{{shelf}}", () => shelf).replace("{{find}}", () => hub.find).replace(/\{\{apps (docs|help|dev)\}\}/, (_, k) => hub.apps(k)).replace("{{docs}}", () => hub.docs).replace("{{help}}", () => hub.help).replace("{{ask}}", () => hub.ask));
 }
 
@@ -145,7 +160,10 @@ writeFileSync("functions/lib/asks.js", `// Written by scripts/build.mjs from eac
 put("casper.js", read("src/casper.js", "utf8").replace('"{{casper}}"', () => JSON.stringify(svg("casper"))).replace('"{{send}}"', () => JSON.stringify(svg("send"))).replace('"{{pages}}"', () => JSON.stringify(pages)));
 
 put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+// The same pages in plain text, for AI tools that look for it (llmstxt.org). Nothing in it that isn't on a page.
+put("llms.txt", `# ${site.name}\n\n> ${site.line}. Small, free web apps with no sign-up, at ${site.url.split("//")[1]}.\n\n## Apps\n\n${apps.map((a) => `- [${a.name}](${site.url}/${a.slug}/): ${a.line} [How it works](${site.url}/docs/${a.slug}). [Help](${site.url}/help/${a.slug}).`).join("\n")}\n\n## The site\n\n${docs.filter((d) => !quiet(`/docs/${d.slug}`)).map((d) => `- [${d.title}](${site.url}/docs/${d.slug}): ${d.lead}`).join("\n")}\n- [Source code](${site.repo})\n${[...apps.map((a) => a.help), general].map((h) => `\n## ${h.title}\n\n${sections(h.rest).map(([q, a]) => `### ${q}\n\n${words(a)}`).join("\n\n")}\n`).join("")}`);
+put("site.webmanifest", JSON.stringify({ name: site.name, short_name: site.name, description: site.line, start_url: "/", display: "standalone", background_color: "#07090e", theme_color: "#07090e", icons: [180, 512].map((n) => ({ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: "image/png" })) }) + "\n");
+put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !quiet(p)).map((p) => `<url><loc>${site.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 
 // version.json names this exact build, so the live check can tell when it is the one being served.
 // Every script and stylesheet carries that name too. Browsers keep files for hours, and an old script on a new page breaks it.

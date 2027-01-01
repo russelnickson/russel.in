@@ -1,5 +1,5 @@
 // The studio on the home page and on Casper's. The words and a still picture come first; the live room (room/room.js, built with
-// three.js) is fetched afterwards, and only where it can run. With reduced motion, a data saver, or no WebGL, the lit picture stays.
+// three.js) is fetched afterwards, and only where it can run. With reduced motion, a data saver, a slow connection, or no WebGL, the lit picture stays.
 const set = document.querySelector(".set"), hero = set.parentElement, ask = hero.querySelector(".askc");
 const calm = matchMedia("(prefers-reduced-motion:reduce)"), narrow = () => innerWidth <= 820;
 const still = () => { set.classList.remove("live"); set.classList.add("still"); const i = set.querySelector(".lit img"); if (!i.src) { i.previousElementSibling.srcset = "/room/phone-lit.webp"; i.src = "/room/wide-lit.webp"; } };
@@ -9,7 +9,7 @@ const casper = (text = "") => { const q = document.getElementById("q"); if (!ask
 ask?.addEventListener("submit", (e) => { e.preventDefault(); const q = ask.elements.askc; casper(q.value.trim()); q.value = ""; });
 
 async function live() {
-  const { room } = await import("./room/room.js?v=085e31cc9f79"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
+  const { room } = await import("./room/room.js?v=069b31b6ace5"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
   set.classList.add("live"); set.classList.remove("still"); set.room = R;
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, inside = ([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1, free = (e) => !e.target.closest?.("a,button,input,textarea,label,dialog,.cs-dock,.log");
   // He drifts after the cursor, or towards a touch. Press him and his chat opens.
@@ -24,5 +24,5 @@ async function live() {
   canvas.addEventListener("webglcontextlost", () => { R.play(false); still(); });
   go();
 }
-if (calm.matches || navigator.connection?.saveData || !can()) still();
+if (calm.matches || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || !can()) still();
 else { const start = () => live().catch(still); document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); }

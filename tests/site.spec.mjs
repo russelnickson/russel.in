@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { test, expect, axe, overflow } from "./base.mjs";
 
-// Every page in the sitemap gets these checks, so a new app is covered from its first day.
-const paths = readFileSync("public/sitemap.xml", "utf8").match(/<loc>[^<]+/g).map((l) => new URL(l.slice(5)).pathname);
+// Every page gets these checks, in search engines or not, so a new app is covered from its first day.
+const paths = JSON.parse(readFileSync("functions/lib/asks.js", "utf8").match(/export const PAGES = (\[.*?\]);/)[1]);
 
 for (const path of [...paths, "/nowhere"])
   test(`${path} fits, reads well and is accessible`, async ({ page }) => {
