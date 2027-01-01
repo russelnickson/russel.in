@@ -1,6 +1,6 @@
 // Casper on the page: his moods, the chat, and the small one who floats in the corner of every page.
 // The chat is kept in this tab only (sessionStorage), so it's gone when the tab closes. The answer comes from functions/api/casper.js.
-const ART = "<svg class=\"cs\" viewBox=\"14 32 168 194\" aria-hidden=\"true\"><g class=\"cs-all\"><path class=\"cs-back\" d=\"M44 122C44 78 66 52 102 52S162 80 162 124V214C157 224 148 224 143 214C138 204 129 204 124 214C119 224 110 224 105 214C100 204 91 204 86 214C81 224 72 224 67 214C62 204 50 206 44 216Z\"/><path class=\"cs-body\" d=\"M38 120C38 76 60 50 97 50S156 76 156 120V208C151 218 142 218 137 208C132 198 123 198 118 208C113 218 104 218 99 208C94 198 85 198 80 208C75 218 66 218 61 208C56 198 46 198 38 210Z\"/><path class=\"cs-band\" d=\"M36 112C36 66 62 43 97 43S158 66 158 112\"/><path class=\"cs-ear\" d=\"M40 98H32C22 98 18 107 18 117S22 136 32 136H40Z\"/><path class=\"cs-ear\" d=\"M154 98H162C172 98 176 107 176 117S172 136 162 136H154Z\"/><path class=\"cs-pad\" d=\"M38 94H47V140H38ZM147 94H156V140H147Z\"/><g class=\"cs-look\"><g class=\"cs-eyes\"><circle cx=\"79\" cy=\"112\" r=\"6.500\"/><circle cx=\"115\" cy=\"112\" r=\"6.500\"/></g><path class=\"cs-glad\" d=\"M71 114C74 106 84 106 87 114M107 114C110 106 120 106 123 114\"/><path class=\"cs-brow\" d=\"M70 100L84 95M124 100L110 95\"/><path class=\"cs-blush\" d=\"M60 128a6 6 0 1012 0 6 6 0 10-12 0M122 128a6 6 0 1012 0 6 6 0 10-12 0\"/><path class=\"cs-smile\" d=\"M89 128C92 134 102 134 105 128\"/><path class=\"cs-oh\" d=\"M93 131a4 4 0 108 0 4 4 0 10-8 0\"/><path class=\"cs-sad\" d=\"M90 134C93 129 101 129 104 134\"/></g></g></svg>", PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/casper/","/docs/casper","/help/casper","/dev/casper","/docs/privacy","/docs/data","/docs/architecture","/docs/adding-an-app","/docs/operations","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];
+const ART = "<svg class=\"cs\" viewBox=\"14 32 168 194\" aria-hidden=\"true\"><g class=\"cs-all\"><path class=\"cs-back\" d=\"M44 122C44 78 66 52 102 52S162 80 162 124V211C162 224 143 224 143 211C143 202 129 202 129 211C129 224 110 224 110 211C110 202 96 202 96 211C96 224 77 224 77 211C77 202 63 202 63 211C63 224 44 224 44 211Z\"/><path class=\"cs-body\" d=\"M38 120C38 76 60 50 97 50S156 76 156 120V206C156 219 137 219 137 206C137 197 123 197 123 206C123 219 104 219 104 206C104 197 90 197 90 206C90 219 71 219 71 206C71 197 57 197 57 206C57 219 38 219 38 206Z\"/><path class=\"cs-band\" d=\"M36 112C36 66 62 43 97 43S158 66 158 112\"/><path class=\"cs-ear\" d=\"M40 98H32C22 98 18 107 18 117S22 136 32 136H40Z\"/><path class=\"cs-ear\" d=\"M154 98H162C172 98 176 107 176 117S172 136 162 136H154Z\"/><path class=\"cs-pad\" d=\"M38 94H47V140H38ZM147 94H156V140H147Z\"/><g class=\"cs-look\"><g class=\"cs-eyes\"><circle cx=\"79\" cy=\"112\" r=\"6.500\"/><circle cx=\"115\" cy=\"112\" r=\"6.500\"/></g><path class=\"cs-glad\" d=\"M71 114C74 106 84 106 87 114M107 114C110 106 120 106 123 114\"/><path class=\"cs-shut\" d=\"M72 111C75 116.500 83 116.500 86 111M108 111C111 116.500 119 116.500 122 111\"/><path class=\"cs-brow\" d=\"M70 100L84 95M124 100L110 95\"/><path class=\"cs-blush\" d=\"M60 128a6 6 0 1012 0 6 6 0 10-12 0M122 128a6 6 0 1012 0 6 6 0 10-12 0\"/><path class=\"cs-smile\" d=\"M89 128C92 134 102 134 105 128\"/><path class=\"cs-oh\" d=\"M93 131a4 4 0 108 0 4 4 0 10-8 0\"/><path class=\"cs-sad\" d=\"M90 134C93 129 101 129 104 134\"/></g></g></svg>", PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/casper/","/docs/casper","/help/casper","/dev/casper","/docs/privacy","/docs/data","/docs/architecture","/docs/adding-an-app","/docs/operations","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];
 const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
 const art = () => { const t = document.createElement("template"); t.innerHTML = ART; return t.content.firstElementChild; };
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -111,6 +111,11 @@ function dock() {
   panel.addEventListener("close", () => { side.classList.remove("open"); mood("idle"); btn.focus({ preventScroll: true }); });
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
   panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+  // One Casper at a time: while a bigger one is on the screen, the small one stays down. He also ducks while the page is moving, so he isn't in the way of reading.
+  const bigger = new Set(), eye = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) bigger[isIntersecting ? "add" : "delete"](target); side.classList.toggle("away", !!bigger.size); }, { threshold: .5 });
+  for (const c of document.querySelectorAll("#main .cs")) eye.observe(c);
+  let still;
+  addEventListener("scroll", () => { if (calm.matches) return; side.classList.add("duck"); clearTimeout(still); still = setTimeout(() => side.classList.remove("duck"), 350); }, { passive: true });
   // One hello, on the first page of a visit, if it's the home page. It leaves by itself.
   if (location.pathname === "/" && !box.get("ct-hi")) setTimeout(() => {
     if (panel.open) return;
@@ -120,5 +125,19 @@ function dock() {
 }
 export const hello = (h = new Date().getHours()) => h < 5 || h > 22 ? "You\u2019re up late. Me too, but I\u2019m a ghost. What\u2019s on your mind?" : h < 12 ? "Good morning. What are you trying to work out?" : h < 18 ? "Hello. What are you trying to work out?" : "Good evening. What are you trying to work out?";
 
+// ---- his card on the home page: someone asks, he thinks, he answers with a source. Once, when it's first seen.
+function scene(el) {
+  if (calm.matches) return;
+  const him = el.querySelector(".cs"), at = (n, m) => { el.dataset.at = n; him.dataset.mood = m; }, later = (ms, f) => setTimeout(f, ms);
+  el.dataset.at = 0;
+  const eye = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    eye.disconnect();
+    later(250, () => at(1, "listening")); later(950, () => at(1, "thinking")); later(2300, () => at(2, "happy")); later(4600, () => at(2, "idle"));
+  }, { threshold: .6 });
+  eye.observe(el);
+}
+
 if (document.body.dataset.casper !== "no") dock();
+document.querySelectorAll(".scene").forEach(scene);
 alive();

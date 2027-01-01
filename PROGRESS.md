@@ -10,7 +10,7 @@ Update this in every pull request.
 - 1 January 2027: the report as one branded A4 page, made on the device. The page and the WhatsApp message are shown before you take them. Feedback box on every app, saved in D1. Live the same day, with the AI twin. Cloudflare Web Analytics is on.
 - 1 January 2027: one-page PDF by email and WhatsApp, clear send screens, and a fix for empty boxes on phones. Then links that open Loan check with its numbers and ticks, and daily totals for tagged links (UTM).
 - 1 January 2027: the AI twin became Casper, with sources on his answers, a private console (notes, tests, his manner), a small one on every page, and a full tidy of the screens.
-- 1 January 2027: Curious Techi became Tinker Labs on every page, the PDF, the email, the sharing pictures and in what Casper says. Casper redrawn without the lamp or the circle. The home page tells search engines the name.
+- 1 January 2027: Curious Techi became Tinker Labs on every page, the PDF, the email, the sharing pictures and in what Casper says. Casper redrawn without the lamp or the circle, with a new home page card and a small one who peeks over the edge. Loan check shows the report once, with the actions beside it. The home page tells search engines the name.
 
 ## Next
 

@@ -19,7 +19,6 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `src/send.js` | "Email it to me", for any app |
 | `src/pdf.js`, `src/paper.js` | A one-page PDF in the site's look, for any app, and its preview. The email uses the same one |
 | `src/report-parts.js` | The font and drawings a report needs. Made by `scripts/report-parts.py` |
-| `src/bubble.js` | A WhatsApp message as it will look |
 | `src/feedback.js` | The feedback box, for any app |
 | `src/from.js` | Counts a visit from a tagged link, on every page |
 | `src/casper.js` | Casper on the page: his moods, the chat, and the small one in the corner |

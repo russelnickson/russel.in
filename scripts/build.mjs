@@ -56,7 +56,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
 for (const f of ["mark.svg", "og.png", "og-loan.png", "mail.png", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "bubble.js", "feedback.js", "from.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");

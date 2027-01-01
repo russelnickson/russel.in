@@ -5,10 +5,12 @@ What changed on russel.in, newest first.
 ## 1 January 2027
 
 - The site is now called Tinker Labs: experiments in AI, architecture, and systems by Russel. Same address, same apps, same look.
-- Casper lost his lamp and his circle. He floats freely now.
+- Casper lost his lamp and his circle. He peeks over the edge of the page, and ducks while you scroll.
+- Casper's card on the home page shows him answering a question.
+- Loan check shows your report once, with everything you can do with it beside it.
 - russel.in is now a shelf of small apps.
 - First app: Loan check. See how much of your EMI went to interest, what's left, and what you can do about it.
-- A one-page report you can save as a PDF, share via WhatsApp or have emailed to you. You see the page and the message before you take them.
+- A one-page report you can save as a PDF, share via WhatsApp or have emailed to you. You see the page before you take it.
 - Each app asks how clear things are now, and what would make it better.
 - Emailing a report shows clearly when it's sending, sent or didn't go.
 - The emailed report has the same look as the PDF, with the PDF attached.
@@ -19,7 +21,7 @@ What changed on russel.in, newest first.
 - Second app: the AI twin. Ask it about anything I've built, or how I'd think something through.
 - A page that says where every kind of data lives.
 - The AI twin is now Casper, a small kind ghost who floats on every page. He shows where each answer came from.
-- The two previews on Loan check line up, and every action has its icon.
+- Every action on Loan check has its icon.
 - Easier to use: Apps in the menu on a phone, wider sliders, and a clear sign on answers that open.
 - Visits are counted without cookies, by Cloudflare Web Analytics.
 - Every app now has its own docs, help and dev page, and there's a box to find things.

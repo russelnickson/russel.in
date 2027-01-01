@@ -111,6 +111,11 @@ function dock() {
   panel.addEventListener("close", () => { side.classList.remove("open"); mood("idle"); btn.focus({ preventScroll: true }); });
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
   panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
+  // One Casper at a time: while a bigger one is on the screen, the small one stays down. He also ducks while the page is moving, so he isn't in the way of reading.
+  const bigger = new Set(), eye = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) bigger[isIntersecting ? "add" : "delete"](target); side.classList.toggle("away", !!bigger.size); }, { threshold: .5 });
+  for (const c of document.querySelectorAll("#main .cs")) eye.observe(c);
+  let still;
+  addEventListener("scroll", () => { if (calm.matches) return; side.classList.add("duck"); clearTimeout(still); still = setTimeout(() => side.classList.remove("duck"), 350); }, { passive: true });
   // One hello, on the first page of a visit, if it's the home page. It leaves by itself.
   if (location.pathname === "/" && !box.get("ct-hi")) setTimeout(() => {
     if (panel.open) return;
@@ -120,5 +125,19 @@ function dock() {
 }
 export const hello = (h = new Date().getHours()) => h < 5 || h > 22 ? "You\u2019re up late. Me too, but I\u2019m a ghost. What\u2019s on your mind?" : h < 12 ? "Good morning. What are you trying to work out?" : h < 18 ? "Hello. What are you trying to work out?" : "Good evening. What are you trying to work out?";
 
+// ---- his card on the home page: someone asks, he thinks, he answers with a source. Once, when it's first seen.
+function scene(el) {
+  if (calm.matches) return;
+  const him = el.querySelector(".cs"), at = (n, m) => { el.dataset.at = n; him.dataset.mood = m; }, later = (ms, f) => setTimeout(f, ms);
+  el.dataset.at = 0;
+  const eye = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    eye.disconnect();
+    later(250, () => at(1, "listening")); later(950, () => at(1, "thinking")); later(2300, () => at(2, "happy")); later(4600, () => at(2, "idle"));
+  }, { threshold: .6 });
+  eye.observe(el);
+}
+
 if (document.body.dataset.casper !== "no") dock();
+document.querySelectorAll(".scene").forEach(scene);
 alive();

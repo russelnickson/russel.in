@@ -61,3 +61,14 @@ test("the old twin address leads to him", async ({ page }) => {
   await page.goto("/twin/");
   await expect(page).toHaveURL(/\/casper\/$/);
 });
+
+test("on the home page his card answers a question, and the small one stays down while it shows", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".scene").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(page.locator(".told-s")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".cs-dock")).toHaveClass(/away/);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator(".cs-dock")).not.toHaveClass(/away/);
+  await page.getByRole("button", { name: "Ask Casper" }).click();
+  await expect(page.getByRole("dialog", { name: "Casper" })).toBeVisible();
+});
