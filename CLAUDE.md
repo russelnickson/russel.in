@@ -4,7 +4,7 @@ Tinker Labs, "Experiments in AI, architecture, and systems by Russel Nickson": a
 
 ## Read first
 
-`docs/architecture.md`, `docs/adding-an-app.md`, `docs/operations.md`, `docs/decisions.md`, `PROGRESS.md`.
+`docs/sop.md` (the procedure: follow it step by step), `docs/architecture.md`, `docs/adding-an-app.md`, `docs/operations.md`, `docs/decisions.md`, `PROGRESS.md`.
 
 ## Rules
 

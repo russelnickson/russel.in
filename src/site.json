@@ -5,7 +5,7 @@
   "url": "https://russel.in",
   "repo": "https://github.com/russelnickson/russel.in",
   "whatsapp": "919150292101",
-  "quiet": ["/docs/data", "/docs/adding-an-app", "/docs/operations", "/docs/changelog"],
+  "quiet": ["/docs/sop", "/docs/data", "/docs/adding-an-app", "/docs/operations", "/docs/changelog"],
   "nav": [["Apps", "/#apps"], ["Docs", "/docs/"], ["Dev", "/dev"], ["Help", "/help"]],
-  "docs": ["privacy", "data", "architecture", "adding-an-app", "operations", "decisions", "changelog"]
+  "docs": ["privacy", "data", "architecture", "sop", "adding-an-app", "operations", "decisions", "changelog"]
 }

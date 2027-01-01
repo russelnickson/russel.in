@@ -28,11 +28,12 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `functions/lib/` | `casper.js` is Casper's rules and how he finds his notes. The build writes the others: what he was built knowing, which apps have a report to send, and what each feedback box offers |
 | `src/style.css` | One stylesheet: colours, type and every component |
 | `src/assets/` | Fonts, the wordmarks, Casper and the sharing pictures |
-| `src/room/` | The 3D studio on the home page: its source, the bundle made from it, and four still pictures |
+| `src/room/` | The 3D studio on the home page and Casper's: its source, the bundle made from it, and its still pictures. Two of them open every other page |
+| `src/studio.js` | Brings the studio to life, or leaves the picture where 3D would be slow |
 | `src/site.json` | Name, menu, WhatsApp number and the list of site docs |
 | `docs/` | The docs about the site itself. The same files you read on GitHub |
 | `wrangler.toml` | Cloudflare settings |
-| `scripts/` | Build, new app, local server, checks, live check and sharing pictures |
+| `scripts/` | Build, new app, local server, checks, live check, link check and sharing pictures |
 | `tests/` | One set for each app, and one for every page on a phone and a laptop |
 | `public/` | The built site. Never edit it by hand |
 
@@ -44,7 +45,7 @@ src/apps/loan/ ──> /loan/            the app
                    /help/loan        questions
                    /dev/loan         for developers
                    home, Docs, Dev and Help lists
-                   find box, sitemap, live check, Casper
+                   find box, sitemap, llms.txt, live check, Casper
 ```
 
 Every script and stylesheet address ends in the build's name, such as `?v=5d19633c213c`. So a browser can't run an old script on a new page.

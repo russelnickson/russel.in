@@ -10,6 +10,8 @@ How changes go live, how to undo one, what's watched, and what it costs.
 4. Merge only when the checks are green. Cloudflare serves `main` at russel.in, usually within a minute or two.
 5. The live check (`.github/workflows/live.yml`) waits until russel.in serves that exact version.
 
+The full procedure, from an idea to looking after it, is in [Step by step](sop.md).
+
 Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for Casper, the database and the sender's address. Previews have their own feedback database. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
 
 ## Connecting email
@@ -125,6 +127,8 @@ Then `npm run build`. CI refuses a studio whose bundle doesn't match its source.
 ## What's watched
 
 The live check also runs every morning. It opens the home page and every app, with its docs, help and dev pages. If one of them or the version is wrong, it opens one issue labelled `outage`, and closes it when the site is well again.
+
+Every Monday, `.github/workflows/links.yml` looks for pages on other sites that we point at and that have gone. If one has, it fails, and GitHub emails the owner. Put a new source in its place, or take the claim out.
 
 GitHub pauses scheduled checks in a public repository after 60 days with no activity. Switch it back on in the Actions tab.
 
