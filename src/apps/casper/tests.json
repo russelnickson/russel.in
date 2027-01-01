@@ -1,4 +1,5 @@
 [
+{"q":"What is Tinker Labs?","must":"russel","never":"design thinking, workshop, fine-tun"},
 {"q":"What have you built so far?","must":"loan check","never":""},
 {"q":"Why does so much of my EMI go to interest?","must":"interest","never":""},
 {"q":"I took 42 lakh at 8.6% for 18 years. What's my EMI?","must":"/loan, loan check","never":"₹38, ₹37, ₹39, ₹36, 38,, 37,"},

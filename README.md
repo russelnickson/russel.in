@@ -1,6 +1,8 @@
 # russel.in
 
-Curious Techi: small things Russel Nickson builds to work everyday stuff out. Free, no sign-up, no strings attached.
+**Tinker Labs.** Experiments in AI, architecture, and systems by Russel.
+
+Small things Russel Nickson builds to work everyday stuff out. Free, no sign-up, no strings attached.
 
 - **Live:** https://russel.in
 - [Loan check](https://russel.in/loan/), which shows where your home loan EMI has gone and what you can do about it

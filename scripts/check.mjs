@@ -23,6 +23,11 @@ for (const f of files) {
   if (/<script[^>]* src="\/[^"]+\.js"|stylesheet" href="[^"]+\.css"/.test(t)) bad.push(`${f}: a script or stylesheet has no version, so browsers could mix old and new`);
   if (/\{\{/.test(t)) bad.push(`${f}: has an unfilled {{value}}`);
 }
+// The home page tells search engines the site's name, and it must match the one on the page.
+const { name: NAME, line: LINE } = JSON.parse(readFileSync("src/site.json", "utf8")), home = text["public/index.html"];
+const told = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? "{}");
+if (told.name !== NAME || !home.includes(`<title>${NAME}`) || !home.includes(`${LINE}</p>`)) bad.push("public/index.html: the name or line doesn't match src/site.json");
+for (const f of files) if (/Curious Techi/.test(text[f])) bad.push(`${f}: has the old name`);
 // Every app has all its parts, and nothing left over from "npm run new".
 const apps = readdirSync("src/apps");
 for (const a of apps) {

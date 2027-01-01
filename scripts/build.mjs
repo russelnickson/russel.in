@@ -18,7 +18,7 @@ function parse(text) {
   return { meta, body: text.slice(m[0].length) };
 }
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
-const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{robot}}", svg("robot")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
+const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{robot}}", svg("robot")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
 // The rating box. Its words come from "feedback" in the app's app.json. The lamp gets brighter with each step.
 const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];
@@ -31,6 +31,9 @@ const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app=
 // What Casper offers on a page that isn’t about one app.
 const ASKS = ["What has Russel built so far?", "Big EMI or small EMI?", "Is my phone listening to me?"];
 
+// Tells search engines the name to show for the site. They read it from the home page only.
+const NAMED = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: { "@type": "Person", name: "Russel Nickson" } })}</script>\n`;
+
 const pages = [];
 function page(path, { title, description, theme = "day", script, image = "/og.png", index = "yes", dock = "yes" }, body, asks = ASKS) {
   const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
@@ -38,11 +41,11 @@ function page(path, { title, description, theme = "day", script, image = "/og.pn
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">${index === "no" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${path}"><meta property="og:image" content="${site.url}${image}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${theme === "night" ? "#0f1219" : "#fff8ee"}"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
+${path === "/" ? NAMED : ""}<meta name="theme-color" content="${theme === "night" ? "#0f1219" : "#fff8ee"}"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
 <body class="ct" data-theme="${theme}"${dock === "no" ? ' data-casper="no"' : ""} data-asks="${esc(JSON.stringify(asks))}"><a class="skip" href="#main">Skip to the page</a>
-<div class="w site-head"><header class="ct-header"><a href="/" aria-label="${site.name}, home">${svg("word-techi")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
+<div class="w site-head"><header class="ct-header"><a href="/" aria-label="${site.name}, home">${svg("word-tinker")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
 <div id="main">${fill(body).trim()}</div>
-<div class="ct site-foot" data-theme="night"><div class="w"><footer class="ct-footer"><div>${svg("word-russel")}</div><ul>${site.nav.map((n) => `<li><a href="${n[1]}">${n[0]}</a></li>`).join("")}<li><a href="/docs/privacy">Privacy</a></li><li><a href="${site.repo}">GitHub</a></li></ul></footer></div></div>
+<div class="ct site-foot" data-theme="night"><div class="w"><footer class="ct-footer"><div>${svg("word-russel")}<p class="ct-small ct-muted">${site.name}. ${site.line}.</p></div><ul>${site.nav.map((n) => `<li><a href="${n[1]}">${n[0]}</a></li>`).join("")}<li><a href="/docs/privacy">Privacy</a></li><li><a href="${site.repo}">GitHub</a></li></ul></footer></div></div>
 </body></html>
 `;
   put(path.endsWith("/") ? `${path}index.html` : `${path}.html`, html);
