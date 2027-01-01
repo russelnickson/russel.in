@@ -79,7 +79,7 @@ These are visits, not people, and ours are in there too. An ad blocker may hide 
 
 ## The console
 
-[russel.in/console](https://russel.in/console) is where I look after Casper. It isn't linked from anywhere and search engines are asked to leave it out.
+[russel.in/console](https://russel.in/console) is where Russel looks after Casper. It isn't linked from anywhere and search engines are asked to leave it out.
 
 To get in, type the owner's email address. A code arrives by email, works once, for ten minutes and five tries, with at most five codes an hour. The sign-in lasts 14 days on that browser. The page says the same thing for any address, so nobody can find out which one is right.
 

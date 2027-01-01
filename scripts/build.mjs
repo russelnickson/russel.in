@@ -18,7 +18,7 @@ function parse(text) {
   return { meta, body: text.slice(m[0].length) };
 }
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
-const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{name}}", svg("word-tinker-2")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
+const fill = (t) => t.replace(/\{\{open\}\}([\s\S]*?)\{\{\/open\}\}/g, (_, x) => { const [title, lead] = x.split("|"); return opening(title, lead); }).replaceAll("{{studio}}", () => STUDIO).replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{name}}", svg("word-tinker-2")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
 // The rating box. Its words come from "feedback" in the app's app.json. Casper gets brighter with each step.
 const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];
@@ -34,6 +34,11 @@ const ASKS = ["What has Russel built so far?", "Big EMI or small EMI?", "Is my p
 // Tells search engines the name to show for the site. They read it from the home page only.
 const NAMED = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel Nickson`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: { "@type": "Person", name: "Russel Nickson" } })}</script>\n`;
 
+// Every page but the home page opens in the same dark room, then turns to paper for reading. His light is part of the picture.
+const opening = (title, lead, before = "") => `<div class="open ct" data-theme="night"><div class="set" aria-hidden="true"></div><div class="w">${before}<h1 class="ct-display">${title}</h1><p class="ct-lead">${lead}</p></div></div>`;
+// The 3D studio. src/studio.js brings it to life.
+const STUDIO = `<div class="set" role="img" aria-label="A dark studio at night: a desk with two screens, a chair left turned, and a city outside the window. Casper, a small ghost in headphones, floats by and lights the room."><picture class="dark"><source media="(max-width:820px)" srcset="/room/phone-dark.webp"><img src="/room/wide-dark.webp" fetchpriority="high" alt=""></picture><picture class="lit"><source media="(max-width:820px)"><img alt=""></picture><canvas aria-hidden="true"></canvas></div>`;
+
 const pages = [];
 function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes" }, body, asks = ASKS) {
   const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
@@ -41,9 +46,9 @@ function page(path, { title, description, theme = "day", script, image = "/og.jp
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">${index === "no" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${path}"><meta property="og:image" content="${site.url}${image}"><meta name="twitter:card" content="summary_large_image">
-${path === "/" ? NAMED : ""}<meta name="theme-color" content="${theme === "night" ? "#0f1219" : "#fff8ee"}"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
+${path === "/" ? NAMED : ""}<meta name="theme-color" content="#07090e"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
 <body class="ct" data-theme="${theme}"${dock === "no" ? ' data-casper="no"' : ""} data-asks="${esc(JSON.stringify(asks))}"><a class="skip" href="#main">Skip to the page</a>
-<div class="w site-head"><header class="ct-header"><a href="/" aria-label="${site.name}, home">${svg("word-tinker")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
+<div class="w site-head"><header class="ct-header" data-theme="night"><a href="/" aria-label="${site.name}, home">${svg("word-tinker")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
 <div id="main">${fill(body).trim()}</div>
 <div class="ct site-foot" data-theme="night"><div class="w"><footer class="ct-footer"><div><a href="/" aria-label="${site.url.split("//")[1]}, home">${svg("word-address")}</a><p class="ct-small ct-muted">${site.close}</p></div><ul>${site.nav.map((n) => `<li><a href="${n[1]}">${n[0]}</a></li>`).join("")}<li><a href="/docs/privacy">Privacy</a></li><li><a href="${site.repo}">GitHub</a></li></ul></footer></div></div>
 </body></html>
@@ -59,7 +64,7 @@ for (const f of ["mark.svg", "og.jpg", "og-loan.png", "mail.jpg", "mail-word.png
 for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "studio.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 // The 3D studio: the bundle and its still pictures (scripts/room.mjs).
 mkdirSync(`${OUT}/room`);
-for (const f of ["wide-dark", "wide-lit", "phone-dark", "phone-lit"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
+for (const f of ["wide-dark", "wide-lit", "phone-dark", "phone-lit", "band", "band-phone"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
 cpSync("src/room/room.min.js", `${OUT}/room/room.js`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -83,7 +88,7 @@ const rows = (list) => `<ul class="rows">${list.map(([href, name, line]) => `<li
 const qa = (rest) => sections(rest).map(([q, a]) => `<details><summary>${esc(q)}</summary><div id="${id(q)}">${html(a)}</div></details>`).join("");
 const github = (file) => `<p class="end"><a class="ct-link lk" href="${site.repo}/blob/main/${file}">See this page on GitHub</a></p>`;
 const tabs = (a, on) => `<nav class="tabs" aria-label="${esc(a.name)}"><a href="/${a.slug}/">Open ${esc(a.name)}</a>${[["docs", "How it works"], ["help", "Help"], ["dev", "Dev"]].map(([k, n]) => `<a href="/${k}/${a.slug}"${k === on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`;
-const askMe = (text) => `<h2 class="ct-heading">Still stuck? Ask me.</h2><p class="ct-lead">Tell me what you were trying to do and what looked wrong. I\u2019ll see your WhatsApp number when you message me.</p><div class="pair"><a class="ct-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${svg("whatsapp")}WhatsApp me</a><a class="ct-btn quiet" href="${site.repo}/issues">Report a bug on GitHub</a></div>`;
+const askMe = (text) => `<h2 class="ct-heading">Still stuck?</h2><p class="ct-lead">Say what you were trying to do, and what looked wrong. It opens WhatsApp, so Russel will see your number.</p><div class="pair"><a class="ct-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${svg("whatsapp")}Message Russel</a><a class="ct-btn quiet" href="${site.repo}/issues">Report a bug on GitHub</a></div>`;
 const find = `<div class="find" hidden><label for="find">Find something</label><input id="find" type="search" autocomplete="off"><p class="ct-small" id="find-n" role="status"></p><ul class="rows" id="find-r"></ul></div>`;
 
 for (const a of apps) {
@@ -93,7 +98,7 @@ for (const a of apps) {
   for (const k of ["docs", "help", "dev"]) {
     const d = a[k];
     const inside = k === "help" ? qa(d.rest) + askMe(`Hi Russel, I have a question about ${a.name}.`) : `<div class="md">${html(d.rest)}</div>${github(d.file)}`;
-    page(`/${k}/${a.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main class="w page${k === "help" ? " qa" : ""}">${tabs(a, k)}<h1 class="ct-display">${esc(d.title)}</h1><p class="ct-lead">${esc(d.lead)}</p>${inside}</main>`, a.asks);
+    page(`/${k}/${a.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main>${opening(esc(d.title), esc(d.lead), tabs(a, k))}<div class="w page${k === "help" ? " qa" : ""}">${inside}</div></main>`, a.asks);
   }
 }
 
@@ -102,7 +107,7 @@ const docs = site.docs.map((slug) => ({ slug, ...md(`docs/${slug}.md`) }));
 // docs/data.md has one row for each app, from "data" in its app.json.
 const held = `| App | What it keeps | What leaves your device |\n| --- | --- | --- |\n${apps.map((a) => `| ${a.name} | ${a.data.keeps} | ${a.data.sends} |`).join("\n")}`;
 for (const d of docs) d.rest = d.rest.replace("<!-- apps -->", () => held);
-for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main class="w page"><p><a class="ct-link lk" href="/docs/">All docs</a></p><h1 class="ct-display">${esc(d.title)}</h1><p class="ct-lead">${esc(d.lead)}</p><div class="md">${html(d.rest)}</div>${github(d.file)}</main>`);
+for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main>${opening(esc(d.title), esc(d.lead), '<p><a class="ct-link lk" href="/docs/">All docs</a></p>')}<div class="w page"><div class="md">${html(d.rest)}</div>${github(d.file)}</div></main>`);
 const general = md("src/help.md");
 const hub = { find, apps: (k) => rows(apps.map((a) => [`/${k}/${a.slug}`, a.name, a[k].lead])), docs: rows(docs.map((d) => [`/docs/${d.slug}`, d.title, d.lead])), help: qa(general.rest), ask: askMe("Hi Russel, I have a question about something on russel.in.") };
 const shelf = `<ul class="shelf">${apps.map((a) => `<li><a href="/${a.slug}/"><div><h3 class="ct-heading">${esc(a.name)}</h3><p>${esc(a.line)}</p><span class="tap ct-link">Open it</span></div>${fill(read(`src/apps/${a.slug}/card.html`, "utf8").trim())}</a></li>`).join("")}</ul>`;

@@ -4,11 +4,11 @@ Short answers about the chat, and what happens to what you type.
 
 ## Am I talking to Russel?
 
-No. Casper is an AI who speaks for me. To reach the real me, use "WhatsApp me".
+No. Casper is an AI who speaks for Russel. To reach the person, use "Message Russel".
 
 ## Can Russel read my chat with Casper?
 
-No. My code doesn't save or log what you type. Your question goes to Cloudflare to be answered. The chat stays in your browser tab until you close it or tap "Start again".
+No. What you type isn't saved or logged here. Your question goes to Cloudflare to be answered. The chat stays in your browser tab until you close it or tap "Start again".
 
 ## What are the small numbers in his answers?
 
@@ -20,7 +20,7 @@ He runs on a free daily allowance. When that's used up, he rests until midnight 
 
 ## Casper said something wrong. What should I do?
 
-Trust the source over Casper, and tell me so I can fix his notes. WhatsApp me, or report it on GitHub.
+Trust the source over Casper, and say so, so his notes can be fixed. Message Russel, or report it on GitHub.
 
 ## Can Casper work out my EMI?
 

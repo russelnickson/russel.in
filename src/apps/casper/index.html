@@ -1,14 +1,14 @@
 <!--
-title: Casper: ask about what I build
-description: Casper is a small, kind AI ghost who speaks for me. Ask how an app works or how I’d think something through. He shows where each answer came from. Free, no sign-up.
+title: Casper: ask about anything in the lab
+description: Casper is a small, kind AI ghost. Ask him how an app works, or how Russel would think something through, and he shows where each answer came from. Free, no sign-up.
 theme: night
 dock: no
 script: /casper/app.js
 -->
-<main class="ct meet" data-theme="night"><div class="w"><div class="meet-him"><div class="lit">{{casper}}</div><h1 class="ct-display">Say hello to Casper</h1><p class="ct-lead">He’s a small ghost who looks after this place and speaks for me when I’m not here. He’s an AI, so he can get things wrong. He’ll tell you where each answer came from.</p></div>
-<div class="ct paper" data-theme="day"><p class="cs-hello" id="hello">Hello.</p><div id="room"></div>
-<noscript><p>Casper needs JavaScript. You can read the <a class="ct-link" href="/docs/">docs</a> without it.</p></noscript>
-<p class="ct-small ct-muted">Your question goes to Cloudflare’s AI to be answered. I don’t keep it, and I can’t see it. Please leave out private details. <a class="ct-link" href="/docs/privacy">Privacy</a>. <a class="ct-link" href="/docs/casper">How he works</a>.</p></div></div></main>
+<main><div class="hero home-c" id="studio">{{studio}}
+<div class="w"><div class="say1"><h1>Say hello to Casper</h1><p class="also">A small ghost who never goes home. He has read everything in this lab, and he’ll show you the page each answer came from.</p><div class="talk"><div id="room"></div>
+<noscript><p>Casper needs JavaScript. The <a class="ct-link" href="/docs/">docs</a> work without it.</p></noscript></div>
+<p class="ct-small ct-muted">He’s an AI and can be wrong. Questions go to Cloudflare’s AI and aren’t kept, so leave out private details. <a class="ct-link" href="/docs/privacy">Privacy</a>. <a class="ct-link" href="/docs/casper">How he works</a>.</p></div></div></div></main>
 <div id="rate" hidden>{{feedback}}</div>
-<section class="ct help" data-theme="day"><div class="w"><div><h2 class="ct-heading">Want the real me?</h2><p class="ct-lead">If Casper got it wrong, or you’d just rather ask a person, message me.</p></div><div><div class="pair"><a class="ct-btn" href="https://wa.me/{{whatsapp}}?text=Hi%20Russel%2C%20Casper%20sent%20me." target="_blank" rel="noopener">{{icon whatsapp}}WhatsApp me</a></div><p class="ct-small" style="margin-top:12px"><a class="ct-link" href="/help/casper">Common questions</a></p></div></div></section>
-<script type="module" src="/feedback.js"></script>
+<section class="ct help" data-theme="day"><div class="w"><div><h2 class="ct-heading">Rather ask a person?</h2><p class="ct-lead">If Casper got it wrong, or a ghost isn’t quite what you need, Russel is on WhatsApp.</p></div><div><div class="pair"><a class="ct-btn" href="https://wa.me/{{whatsapp}}?text=Hi%20Russel%2C%20Casper%20sent%20me." target="_blank" rel="noopener">{{icon whatsapp}}Message Russel</a></div><p class="ct-small" style="margin-top:12px"><a class="ct-link" href="/help/casper">Common questions</a></p></div></div></section>
+<script type="module" src="/studio.js"></script><script type="module" src="/feedback.js"></script>

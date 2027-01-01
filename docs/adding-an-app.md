@@ -1,6 +1,6 @@
 # Adding an app
 
-The steps I follow each time I build a new small thing.
+The steps from a question to a live app, in order.
 
 ## Before building
 
