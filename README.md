@@ -1,9 +1,27 @@
 # russel.in
 
-The home of Russel Nickson, AI solution architect. A small lab of live LLM applications, each one a working example of a pattern from real production work: governed AI, rules-first cost control, retrieval with guardrails, and human in the loop.
+Curious Techi: small things Russel Nickson builds to work everyday stuff out. Free, no sign-up, no strings attached.
 
-Status: setup. See `docs/signoff.md` for what is being decided next.
+- **Live:** https://russel.in
+- **First app:** [Loan check](https://russel.in/loan/), which shows where your home loan EMI has gone and what you can do about it
 
-- Code: this repo (`github.com/russelnickson/russel.in`)
-- Hosting: Cloudflare Pages + Workers
-- Later: `rewind.russel.in` for the Digital Rewind
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
+```
+
+Before a pull request:
+
+```bash
+npm run build && npm run check && npm test && npm run test:e2e
+```
+
+`npm run check` fails until the built files in `public/` are added to git.
+
+## Docs
+
+They're in [`docs/`](docs) and at https://russel.in/docs/. Start with [how it's built](docs/architecture.md), [running it](docs/operations.md) and [adding an app](docs/adding-an-app.md). What's done and next is in [PROGRESS.md](PROGRESS.md).
+
+Merging to `main` puts the site live through Cloudflare Pages.

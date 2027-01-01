@@ -1,25 +1,42 @@
 name: CI
+# Every pull request. Cloudflare Pages adds the preview itself.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Built files are up to date, links work
+        run: npm run check
+      - name: The sums
+        run: npm test
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Pages on a phone and a laptop
+        run: npm run test:e2e
   secrets:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
       - name: Scan for secrets
-        uses: docker://zricethezav/gitleaks:latest
-        with: { args: detect --source . --redact --verbose }
-  links:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - name: Check internal links
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --offline --no-progress --root-dir "${{ github.workspace }}" './**/*.html'
-          fail: true
+        run: docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.21.2 detect --source=/repo --redact --no-banner -v --log-opts=HEAD

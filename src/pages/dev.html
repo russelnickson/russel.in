@@ -1,0 +1,17 @@
+<!--
+title: Dev, Curious Techi
+description: The code behind russel.in: where it lives, how to run it, how it’s checked and how it goes live.
+-->
+<main class="w page"><h1 class="ct-display">Dev</h1><p class="ct-lead">All the code is open to read. Here’s where it lives, how to run it, and how it goes live.</p>
+<ul class="rows"><li><a href="{{repo}}"><b>Code on GitHub</b><span>Every page, sum, test and doc.</span></a></li><li><a href="{{repo}}/actions"><b>Checks</b><span>What ran on each change, and whether it passed.</span></a></li><li><a href="{{repo}}/issues"><b>Bugs and ideas</b><span>Tell me what’s wrong, or what’s missing.</span></a></li><li><a href="/docs/architecture"><b>How it’s built</b><span>Plain HTML, CSS and JavaScript, with no server behind it.</span></a></li><li><a href="/docs/adding-an-app"><b>Adding an app</b><span>The steps I follow for each new one.</span></a></li></ul>
+<div class="md"><h2>Run it</h2><p>You need Node 22 or later.</p><pre tabindex="0"><code>git clone {{repo}}
+cd russel.in
+npm install
+npm run dev        # http://localhost:4321</code></pre>
+<h2>Use the loan sums</h2><p>The sums are one small file with no dependencies: <a href="/loan/sums.js"><code>/loan/sums.js</code></a>.</p><pre tabindex="0"><code>import { Sums } from "./sums.js";
+
+const emi  = Sums.emi(3500000, 8, 240);        // 29275.40
+const owed = Sums.owed(3500000, 8, 240, 60);   // after 5 years
+const now  = Sums.run(owed, 8, emi);           // months and interest left
+const more = Sums.run(owed, 8, emi, { more: 3000 });</code></pre>
+<h2>How a change goes live</h2><ol><li>A pull request runs the checks: the sums, the links, and the pages on a phone and a laptop.</li><li>Cloudflare Pages builds a preview of that change, with its own link.</li><li>Merging to <code>main</code> puts it live.</li><li>A live check confirms russel.in is serving that exact version, and runs again every day.</li></ol><p>The version being served now is at <a href="/version.json"><code>/version.json</code></a>.</p></div></main>

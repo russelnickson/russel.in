@@ -1,0 +1,56 @@
+name: Live check
+# After every merge: is russel.in serving this exact version? And once a day: is it still well?
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the site
+        id: site
+        run: |
+          want=$(cat public/version.json)
+          fail="russel.in is not serving the latest version"
+          for i in $(seq 1 20); do
+            got=$(curl -fsS --max-time 15 "https://russel.in/version.json?$i" || true)
+            if [ "$got" = "$want" ]; then fail=""; break; fi
+            sleep 20
+          done
+          # A page is saved first: piping curl into "grep -q" can fail on a good page.
+          has() { curl -fsS --max-time 15 -o page "$1" && grep -q "$2" page; }
+          if [ -z "$fail" ]; then
+            has https://russel.in/ "Built so far" || fail="the home page is wrong"
+            has https://russel.in/loan/ "I borrowed" || fail="Loan check is wrong"
+            has https://russel.in/loan/sums.js "export const Sums" || fail="the loan sums are missing"
+          fi
+          echo "${fail:-all well}"
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+      - name: Open or close the outage issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAIL: ${{ steps.site.outputs.fail }}
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --label outage --state open --json number --jq '.[0].number')
+          if [ -n "$FAIL" ]; then
+            gh label create outage -R "$GITHUB_REPOSITORY" --color B60205 --description "Opened by the live check" 2>/dev/null || true
+            if [ -n "$open" ]; then
+              gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body "Still wrong: $FAIL"
+            else
+              gh issue create -R "$GITHUB_REPOSITORY" --label outage --title "Outage: $FAIL" --body "How to undo a change: docs/operations.md"
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "The site is well again."
+          fi
