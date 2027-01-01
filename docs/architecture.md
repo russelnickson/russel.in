@@ -1,6 +1,6 @@
 # How it's built
 
-Plain HTML, CSS and JavaScript. The one small database holds feedback.
+Plain HTML, CSS and JavaScript. One small database holds feedback and a count of tagged links.
 
 ## The idea
 
@@ -21,8 +21,9 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `src/report-parts.js` | The font and drawings a report needs. Made by `scripts/report-parts.py` |
 | `src/bubble.js` | A WhatsApp message as it will look |
 | `src/feedback.js` | The feedback box, for any app |
-| `db/` | The feedback table |
-| `functions/api/` | The server parts: the AI twin, sending a report, and saving feedback |
+| `src/from.js` | Counts a visit from a tagged link, on every page |
+| `db/` | The two tables: feedback, and visits from tagged links |
+| `functions/api/` | The server parts: the AI twin, sending a report, saving feedback, and counting tagged links |
 | `functions/lib/` | What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them |
 | `src/style.css` | One stylesheet: colours, type and every component |
 | `src/assets/` | Fonts, the two wordmarks, the robot and the sharing pictures |

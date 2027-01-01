@@ -83,6 +83,12 @@ export const PARTS = [
  {
   "app": "Loan check",
   "path": "/help/loan",
+  "title": "Can I save or share my numbers as a link?",
+  "text": "Yes. Tap \"Copy a link with my numbers\". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn’t replace the numbers saved on that device unless something is changed."
+ },
+ {
+  "app": "Loan check",
+  "path": "/help/loan",
   "title": "What happens to my rating?",
   "text": "I read it to decide what to fix or build next. It’s saved with the day and the app’s name, and nothing about you or your loan. It’s deleted after a year. I can’t write back, so message me if you’d like an answer."
  },
@@ -198,13 +204,13 @@ export const PARTS = [
   "app": "",
   "path": "/docs/privacy",
   "title": "When something else leaves your device",
-  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Get the PDF: it’s made on your device. Nothing is uploaded. - Rate an app: your rating is saved when you tap it. If you add a choice or a note, that’s saved to"
+  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Copy a link with my numbers: the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a \" \", so they aren’t sent "
  },
  {
   "app": "",
   "path": "/docs/privacy",
   "title": "Cookies and tracking",
-  "text": "There are no cookies, adverts or trackers that follow you. I count visits with Cloudflare Web Analytics. A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses no cookies and doesn’t fingerprint you. It never gets what you type. An ad blocker stops it, and the site works the same. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. The full list of what sits where is in Where the data lives."
+  "text": "There are no cookies, adverts or trackers that follow you. I count visits with Cloudflare Web Analytics. A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses no cookies and doesn’t fingerprint you. It never gets what you type. An ad blocker stops it, and the site works the same. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. If the link you opened says where it was posted, such as \"from LinkedIn\", I add one to that day’s total for it. Nothing about you goes with it, and the totals are deleted after a year. The full list of what sits where is in Where the data lives."
  },
  {
   "app": "",
@@ -216,19 +222,19 @@ export const PARTS = [
   "app": "",
   "path": "/docs/data",
   "title": "In short",
-  "text": "There are no accounts. I don’t hold a list of visitors, users or email addresses. The one database holds feedback, without names."
+  "text": "There are no accounts. I don’t hold a list of visitors, users or email addresses. The one database holds feedback, without names, and daily totals of visits from tagged links."
  },
  {
   "app": "",
   "path": "/docs/data",
   "title": "App by app",
-  "text": "App What it keeps What leaves your device Loan check Your loan numbers, in your browser on your device, until you tap \"Clear them\" Nothing by itself. A report goes out only when you share it or email it AI twin Nothing. The chat is gone when you close the page Your question and the last few messages, to Cloudflare’s AI, which answers and doesn’t keep them Each app says this about itself in its app.json , and the checks refuse an app that doesn’t."
+  "text": "App What it keeps What leaves your device Loan check Your loan numbers, in your browser on your device, until you tap \"Clear them\" Nothing by itself. A report or a link goes out only when you share it or email it AI twin Nothing. The chat is gone when you close the page Your question and the last few messages, to Cloudflare’s AI, which answers and doesn’t keep them Each app says this about itself in its app.json , and the checks refuse an app that doesn’t."
  },
  {
   "app": "",
   "path": "/docs/data",
   "title": "Everything else",
-  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Me A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Me, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
+  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Me A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits from a tagged link: the day, the page, where it was posted, and a total A Cloudflare database One year Me, as totals Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Me, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
  },
  {
   "app": "",
@@ -246,7 +252,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/architecture",
   "title": "Where things are",
-  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/pdf.js , src/paper.js A one-page PDF in the site’s look, for any app, and its preview. The email uses the same one src/report-parts.js The font and drawings a report needs. Made by scripts/report-parts.py src/bubble.js A WhatsApp message as it will look src/feedback.js The feedback box, for any app db/ The feedback table functions/api/ The server parts: the AI twin, sending a report, and saving feedback functions/lib/ What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ On"
+  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/pdf.js , src/paper.js A one-page PDF in the site’s look, for any app, and its preview. The email uses the same one src/report-parts.js The font and drawings a report needs. Made by scripts/report-parts.py src/bubble.js A WhatsApp message as it will look src/feedback.js The feedback box, for any app src/from.js Counts a visit from a tagged link, on every page db/ The two tables: feedback, and visits from tagged links functions/api/ The server parts: the AI twin, sending a report, saving feedback, and counting tagged links functions/lib/ What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wr"
  },
  {
   "app": "",

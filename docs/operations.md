@@ -49,6 +49,34 @@ Cloudflare Web Analytics, free and without cookies. Switch it on once: in Cloudf
 
 Merge the version of the site that allows the counter first. An older one blocks its script.
 
+## Tagged links (UTM)
+
+Cloudflare Web Analytics [doesn't record UTM](https://developers.cloudflare.com/web-analytics/faq/), so the site counts tagged links itself. Any page works:
+
+```
+https://russel.in/loan/?utm_source=linkedin&utm_medium=post&utm_campaign=launch
+```
+
+To open Loan check with numbers already in, put them after a `#`, at the very end. Amounts are in rupees:
+
+```
+https://russel.in/loan/?utm_source=linkedin#p=3500000&n=20&k=5&r=8&more=3000&yearly=1
+```
+
+| Part | Means |
+| --- | --- |
+| `p`, `n`, `k`, `r` | Borrowed, years, years paid so far, rate |
+| `e`, `o` | Exact EMI and balance, if known |
+| `more`, `yearly=1`, `lump`, `cut` | The four ticks: extra each month, one extra EMI a year, one payment now, points off the rate |
+
+Links people share from the site carry a short `?from=whatsapp`, `?from=email` or `?from=link`. Read the totals in the same D1 console as feedback:
+
+```sql
+SELECT source, medium, campaign, page, sum(n) AS visits FROM arrivals WHERE day > date('now', '-30 days') GROUP BY source, medium, campaign, page ORDER BY visits DESC;
+```
+
+These are visits, not people, and ours are in there too. An ad blocker may hide some. It stops at 5,000 a day, and rows older than a year are deleted.
+
 ## Changing the AI twin
 
 The tests use a pretend model. So before merging a change to the twin, its rules or `about.md`, ask the real one on the preview and read the answers:
@@ -82,7 +110,7 @@ GitHub pauses scheduled checks in a public repository after 60 days with no acti
 | GitHub, public repository | ₹0 |
 | Cloudflare Workers AI, for the AI twin | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
 | Resend, for emailed reports | ₹0 up to 100 a day and 3,000 a month, then it stops ([prices](https://resend.com/pricing)) |
-| Cloudflare D1, for feedback | ₹0 up to 100,000 rows written a day, then it stops until midnight UTC ([prices](https://developers.cloudflare.com/d1/platform/pricing/)) |
+| Cloudflare D1, for feedback and tagged links | ₹0 up to 100,000 rows written a day, then it stops until midnight UTC ([prices](https://developers.cloudflare.com/d1/platform/pricing/)) |
 | Cloudflare Web Analytics | ₹0 |
 | The domain | Its yearly renewal |
 

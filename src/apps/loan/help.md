@@ -30,6 +30,10 @@ Tap "Get the PDF". On a phone, your share menu opens with the file, so you can s
 
 On a phone, tap "Share via WhatsApp", pick WhatsApp in the menu, then choose who gets it. Some phones drop the message and send only the PDF. On a computer, the message has a link that opens your report with your numbers in it. To send the PDF from there, get it first and attach it in WhatsApp.
 
+## Can I save or share my numbers as a link?
+
+Yes. Tap "Copy a link with my numbers". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn't replace the numbers saved on that device unless something is changed.
+
 ## What happens to my rating?
 
 I read it to decide what to fix or build next. It's saved with the day and the app's name, and nothing about you or your loan. It's deleted after a year. I can't write back, so message me if you'd like an answer.

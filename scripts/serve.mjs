@@ -33,7 +33,7 @@ globalThis.fetch = async (url, o) => {
   return say(200);
 };
 // A pretend D1, with the real SQL, in memory.
-const sql = new DatabaseSync(":memory:"); sql.exec(readFileSync("db/0001_feedback.sql", "utf8"));
+const sql = new DatabaseSync(":memory:"); for (const f of ["0001_feedback", "0002_arrivals"]) sql.exec(readFileSync(`db/${f}.sql`, "utf8"));
 const DB = { prepare: (q) => { const s = sql.prepare(q); let v = []; const me = { bind: (...x) => ((v = x), me), first: async () => s.get(...v), run: async () => s.run(...v) }; return me; } };
 const EMAIL = process.env.NO_EMAIL ? {} : { RESEND_KEY: "pretend", EMAIL_FROM: "Curious Techi <reports@example.com>" };
 async function api(file, req, res) {

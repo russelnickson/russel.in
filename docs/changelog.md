@@ -12,6 +12,7 @@ What changed on russel.in, newest first.
 - The emailed report has the same look as the PDF, with the PDF attached.
 - "Share via WhatsApp" sends the PDF with a short note from a phone, or a link to your report from a computer.
 - Fixed: Loan check could open with empty boxes on a phone that had visited before.
+- Copy a link that opens Loan check with your numbers and ticks.
 - Docs, Dev and Help pages.
 - Second app: the AI twin. Ask it about anything I've built, or how I'd think something through.
 - A page that says where every kind of data lives.

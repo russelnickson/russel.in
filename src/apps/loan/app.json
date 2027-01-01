@@ -5,7 +5,7 @@
   "live": "I borrowed",
   "data": {
     "keeps": "Your loan numbers, in your browser on your device, until you tap \"Clear them\"",
-    "sends": "Nothing by itself. A report goes out only when you share it or email it"
+    "sends": "Nothing by itself. A report or a link goes out only when you share it or email it"
   },
   "feedback": {
     "ask": "How clear is your loan now?",

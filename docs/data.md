@@ -4,7 +4,7 @@ Every kind of data on russel.in, where it sits, for how long, and who can see it
 
 ## In short
 
-There are no accounts. I don't hold a list of visitors, users or email addresses. The one database holds feedback, without names.
+There are no accounts. I don't hold a list of visitors, users or email addresses. The one database holds feedback, without names, and daily totals of visits from tagged links.
 
 ## App by app
 
@@ -19,6 +19,7 @@ Each app says this about itself in its `app.json`, and the checks refuse an app 
 | An emailed report, with the address it went to | Resend, the service that delivers it | 30 days | The person who gets it, and me in my Resend account |
 | Your rating, and a note if you write one | A Cloudflare database, with the day and the app. No name, IP address or device | One year | Me |
 | A message you send me | WhatsApp, on my phone and yours | Until one of us deletes it | You and me |
+| Visits from a tagged link: the day, the page, where it was posted, and a total | A Cloudflare database | One year | Me, as totals |
 | Visits: the page, country, type of device and where you came from | Cloudflare Web Analytics, with no cookies | Set by Cloudflare | Me, as totals |
 | Technical details, such as your IP address | Cloudflare, which hosts the site | Set by [Cloudflare](https://www.cloudflare.com/privacypolicy/) | Cloudflare. I see totals, not people |
 | The code and these docs | [GitHub](https://github.com/russelnickson/russel.in) | For good | Everyone |
