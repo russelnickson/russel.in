@@ -19,6 +19,7 @@ Curious Techi: a shelf of small, free apps by Russel Nickson. Static site on Clo
 - One app is one folder, `src/apps/<app>/`. Start it with `npm run new`. Never list an app by hand anywhere else.
 - The AI twin: apps and ideas only, never Russel's career (Russel, 1 January 2027). Never log or save what people type. After changing it, run `scripts/ask.mjs` on the preview and read the answers.
 - Edit `src/`, `docs/` and `functions/api/`, never `public/` or `functions/lib/`. Run `npm run build` and commit both.
+- Every app says what it keeps and sends in `app.json` (`data`), and `docs/data.md` shows it. Emails are written on the server from numbers, never from text someone typed.
 - Merging to `main` changes the live site, so Russel says yes first.
 
 ## Before a pull request

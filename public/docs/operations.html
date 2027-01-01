@@ -13,7 +13,19 @@
 <li>Merge only when the checks are green. Cloudflare serves <code>main</code> at russel.in, usually within a minute or two.</li>
 <li>The live check (<code>.github/workflows/live.yml</code>) waits until russel.in serves that exact version.</li>
 </ol>
-<p>Cloudflare Pages is connected to this repository. Its settings are in <code>wrangler.toml</code>: output folder <code>public</code>, and the model for the AI twin. There’s no build command, and there are no keys or secrets to manage.</p>
+<p>Cloudflare Pages is connected to this repository. Its settings are in <code>wrangler.toml</code>: output folder <code>public</code>, the model for the AI twin and the sender’s address. There’s no build command. There’s one secret, <code>RESEND_KEY</code>, and it lives only in Cloudflare.</p>
+<h2 id="connecting-email">Connecting email</h2>
+<p>Until this is done, &quot;Email it to me&quot; opens the visitor’s own email app.</p>
+<ol>
+<li>Make a free account at <a href="https://resend.com/signup">resend.com</a>.</li>
+<li>In Domains, add <code>mail.russel.in</code>. Leave open and click tracking off.</li>
+<li>Add the DNS records it shows to russel.in in Cloudflare. They all sit under <code>mail.russel.in</code>, so the email on russel.in itself isn’t touched.</li>
+<li>When the domain says verified, make an API key with &quot;Sending access&quot; for that domain only.</li>
+<li>In Cloudflare, open Workers &amp; Pages, <code>russel-in</code>, Settings, Variables and Secrets. Add <code>RESEND_KEY</code> as a secret, for Production and Preview.</li>
+<li>Deploy again, then send yourself a report.</li>
+</ol>
+<p>To switch it off, delete the secret and deploy again.</p>
+<p>Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can’t carry someone else’s message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.</p>
 <h2 id="changing-the-ai-twin">Changing the AI twin</h2>
 <p>The tests use a pretend model. So before merging a change to the twin, its rules or <code>about.md</code>, ask the real one on the preview and read the answers:</p>
 <pre tabindex="0"><code>node scripts/ask.mjs https://your-preview.russel-in.pages.dev
@@ -46,6 +58,10 @@
 <tr>
 <td>Cloudflare Workers AI, for the AI twin</td>
 <td>₹0 up to 10,000 units a day, then it stops until midnight UTC</td>
+</tr>
+<tr>
+<td>Resend, for emailed reports</td>
+<td>₹0 up to 100 a day and 3,000 a month, then it stops (<a href="https://resend.com/pricing">prices</a>)</td>
 </tr>
 <tr>
 <td>The domain</td>

@@ -12,7 +12,15 @@ Any loan with a monthly EMI where interest is charged on what you still owe: hom
 
 ## Who can see my loan numbers?
 
-Nobody. They stay in your browser, on your device. They leave it only if you send the report to someone yourself, or add it to a message to me. "Clear them" on the Loan check page removes them.
+Nobody. They stay in your browser, on your device. They leave it only if you share the report, have it emailed, or add it to a message to me. "Clear them" on the Loan check page removes them.
+
+## What happens to my email address?
+
+It's used once, to send you the report. I don't save it or add you to a list. Resend, the service that delivers the email, keeps a copy for 30 days. You can use your own email app instead.
+
+## My email didn't arrive. What now?
+
+Give it a few minutes and look in spam. Check the address for a typo and send it again. Each address can get three different reports in 24 hours.
 
 ## How do I save the report as a PDF?
 

@@ -6,3 +6,7 @@ compatibility_date = "2026-12-17"
 # The AI twin's model. On the Workers Free plan it stops at the free daily allowance and can't be billed.
 [ai]
 binding = "AI"
+
+# Who the emailed reports come from. Sending is off until the secret RESEND_KEY is set in the dashboard (docs/operations.md).
+[vars]
+EMAIL_FROM = "Curious Techi <reports@mail.russel.in>"

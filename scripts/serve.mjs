@@ -1,5 +1,5 @@
 // Serves public/ the way Cloudflare Pages does: clean addresses, 404.html, the headers in _headers, _redirects and functions/api/.
-// The AI here is a pretend one, so running and testing the site is free. scripts/ask.mjs asks the real one.
+// The AI and the email sender here are pretend ones, so running and testing the site is free. scripts/ask.mjs asks the real AI.
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
@@ -20,11 +20,23 @@ const AI = {
     return new Blob([...say.map((t) => `data: ${JSON.stringify({ choices: [{ delta: { content: t } }] })}\n\n`), "data: [DONE]\n\n"]).stream();
   },
 };
+// A pretend Resend, with the two things the function relies on: a repeated key is refused if the report changed, and a bad address gets 422.
+const real = globalThis.fetch, sent = new Map();
+globalThis.fetch = async (url, o) => {
+  if (url !== "https://api.resend.com/emails") return real(url, o);
+  const key = o.headers["idempotency-key"], say = (status, name) => new Response(JSON.stringify({ name }), { status });
+  if (o.body.includes("refused@")) return say(422, "validation_error");
+  if (o.body.includes("down@")) return say(500, "internal_server_error");
+  if (sent.has(key) && sent.get(key) !== o.body) return say(409, "invalid_idempotent_request");
+  sent.set(key, o.body);
+  return say(200);
+};
+const EMAIL = process.env.NO_EMAIL ? {} : { RESEND_KEY: "pretend", EMAIL_FROM: "Curious Techi <reports@example.com>" };
 async function api(file, req, res) {
   const mod = await import(pathToFileURL(file)), run = mod[req.method === "POST" ? "onRequestPost" : "onRequestGet"];
   const chunks = []; for await (const c of req) chunks.push(c);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
-  const r = await run({ request, env: { AI } });
+  const r = await run({ request, env: { AI, ...EMAIL } });
   res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
 }
 

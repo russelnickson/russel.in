@@ -156,3 +156,7 @@ html{scroll-behavior:smooth;background:#0f1219;scroll-padding-top:24px}body{marg
 .say2>div{display:flex;gap:12px;align-items:stretch}.say2 textarea{resize:none;field-sizing:content;max-height:9em}.say2+p{min-height:1.5em;margin:8px 0}
 .shelf .art{display:block;width:100%;max-width:360px;height:auto;justify-self:center}
 @media(max-width:640px){.shelf .art{max-width:220px;justify-self:start}.tabs{gap:0 18px}.tabs a{font-size:16px}}
+/* icons and the email box */
+.ct-btn .ic{flex:none;margin-right:10px}
+.ask{display:grid;gap:6px;margin-top:16px}.ask label{font-weight:600}.ask input{width:100%;min-width:0;min-height:52px;padding:10px 14px;border:2px solid var(--line-strong);border-radius:0;background:var(--ground);color:var(--ink);font:400 18px/1.45 var(--font-sans);-webkit-appearance:none;appearance:none}.ask .ct-btn{margin-top:10px}.ask+p+p{max-width:60ch}
+#mail .ct-note{margin-bottom:12px}

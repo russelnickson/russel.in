@@ -10,7 +10,22 @@ How changes go live, how to undo one, what's watched, and what it costs.
 4. Merge only when the checks are green. Cloudflare serves `main` at russel.in, usually within a minute or two.
 5. The live check (`.github/workflows/live.yml`) waits until russel.in serves that exact version.
 
-Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, and the model for the AI twin. There's no build command, and there are no keys or secrets to manage.
+Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for the AI twin and the sender's address. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
+
+## Connecting email
+
+Until this is done, "Email it to me" opens the visitor's own email app.
+
+1. Make a free account at [resend.com](https://resend.com/signup).
+2. In Domains, add `mail.russel.in`. Leave open and click tracking off.
+3. Add the DNS records it shows to russel.in in Cloudflare. They all sit under `mail.russel.in`, so the email on russel.in itself isn't touched.
+4. When the domain says verified, make an API key with "Sending access" for that domain only.
+5. In Cloudflare, open Workers & Pages, `russel-in`, Settings, Variables and Secrets. Add `RESEND_KEY` as a secret, for Production and Preview.
+6. Deploy again, then send yourself a report.
+
+To switch it off, delete the secret and deploy again.
+
+Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can't carry someone else's message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.
 
 ## Changing the AI twin
 
@@ -40,6 +55,7 @@ GitHub pauses scheduled checks in a public repository after 60 days with no acti
 | Cloudflare Pages, free plan | ₹0 |
 | GitHub, public repository | ₹0 |
 | Cloudflare Workers AI, for the AI twin | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
+| Resend, for emailed reports | ₹0 up to 100 a day and 3,000 a month, then it stops ([prices](https://resend.com/pricing)) |
 | The domain | Its yearly renewal |
 
 Nothing here can run up a bill on Cloudflare's free plan. **If the Cloudflare account ever moves to Workers Paid, the twin stops being capped** and is charged $0.011 for every 1,000 units above the free ones ([prices](https://developers.cloudflare.com/workers-ai/platform/pricing/)). Put a daily limit in `functions/api/twin.js` before that. The free plan is shared with webdefy.com, which is on the same account.

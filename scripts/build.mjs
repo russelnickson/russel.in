@@ -1,6 +1,6 @@
 // Builds public/ from src/ and docs/. No framework: pages are HTML, docs are Markdown.
 // Cloudflare Pages serves public/ as it is, so the built files are committed (docs/decisions.md, D3).
-import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from "node:fs";
+import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import { marked } from "marked";
@@ -18,7 +18,7 @@ function parse(text) {
   return { meta, body: text.slice(m[0].length) };
 }
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
-const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{robot}}", svg("robot"));
+const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{robot}}", svg("robot")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
 const pages = [];
 function page(path, { title, description, theme = "day", script, image = "/og.png", index = "yes" }, body) {
@@ -42,7 +42,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
 for (const f of ["mark.svg", "og.png", "og-loan.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-for (const f of ["style.css", "find.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+for (const f of ["style.css", "find.js", "send.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");
@@ -80,6 +80,9 @@ for (const a of apps) {
 
 // The site's own docs, then the three hubs. Hubs list the apps themselves, so a new app needs no edit here.
 const docs = site.docs.map((slug) => ({ slug, ...md(`docs/${slug}.md`) }));
+// docs/data.md has one row for each app, from "data" in its app.json.
+const held = `| App | What it keeps | What leaves your device |\n| --- | --- | --- |\n${apps.map((a) => `| ${a.name} | ${a.data.keeps} | ${a.data.sends} |`).join("\n")}`;
+for (const d of docs) d.rest = d.rest.replace("<!-- apps -->", () => held);
 for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main class="w page"><p><a class="ct-link lk" href="/docs/">All docs</a></p><h1 class="ct-display">${esc(d.title)}</h1><p class="ct-lead">${esc(d.lead)}</p><div class="md">${html(d.rest)}</div>${github(d.file)}</main>`);
 const general = md("src/help.md");
 const hub = { find, apps: (k) => rows(apps.map((a) => [`/${k}/${a.slug}`, a.name, a[k].lead])), docs: rows(docs.map((d) => [`/docs/${d.slug}`, d.title, d.lead])), help: qa(general.rest), ask: askMe("Hi Russel, I have a question about something on russel.in.") };
@@ -99,6 +102,13 @@ writeFileSync("functions/lib/know.js", `// Written by scripts/build.mjs from the
 export const ABOUT = ${JSON.stringify(read("src/apps/twin/about.md", "utf8").trim())};
 export const APPS = ${JSON.stringify(apps.map((a) => `- ${a.name} (/${a.slug}/): ${a.line}`).join("\n"))};
 export const PARTS = ${JSON.stringify(know, null, 1)};
+`);
+
+// Apps with a report.js can email it: functions/api/email.js looks them up here.
+const senders = apps.filter((a) => existsSync(`src/apps/${a.slug}/report.js`));
+writeFileSync("functions/lib/reports.js", `// Written by scripts/build.mjs. Don't edit it here.
+${senders.map((a, i) => `import * as a${i} from "../../src/apps/${a.slug}/report.js";`).join("\n")}
+export const REPORTS = { ${senders.map((a, i) => `"${a.slug}": a${i}`).join(", ")} };
 `);
 
 put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);

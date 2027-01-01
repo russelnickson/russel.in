@@ -1,0 +1,28 @@
+# Where the data lives
+
+Every kind of data on russel.in, where it sits, for how long, and who can see it.
+
+## In short
+
+There's no database and there are no accounts. I don't hold a list of visitors, users or email addresses.
+
+## App by app
+
+<!-- apps -->
+
+Each app says this about itself in its `app.json`, and the checks refuse an app that doesn't.
+
+## Everything else
+
+| What | Where it sits | How long | Who can see it |
+| --- | --- | --- | --- |
+| An emailed report, with the address it went to | Resend, the service that delivers it | 30 days | The person who gets it, and me in my Resend account |
+| A message you send me | WhatsApp, on my phone and yours | Until one of us deletes it | You and me |
+| Visits | Not counted by my code | | |
+| Technical details, such as your IP address | Cloudflare, which hosts the site | Set by [Cloudflare](https://www.cloudflare.com/privacypolicy/) | Cloudflare. I see totals, not people |
+| The code and these docs | [GitHub](https://github.com/russelnickson/russel.in) | For good | Everyone |
+| Keys | Cloudflare's secret store | Until I change them | Nobody can read them back |
+
+## What I can count
+
+Cloudflare's dashboard shows me totals for the whole domain, such as requests and countries. Those include bots, so I don't treat them as visitors. I can't see which app people use, or whether they finish.

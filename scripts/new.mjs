@@ -8,7 +8,7 @@ if (taken.includes(slug) || existsSync(`src/apps/${slug}`)) { console.error(`/${
 const order = 1 + Math.max(0, ...readdirSync("src/apps").map((a) => JSON.parse(readFileSync(`src/apps/${a}/app.json`, "utf8")).order));
 const dir = `src/apps/${slug}`;
 const files = {
-  [`${dir}/app.json`]: JSON.stringify({ order, name, line: "TODO one line: what someone will know in 30 seconds.", live: name }, null, 2) + "\n",
+  [`${dir}/app.json`]: JSON.stringify({ order, name, line: "TODO one line: what someone will know in 30 seconds.", live: name, data: { keeps: "TODO what it saves, where, and how to clear it. Or: Nothing", sends: "TODO what leaves the device, and who gets it. Or: Nothing" } }, null, 2) + "\n",
   [`${dir}/index.html`]: `<!--\ntitle: ${name}: TODO\ndescription: TODO what it does, who it's for, free and no sign-up.\ntheme: day\nscript: /${slug}/app.js\n-->\n<main class="w page"><h1 class="ct-display">${name}</h1><p class="ct-lead">TODO</p></main>\n`,
   [`${dir}/card.html`]: `<div class="dots" aria-hidden="true">{{dots 50}}</div><!-- TODO the picture on the home page -->\n`,
   [`${dir}/app.js`]: `// The screen. The sums go in their own file.\nimport { answer } from "./sums.js";\nconsole.info(answer());\n`,

@@ -17,3 +17,7 @@ What I chose and why, newest last.
 | D11 | 1 Jan 2027 | The twin talks about the apps and how I think, not my career | The site isn't about me. People can message me for that |
 | D12 | 1 Jan 2027 | The twin runs on a free model with a daily limit, and nothing typed is saved | It can't run up a bill, and your questions are yours |
 | D13 | 1 Jan 2027 | The twin never does your sums | AI is bad at arithmetic. Loan check is tested |
+| D14 | 1 Jan 2027 | The report can be emailed: you type an address and it's sent once. This changes D6 | People expect it. It falls back to your own email app if sending is off |
+| D15 | 1 Jan 2027 | The server writes the email from numbers, never from text it's given | So nobody can use my address to send their own words to someone |
+| D16 | 1 Jan 2027 | Resend delivers it, on the free plan, from mail.russel.in | ₹0 for up to 100 a day, and then it stops. Cloudflare's own sender needs the paid plan to email visitors, which would also take the cap off the AI twin |
+| D17 | 1 Jan 2027 | Every app states what it keeps and what it sends | So the picture stays true as apps are added |

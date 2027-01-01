@@ -20,11 +20,12 @@ const more = Sums.run(owed, 8, emi, { more: 3000 });
 | File | What |
 | --- | --- |
 | `index.html` | The page |
-| `app.js` | The screen: inputs, chart, report and messages |
+| `app.js` | The screen: inputs, chart and buttons |
 | `sums.js` | The sums. It never touches the page |
+| `report.js` | What it says, in words. The page and the email both use it |
 | `tests/loan.test.mjs` | The sums against a second method, on 200 made-up loans |
 | `tests/loan.spec.mjs` | The page, on a phone and a laptop |
 
 ## What runs where
 
-Everything runs in the browser. There's no server part, and nothing you type is sent anywhere.
+Everything runs in the browser, except "Email it to me". That sends the numbers and the address to `/api/email`, which writes the same report and sends it. The address and the numbers aren't saved or logged.

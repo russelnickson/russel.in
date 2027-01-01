@@ -3,5 +3,9 @@
   "name": "AI twin",
   "line": "Ask about anything I’ve built, or how I’d think it through. It’s an AI that talks like me. It isn’t me.",
   "live": "Ask my AI twin",
-  "api": "/api/twin"
+  "api": "/api/twin",
+  "data": {
+    "keeps": "Nothing. The chat is gone when you close the page",
+    "sends": "Your question and the last few messages, to Cloudflare’s AI, which answers and doesn’t keep them"
+  }
 }

@@ -34,8 +34,7 @@ test("what you can do adds up, and goes into the report", async ({ page }) => {
   const wa = new URL(await page.locator("#keep [data-send=wa]").getAttribute("href"));
   expect(wa.origin + wa.pathname).toBe("https://wa.me/");
   expect(wa.searchParams.get("text")).toContain("₹6.1 lakh less interest");
-  const mail = decodeURIComponent(await page.locator("#keep [data-send=mail]").getAttribute("href"));
-  expect(mail).toMatch(/^mailto:\?subject=My loan check&body=/);
+  await expect(page.locator("#keep [data-send=wa]")).toHaveText("Share via WhatsApp");
   await page.click("#keep a[href='#report']");
   await expect(page.locator("#rep")).toBeVisible();
   await expect(page.locator("#app")).toBeHidden();
@@ -69,4 +68,34 @@ test("the picture to share has no amounts to leak", async ({ page }) => {
   await expect(page.locator("#im")).toHaveAttribute("alt", "Out of every ₹100, ₹75 is interest.");
   await page.click("#pic [data-close]");
   await expect(page.locator("#pic")).toBeHidden();
+});
+
+test("the report is emailed to the address you type", async ({ page }, info) => {
+  await page.goto("/loan/");
+  await expect(page.locator("#keep [data-how]")).toContainText("you type an address");
+  await page.check("#c2");
+  await page.click("#keep [data-send=mail]");
+  await expect(page.locator("#mail-to")).toBeFocused();
+  expect(await axe(page)).toEqual([]);
+  expect(decodeURIComponent(await page.locator("#mail-own").getAttribute("href"))).toMatch(/^mailto:\?subject=My loan check&body=My loan check/);
+  const note = page.locator("#mail-n"), send = async (to) => { await page.fill("#mail-to", to); await page.click("#mail-go"); };
+  await send("not an address");
+  await expect(note).toContainText("doesn\u2019t look like");
+  const asked = page.waitForRequest("**/api/email");
+  await send(`me-${info.project.name.replace(" ", "")}@example.com`);
+  expect((await asked).postDataJSON()).toMatchObject({ app: "loan", data: { p: 3500000, more: 3000, yearly: 1 } });
+  await expect(note).toContainText("Sent.");
+  await expect(page.locator("#mail-to")).toHaveValue("");
+  await send("down@example.com");
+  await expect(note).toContainText("didn\u2019t send");
+  await page.click("#mail [data-close]");
+  await expect(page.locator("#mail")).toBeHidden();
+});
+
+test("without a sender, the button opens your own email app", async ({ page }) => {
+  await page.route("**/api/email", (r) => r.fulfill({ json: { ok: false } }));
+  await page.goto("/loan/");
+  await expect(page.locator("#keep [data-how]")).toContainText("your own email or WhatsApp");
+  expect(decodeURIComponent(await page.locator("#keep [data-send=mail]").getAttribute("href"))).toMatch(/^mailto:\?subject=My loan check&body=/);
+  await expect(page.locator("#keep [data-send=mail]")).not.toHaveAttribute("aria-haspopup");
 });

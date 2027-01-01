@@ -16,7 +16,7 @@ That makes `src/apps/rate/` and its first tests. The app will be at `russel.in/r
 
 | File | What goes in it | Where it shows up |
 | --- | --- | --- |
-| `app.json` | Name, one line, place on the shelf | Home page, menus, live check |
+| `app.json` | Name, one line, place on the shelf, and what data it keeps and sends | Home page, menus, live check, [Where the data lives](data.md) |
 | `card.html` | A small picture | Home page |
 | `index.html`, `app.js` | The screen | `/rate/` |
 | `sums.js` | The sums, with no mention of the page | `/rate/sums.js` |
@@ -30,6 +30,7 @@ You don't edit the home page, Docs, Dev, Help, the find box, the sitemap, the li
 
 - Nothing may send what a visitor types anywhere, unless the page says so next to the box and the [privacy page](privacy.md) explains it.
 - If it needs a server, add `functions/api/rate.js` and put `"api": "/api/rate"` in `app.json`. It must answer a plain visit with `{"ok":true}`, so the live check can watch it.
+- To let people email a report, add `report.js` with `fromNumbers`, `plain` and `html`, as Loan check does. Then put `{{email}}` at the end of `index.html` and call `email()` from `/send.js`. The report must be written from numbers or fixed choices, never from text someone typed.
 - If it adds a running cost, write the monthly cost in the pull request first.
 
 ## Before it goes live

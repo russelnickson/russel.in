@@ -27,7 +27,8 @@ const apps = readdirSync("src/apps");
 for (const a of apps) {
   const need = ["app.json", "index.html", "card.html", "docs.md", "help.md", "dev.md"].map((f) => `src/apps/${a}/${f}`).concat(`tests/${a}.spec.mjs`);
   for (const f of need) if (!existsSync(f)) bad.push(`${f}: missing`); else if (/\bTODO\b/.test(readFileSync(f, "utf8"))) bad.push(`${f}: still has a TODO`);
-  const { order, name, line, live } = JSON.parse(readFileSync(`src/apps/${a}/app.json`, "utf8"));
+  const { order, name, line, live, data } = JSON.parse(readFileSync(`src/apps/${a}/app.json`, "utf8"));
+  if (!data?.keeps || !data?.sends) bad.push(`${a}/app.json: "data" must say what the app keeps and what it sends`);
   if (!order || !name || !line || !live) bad.push(`${a}/app.json: needs order, name, line and live`);
   else if (!text[`public/${a}/index.html`].includes(live)) bad.push(`${a}: the page doesn't say "${live}", so the live check would fail`);
 }

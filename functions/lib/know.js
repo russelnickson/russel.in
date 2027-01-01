@@ -54,7 +54,19 @@ export const PARTS = [
   "app": "Loan check",
   "path": "/help/loan",
   "title": "Who can see my loan numbers?",
-  "text": "Nobody. They stay in your browser, on your device. They leave it only if you send the report to someone yourself, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
+  "text": "Nobody. They stay in your browser, on your device. They leave it only if you share the report, have it emailed, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
+ },
+ {
+  "app": "Loan check",
+  "path": "/help/loan",
+  "title": "What happens to my email address?",
+  "text": "It’s used once, to send you the report. I don’t save it or add you to a list. Resend, the service that delivers the email, keeps a copy for 30 days. You can use your own email app instead."
+ },
+ {
+  "app": "Loan check",
+  "path": "/help/loan",
+  "title": "My email didn’t arrive. What now?",
+  "text": "Give it a few minutes and look in spam. Check the address for a typo and send it again. Each address can get three different reports in 24 hours."
  },
  {
   "app": "Loan check",
@@ -162,7 +174,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/privacy",
   "title": "Your loan numbers",
-  "text": "They stay in your browser, on your device. Loan check saves them there so they’re still there when you come back. There’s no account, and nothing sends them to me. Tap \"Clear them\" on Loan check to remove them. Clearing your browser’s data does the same."
+  "text": "They stay in your browser, on your device. Loan check saves them there so they’re still there when you come back. There’s no account, and nothing sends them anywhere unless you share or email your report. Tap \"Clear them\" on Loan check to remove them. Clearing your browser’s data does the same."
  },
  {
   "app": "",
@@ -174,13 +186,13 @@ export const PARTS = [
   "app": "",
   "path": "/docs/privacy",
   "title": "When something else leaves your device",
-  "text": "- Email it to me, WhatsApp it to me: these open your own email or WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Make a picture to share: the picture shows a share out of ₹100. It never has your amounts."
+  "text": "- Share via WhatsApp: this opens your own WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report and hands it to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Make a picture to share: the picture shows a share out of ₹100. It never has your amounts."
  },
  {
   "app": "",
   "path": "/docs/privacy",
   "title": "Cookies and tracking",
-  "text": "My code sets no cookies and has no analytics, adverts or trackers. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. See Cloudflare’s privacy policy."
+  "text": "My code sets no cookies and has no analytics, adverts or trackers. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. The full list of what sits where is in Where the data lives."
  },
  {
   "app": "",
@@ -190,15 +202,39 @@ export const PARTS = [
  },
  {
   "app": "",
+  "path": "/docs/data",
+  "title": "In short",
+  "text": "There’s no database and there are no accounts. I don’t hold a list of visitors, users or email addresses."
+ },
+ {
+  "app": "",
+  "path": "/docs/data",
+  "title": "App by app",
+  "text": "App What it keeps What leaves your device Loan check Your loan numbers, in your browser on your device, until you tap \"Clear them\" Nothing by itself. A report goes out only when you share it or email it AI twin Nothing. The chat is gone when you close the page Your question and the last few messages, to Cloudflare’s AI, which answers and doesn’t keep them Each app says this about itself in its app.json , and the checks refuse an app that doesn’t."
+ },
+ {
+  "app": "",
+  "path": "/docs/data",
+  "title": "Everything else",
+  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits Not counted by my code Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
+ },
+ {
+  "app": "",
+  "path": "/docs/data",
+  "title": "What I can count",
+  "text": "Cloudflare’s dashboard shows me totals for the whole domain, such as requests and countries. Those include bots, so I don’t treat them as visitors. I can’t see which app people use, or whether they finish."
+ },
+ {
+  "app": "",
   "path": "/docs/architecture",
   "title": "The idea",
-  "text": "Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin needs a server, and that’s one small function. Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second."
+  "text": "Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin and the emailed report need a server, and each is one small function. Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second."
  },
  {
   "app": "",
   "path": "/docs/architecture",
   "title": "Where things are",
-  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help functions/api/ The AI twin’s server part functions/lib/know.js What the twin knows. The build writes it src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ One set for each app, and one for every page on a phone and a laptop public/ The built site. Never edit it by hand"
+  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app functions/api/ The server parts: the AI twin, and sending a report functions/lib/ What the twin knows, and which apps have a report to send. The build writes both src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ One set for each app, and one for every page on a phone and a laptop public/ The built site. Never edit it by hand"
  },
  {
   "app": "",

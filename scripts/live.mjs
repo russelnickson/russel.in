@@ -17,6 +17,7 @@ else {
   const see = async (path, says) => { const r = await get(path).catch((e) => ({ status: e.name, text: "" })); if (r.status !== 200 || !r.text.includes(says)) wrong.push(`${path} is wrong (${r.status})`); };
   await see("/", "Built so far");
   await see("/find.json", "{");
+  await see("/api/email", '"ok":');
   for (const a of apps) {
     await see(`/${a.slug}/`, a.live);
     for (const k of ["docs", "help", "dev"]) await see(`/${k}/${a.slug}`, a.name);
