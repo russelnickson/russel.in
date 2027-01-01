@@ -14,18 +14,17 @@ for (let i = 0; i < 20 && !current; i++) {
 }
 if (!current) wrong.push("the latest version isn't the one being served");
 else {
-  const see = async (path, says) => { const r = await get(path).catch((e) => ({ status: e.name, text: "" })); if (r.status !== 200 || !r.text.includes(says)) wrong.push(`${path} is wrong (${r.status})`); };
-  await see("/", "Built so far");
-  await see("/find.json", "{");
-  await see("/api/email", '"ok":');
-  await see("/api/console", '"in":false');
-  await see("/api/from", '"ok":true');
-  await see("/api/feedback", '"ok":true');
-  for (const a of apps) {
-    await see(`/${a.slug}/`, a.live);
-    for (const k of ["docs", "help", "dev"]) await see(`/${k}/${a.slug}`, a.name);
-    if (a.api) await see(a.api, '"ok":true');
-  }
+  // Just after a release some of Cloudflare's servers are a few seconds behind, so a wrong answer gets three more looks over a minute.
+  const see = async (path, says) => {
+    for (let i = 0, r; i < 4; i++) {
+      if (i) await new Promise((ok) => setTimeout(ok, 20000));
+      r = await get(path).catch((e) => ({ status: e.name, text: "" }));
+      if (r.status === 200 && r.text.includes(says)) return;
+      if (i === 3) wrong.push(`${path} is wrong (${r.status})`);
+    }
+  };
+  await Promise.all([["/", "Built so far"], ["/find.json", "{"], ["/api/email", '"ok":'], ["/api/console", '"in":false'], ["/api/from", '"ok":true'], ["/api/feedback", '"ok":true'],
+    ...apps.flatMap((a) => [[`/${a.slug}/`, a.live], ...["docs", "help", "dev"].map((k) => [`/${k}/${a.slug}`, a.name]), ...(a.api ? [[a.api, '"ok":true']] : [])])].map((s) => see(...s)));
 }
 console.log(wrong.join("\n") || `All well: ${apps.length} apps.`);
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `fail=${wrong.join("; ")}\n`);
