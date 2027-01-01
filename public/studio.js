@@ -8,7 +8,7 @@ const casper = (text = "") => document.dispatchEvent(new CustomEvent("ask-casper
 ask.addEventListener("submit", (e) => { e.preventDefault(); const q = ask.elements.askc; casper(q.value.trim()); q.value = ""; });
 
 async function live() {
-  const { room } = await import("./room/room.js?v=c452322bfa74"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
+  const { room } = await import("./room/room.js?v=5912a3f503bb"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
   set.classList.add("live"); set.classList.remove("still"); set.room = R;
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, inside = ([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1, free = (e) => !e.target.closest?.("a,button,input,label,dialog,.cs-dock");
   // He drifts after the cursor, or towards a touch. Press him and his chat opens.

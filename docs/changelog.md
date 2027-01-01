@@ -4,6 +4,7 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
+- Casper's chat is calmer: one box, a way to stop him, and two things to ask next. On a phone it's a drawer you can pull down.
 - A new home page: a studio at night, with Casper as the only light. Move, and he follows. Press him, or type in the banner, and he answers.
 - A new wordmark, with a red leaf for the dot of the i.
 - The small Casper in the corner is whole now. On phones he used to be cut off.

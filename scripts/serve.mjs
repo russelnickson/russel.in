@@ -19,6 +19,7 @@ const AI = {
     const asked = messages.at(-1).content;
     if (!stream) return { response: '{"fact":5,"kind":4,"why":"A pretend judge"}' };
     if (asked === "be resting") throw new Error("out of free answers");
+    if (asked === "be slow") return new ReadableStream({ async start(c) { const e = new TextEncoder(); try { for (const w of "One slow word at a time and then some more".split(" ")) { c.enqueue(e.encode(`data: ${JSON.stringify({ choices: [{ delta: { content: `${w} ` } }] })}\n\n`)); await new Promise((r) => setTimeout(r, 700)); } c.close(); } catch { /* stopped */ } } });
     const say = ["This is a pretend answer to: ", asked, " [1]. He said \u201ca quote that is not in my notes\u201d. Have a look at /loan/ or /docs/loan.", "\n\nIt isn\u2019t the real model."];
     return new Blob([...say.map((t) => `data: ${JSON.stringify({ choices: [{ delta: { content: t } }] })}\n\n`), "data: [DONE]\n\n"]).stream();
   },
@@ -45,7 +46,9 @@ async function api(file, req, res) {
   const chunks = []; for await (const c of req) chunks.push(c);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
   const r = await run({ request, env: { AI, DB, ...EMAIL }, waitUntil() {} });
-  res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
+  res.writeHead(r.status, Object.fromEntries(r.headers));
+  if (r.body) { const reader = r.body.getReader(); res.on("close", () => reader.cancel().catch(() => {})); for (let x; !(x = await reader.read()).done;) res.write(x.value); }
+  res.end();
 }
 
 createServer((req, res) => {

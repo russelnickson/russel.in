@@ -1,6 +1,6 @@
 // A one-page A4 report in the Tinker Labs look, for any app. The same drawing makes the PDF, here or on the server, and the preview on the page (paper.js).
 // It touches neither the page nor the network, and the same numbers always make the same file.
-import { FONTS, ART } from './report-parts.js?v=c452322bfa74';
+import { FONTS, ART } from './report-parts.js?v=5912a3f503bb';
 export { ART };
 export const W = 595, H = 842;
 export const INK = { night: '#0f1219', raised: '#fdeedd', paper: '#fff8ee', ink: '#1b1a21', muted: '#6a4f4b', line: '#ecd3bd', deep: '#94585a', glow: '#e39a7e', lamp: '#fff1dc', soft: '#c9b3a5', link: '#a63a24', spark: '#f0735a', unlit: '#57383f' };
