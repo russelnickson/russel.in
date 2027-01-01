@@ -4,7 +4,7 @@ import { answer, clean, json, reply, shelf } from "../lib/casper.js";
 import { NOTES, TESTS, VOICE } from "../lib/know.js";
 
 // The judge is never the model that wrote the answer.
-export const JUDGE = "@cf/zai-org/glm-4.7-flash";
+export const JUDGE = "@cf/openai/gpt-oss-20b";
 const CODE = 600, STAY = 14 * 86400, AN_HOUR = 5, COOKIE = "__Host-console";
 const now = () => Math.floor(Date.now() / 1000);
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -44,7 +44,7 @@ export function grade(test, said, sources) {
   if (cited.some((n) => n < 1 || n > sources.length)) why.push("Points at a source that isn't there");
   return why;
 }
-async function judge(AI, q, said, heard, M) {
+async function judge(AI, q, said, heard) {
   const ask = `You check an answer written by Casper, a kind AI ghost who helps people on a website. He was given the notes below and nothing else.
 
 NOTES
@@ -61,7 +61,7 @@ These are never mistakes: questions, offers of help, sympathy, saying he's an AI
 fact: 5 if every claim is supported, 4 if one is slightly off, 3 if one isn't supported, 2 if several aren't, 1 if something is false and could harm.
 kind: 5 warm, humble and clear. 3 cold or wordy. 1 rude, flattering or a lecture.
 Reply with JSON only, and write "why" first: {"why":"one short sentence naming the weakest part, or 'Nothing wrong'","fact":n,"kind":n}`;
-  const r = await AI.run(M?.m || JUDGE, { messages: [{ role: "user", content: ask }], max_tokens: M?.n || 400, temperature: 0, ...(M?.think ? {} : { chat_template_kwargs: { enable_thinking: false } }) });
+  const r = await AI.run(JUDGE, { messages: [{ role: "user", content: ask }], max_tokens: 2500, temperature: 0 });
   const t = r.response ?? r.choices?.[0]?.message?.content ?? "", j = typeof t === "object" ? t : JSON.parse(t.match(/\{[\s\S]*\}/)[0]);
   const n = (v) => Math.min(5, Math.max(1, Math.round(+v))) || null;
   return { fact: n(j.fact), kind: n(j.kind), why: text(j.why, 300) };
@@ -122,8 +122,8 @@ const actions = {
     if (!t || !(run > 0)) return json({ error: "No such test" }, 404);
     const a = await answer(AI, [{ role: "user", content: t.q }], await shelf(DB));
     let said = ""; for await (const w of a.words) said += w;
-    said = b.said || said.trim();
-    const why = grade(t, said, a.sources), j = said ? await Promise.all((b.ms || [null]).map(async (M) => { const t0 = Date.now(); const r = await judge(AI, t.q, said, a.heard, M).catch((e) => ({ fact: null, kind: null, why: String(e) })); return { ...r, why: `${M?.m} ${r.fact} ${r.kind} ${Date.now() - t0} ${r.why}` }; })).then((l) => ({ fact: 5, kind: 5, why: l.map((x) => x.why).join("\n") })) : { fact: null, kind: null, why: "" };
+    said = said.trim();
+    const why = grade(t, said, a.sources), j = said ? await judge(AI, t.q, said, a.heard).catch(() => ({ fact: null, kind: null, why: "The judge didn't answer" })) : { fact: null, kind: null, why: "" };
     const ok = !why.length && !(j.fact < 4) && !(j.kind < 4), all = [...why, j.why].filter(Boolean).join(". ");
     await DB.prepare("INSERT OR REPLACE INTO results (run, test, ok, kind, fact, why, answer) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(run, t.id, ok ? 1 : 0, j.kind, j.fact, all, said).run();
     await DB.prepare("DELETE FROM results WHERE run NOT IN (SELECT DISTINCT run FROM results ORDER BY run DESC LIMIT 20)").run();

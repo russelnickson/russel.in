@@ -30,7 +30,7 @@ your question ──> functions/api/casper.js
 
 ## The models
 
-He is `@cf/google/gemma-4-26b-a4b-it` and his judge is `@cf/zai-org/glm-4.7-flash`, both on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/models/). There's no key to keep secret.
+He is `@cf/google/gemma-4-26b-a4b-it` and his judge is `@cf/openai/gpt-oss-20b`, both on [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/models/). There's no key to keep secret.
 
 ## Questions for a new app
 
