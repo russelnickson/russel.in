@@ -1,5 +1,5 @@
 // Casper's own page. The chat itself is in src/casper.js, which every page shares.
-import { room, hello } from "../casper.js?v=78505978c778";
+import { room, hello } from "../casper.js?v=d5b14863a877";
 const el = document.getElementById("room");
 document.getElementById("hello").textContent = hello();
 room(el, { asks: JSON.parse(document.body.dataset.asks) });

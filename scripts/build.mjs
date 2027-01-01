@@ -20,10 +20,10 @@ function parse(text) {
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
 const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{robot}}", svg("robot")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
-// The rating box. Its words come from "feedback" in the app's app.json. The lamp gets brighter with each step.
+// The rating box. Its words come from "feedback" in the app's app.json. Casper gets brighter with each step.
 const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];
 const choices = (list, when, ask) => `<fieldset data-when="${when}" hidden><legend>${ask}</legend>${list.map((t) => `<label class="ct-check"><input type="radio" name="fb-pick-${when}" value="${esc(t)}"> ${esc(t)}</label>`).join("")}</fieldset>`;
-const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app="${a.slug}" data-score="0"><div class="w"><svg viewBox="0 0 400 370" aria-hidden="true"><g class="rings">${[172, 138, 106, 76, 50].map((r, i) => `<circle class="g${5 - i}" cx="200" cy="140" r="${r}"/>`).join("")}</g><svg x="95" y="115" width="210" height="252">${svg("casper").replace(/^<svg([^>]*)>|<\/svg>$/g, (_, a) => (a ? `<g class="cs">` : "</g>"))}</svg></svg>
+const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app="${a.slug}" data-score="0"><div class="w">${svg("casper")}
 <form><fieldset class="fb-rate"><legend class="ct-heading">${esc(a.feedback.ask)}</legend><div>${LIGHT.map((t, i) => `<label><input type="radio" name="fb-score" value="${i + 1}"><i class="s${i + 1}"></i><span>${t}</span></label>`).join("")}</div></fieldset>
 <div class="fb-more" hidden>${choices(a.feedback.low, "low", "What’s still dark?")}${choices(a.feedback.high, "high", "What will you do next?")}<label for="fb-note">Anything you’d change? <span class="ct-muted">If you like</span></label><textarea id="fb-note" rows="2" maxlength="500"></textarea><button class="ct-btn">${svg("send")}Send</button></div>
 <p class="ct-small" role="status" tabindex="-1"></p><p class="ct-small ct-muted">Your rating is saved when you tap it. No name, and none of your numbers. <a class="ct-link" href="/docs/privacy">Privacy</a></p></form></div></section>`;

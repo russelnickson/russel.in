@@ -40,3 +40,4 @@ What I chose and why, newest last.
 | D34 | 1 Jan 2027 | Small movements only: they never block a tap, and they stop if your device asks for less motion | They should be felt, not noticed |
 | D35 | 1 Jan 2027 | The site is called Tinker Labs, with the line "Experiments in AI, architecture, and systems by Russel". The lit dot moves to the i in Tinker | It says what this is: I try things and show the working. It leaves room for more than money apps |
 | D36 | 1 Jan 2027 | The name always travels with "by Russel" or russel.in, and the address stays russel.in | Other people use similar names, so the name alone wouldn't find me |
+| D37 | 1 Jan 2027 | Casper has no lamp and no circle around him. He just floats, with a thin outline so he shows on light pages. The rating box dims and brightens him instead | The lamp belongs to the robot and the i in Tinker. In a circle he looked boxed in |
