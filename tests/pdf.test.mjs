@@ -12,7 +12,7 @@ test("the report is one A4 page with every word on it, from small loans to crore
     assert.equal(file.match(/\/Type \/Page\b/g).length, 1);
     assert.ok(file.includes(`/MediaBox [0 0 ${W} ${H}]`) && W === 595 && H === 842);
     for (const [t, x, y, size, wide] of words) assert.ok(x >= 39 && x + wide <= 557 && y > size && y < 815, `${t} at ${x}, ${y}`);
-    assert.doesNotMatch(words.map((w) => w[0]).join(" "), /\?(?! )|undefined|NaN/);
+    assert.doesNotMatch(words.map((w) => w[0]).join(" "), /\?[^ ]|undefined|NaN/);
     // Every object is where the file says it is.
     const at = [...file.slice(file.lastIndexOf("xref\n0")).matchAll(/^(\d{10}) 00000 n/gm)];
     assert.equal(at.length, 15);
