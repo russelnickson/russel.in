@@ -1,6 +1,6 @@
 // Russel's console: what Casper knows, how he speaks, his tests, and what people said. Nothing here works without signing in (functions/api/console.js).
 // Everything that comes back is shown as text, never as HTML.
-import { room } from "./casper.js?v=9f7f32f1e7ae";
+import { room } from "./casper.js?v=53ec089741dc";
 const root = document.getElementById("con");
 const el = (tag, o = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(o)) k in n && k !== "list" ? (n[k] = v) : n.setAttribute(k, v); n.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false)); return n; };
 const post = (b) => fetch("/api/console", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
@@ -81,7 +81,7 @@ function tests(body) {
   };
   body.append(last.length ? el("div", { className: "sum" }, stat(`${last.filter((r) => r.ok).length} of ${last.length}`, "passed"), stat(avg("fact"), "right, out of 5"), stat(avg("kind"), "kind, out of 5"), stat(runs.slice(0, 6).reverse().map((n) => D.results.filter((r) => r.run === n && r.ok).length).join(", "), "passed in recent runs")) : "",
     el("div", { className: "tools" }, go, button("New test", () => { fresh.replaceChildren(edit({}, () => fresh.replaceChildren())); fresh.querySelector("input").focus(); }, "ct-btn quiet")), note,
-    el("p", { className: "ct-small ct-muted", textContent: `Each test asks the real Casper, using live notes only. Simple rules check the answer, then a different maker\u2019s AI scores it. A full run uses very roughly ${Math.max(1, Math.round(D.tests.length * .6))}% of the day\u2019s free answers, which visitors and webdefy.com share.` }), fresh, el("ul", { className: "list" }, [...D.tests].sort((a, b) => (by[a.id]?.ok ?? 1) - (by[b.id]?.ok ?? 1)).map(row)));
+    el("p", { className: "ct-small ct-muted", textContent: `Each test asks the real Casper, using live notes only. Simple rules check the answer, then a different maker\u2019s AI scores it. A full run uses very roughly ${Math.max(1, Math.round(D.tests.length * 1.1))}% of the day\u2019s free answers, which visitors and webdefy.com share.` }), fresh, el("ul", { className: "list" }, [...D.tests].sort((a, b) => (by[a.id]?.ok ?? 1) - (by[b.id]?.ok ?? 1)).map(row)));
 }
 function voice(body) {
   const n = D.notes.find((x) => x.kind === "voice") || { kind: "voice", title: "How Casper speaks", text: "", state: "live" }, t = el("textarea", { value: n.text, maxLength: 4000, rows: 14 }), note = el("p", { role: "status" });
