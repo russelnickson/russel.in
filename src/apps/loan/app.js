@@ -1,9 +1,7 @@
 import { grp, words, span, num, Sums } from './sums.js';
-import { LIM, stand, change, report, plain, points } from './report.js';
+import { LIM, stand, change, report, plain, points, note, toLink, fromLink, about, page } from './report.js';
 import { email } from '../send.js';
-import { pdf, save } from '../paper.js';
 import { bubble } from '../bubble.js';
-import { page } from './page.js';
 (function(){var $=function(i){return document.getElementById(i)},KEY='ct-loan',DEF={p:3500000,n:20,k:5,r:8,e:0,o:0,v1:0,v3:0,v4:.5},S,pct=0,whole=false;
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function load(){S=Object.assign({},DEF);try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');for(var a in DEF)if(typeof j[a]=='number'&&isFinite(j[a]))S[a]=j[a]}catch(e){}}
@@ -41,17 +39,22 @@ function moves(){var a=$('v1'),c=$('v3'),d=$('v4');a.max=Math.max(1000,Math.roun
  var r=$(id+'-r');if(r)r.addEventListener('input',function(){S[id]=+r.value;if(id!='r')S.v1=S.v3=0;keep();draw()})});
 ['v1','v3','v4'].forEach(function(id){$(id).addEventListener('input',function(){S[id]=+$(id).value;$('c'+id[1]).checked=true;keep();moves()})});
 ['c1','c2','c3','c4'].forEach(function(id){$(id).addEventListener('change',moves)});
-$('clear').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({},DEF);['c1','c2','c3','c4'].forEach(function(i){$(i).checked=false});$('c1').checked=true;$('ex').open=false;draw()});
+$('clear').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({},DEF);['c1','c2','c3','c4'].forEach(function(i){$(i).checked=false});$('c1').checked=true;$('ex').open=false;$('came').hidden=true;draw()});
 if('IntersectionObserver' in window){var mv=document.querySelector('.moves'),rs=$('res'),on={},bo=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.id||'mv']=e.isIntersecting});$('save').classList.toggle('on',!!on.mv&&!on.res)},{threshold:.15});bo.observe(mv);bo.observe(rs)}
 // report
 var now=function(){return report(S,P)};
-function links(){if(!base)return;var m='mailto:?subject='+encodeURIComponent('My loan check')+'&body='+encodeURIComponent(plain(now()).replace(/\n/g,'\r\n')),w='https://wa.me/?text='+encodeURIComponent(plain(now(),1));document.querySelectorAll('[data-send]').forEach(function(a){a.href=a.dataset.send=='wa'?w:m});help();paper()}
-// previews: the page and the message, as they'll arrive
-var sheet=$('sheet'),made=null,seen=false,wait;
-function draft(){var R=now(),C=change(S,L,P);return page(sheet,R,L,C).then(function(p){made=p;sheet.setAttribute('aria-label','Your report on one A4 page. It says what the WhatsApp message says.');return p})}
-function paper(){bubble($('bub'),plain(now(),1));made=null;if(!seen)return;clearTimeout(wait);wait=setTimeout(function(){draft().catch(function(){})},150)}
+function links(){if(!base)return;var m='mailto:?subject='+encodeURIComponent('My loan check')+'&body='+encodeURIComponent(plain(now()).replace(/\n/g,'\r\n'));document.querySelectorAll('[data-send=mail]').forEach(function(a){a.href=m});help();paper()}
+// take it with you: the page, and the message that goes with it. A phone can hand WhatsApp the PDF itself. A laptop can't, so there the message has a link that opens this report.
+var sheet=$('sheet'),seen=false,wait,kit,doc=null,phone=false,HOME=location.origin+'/loan/';
+var start=function(){return kit?Promise.resolve(kit):import('../paper.js').then(function(k){return k.ready().then(function(){return kit=k})})};
+function make(){var R=now();return kit.file('my-loan-check.pdf',about(R),function(p){page(p,R)})}
+function paper(){doc=null;say();if(!seen)return;clearTimeout(wait);wait=setTimeout(function(){start().then(function(k){if(!base)return;var R=now();doc=make();phone=k.canShare(doc);say();return k.preview(sheet,about(R),function(p){page(p,R)}).then(function(){if(!phone)return;var c=$('bub').querySelector('canvas');if(c){c.width=sheet.width;c.height=sheet.width*.5;c.getContext('2d').drawImage(sheet,0,0)}})}).catch(function(){})},150)}
+function msg(){return note(now(),phone?'https://russel.in/loan/':HOME+toLink(S,P),phone)}
+function say(){if(!base)return;var t=msg();document.querySelector('#keep [data-send=wa]').href='https://wa.me/?text='+encodeURIComponent(t);bubble($('bub'),phone?t:t.replace(/#\S+$/,'#…'),phone?{file:'my-loan-check.pdf',about:'1 page, PDF'}:{img:'/og-loan.png',title:'Loan check',about:'russel.in'});
+ $('wa-how').textContent=phone?'Pick WhatsApp in the menu that opens. The PDF goes with the message.':'WhatsApp doesn’t let a website attach a file here. So the message has a link that opens this report, or you can attach the PDF yourself.'}
+document.querySelector('#keep [data-send=wa]').addEventListener('click',function(e){if(!doc||!phone)return;e.preventDefault();var to=this.href;kit.share({files:[doc],text:msg()}).then(function(r){if(!r)location.href=to})});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();seen=true;paper()}},{rootMargin:'800px'}).observe($('keep'));else seen=true;
-$('pdf').addEventListener('click',function(){var n=$('pdf-n');clearTimeout(wait);n.textContent='';(made?Promise.resolve(made):draft()).then(function(p){return save(pdf(sheet,p,'My loan check'),'my-loan-check.pdf')}).then(function(r){n.textContent=r=='saved'?'Saved. Look in your downloads.':''}).catch(function(){n.textContent='The PDF didn’t work in this browser. You can share the message instead.'})});
+$('pdf').addEventListener('click',function(){var n=$('pdf-n');n.textContent='';var go=function(){var f=doc||make();if(!kit.canShare(f)){kit.download(f);n.textContent='Saved. Look in your downloads.';return}return kit.share({files:[f]}).then(function(r){if(!r){kit.download(f);n.textContent='Saved. Look in your downloads.'}})};(kit?Promise.resolve().then(go):start().then(go)).catch(function(){n.textContent='The PDF didn’t work in this browser. You can share the message instead.'})});
 var ask=$('ask-me');function help(){ask.href=ask.dataset.wa+'?text='+encodeURIComponent('Hi Russel, I have a question about Loan check.'+($('inc').checked&&base?'\n\n'+plain(now(),1):''))}
 $('inc').addEventListener('change',help);
 // picture, percentages only
@@ -64,4 +67,7 @@ var blob;$('mk').addEventListener('click',function(){document.fonts.ready.then(f
 $('shr').addEventListener('click',function(){navigator.share({files:[new File([blob],'loan-check.png',{type:'image/png'})]}).catch(function(e){if(e.name!='AbortError')$('pn').textContent='Sharing is blocked here. Press and hold the picture to save it.'})});
 // email: the page sends only the numbers, and the server writes the report from them
 email({app:'loan',data:function(){return Object.assign({p:S.p,n:S.n,k:S.k,r:S.r,e:S.e,o:S.o},P)},on:function(){document.querySelectorAll('[data-how]').forEach(function(n){n.textContent='The PDF and the message are made on your device, and you choose who gets them. For email, you type an address and I send it there once.'})}});
-load();$('c1').checked=true;draw()})();
+load();$('c1').checked=true;
+// A shared link brings its own numbers. They aren't saved over the ones on this device unless something is changed.
+var got=fromLink(location.hash);if(got){Object.assign(S,got.S,{v1:got.V.more,v3:got.V.lump,v4:got.V.cut||.5});[['c1','more'],['c2','yearly'],['c3','lump'],['c4','cut']].forEach(function(m){$(m[0]).checked=!!got.V[m[1]]});$('came').hidden=false;history.replaceState(null,'',location.pathname)}
+draw()})();

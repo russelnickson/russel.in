@@ -16,7 +16,7 @@ Update this in every pull request.
 
 ## Waiting on Russel
 
-- Send the first real emailed report, then say yes to switching email on for everyone.
+- Say yes to switching email on for everyone. It works on the preview.
 - Try "Get the PDF" on a real iPhone.
 - Optional: protect `main` on GitHub so a change can't be merged until CI passes (Settings, Branches).
 - Optional: an email address for help.

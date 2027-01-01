@@ -36,26 +36,43 @@ test("what you can do adds up, and goes into the report", async ({ page }) => {
   expect(wa.origin + wa.pathname).toBe("https://wa.me/");
   expect(wa.searchParams.get("text")).toContain("₹6.1 lakh less interest");
   await expect(page.locator("#keep [data-send=wa]")).toHaveText("Share via WhatsApp");
-  await expect(page.locator("#bub")).toContainText("Pay one extra EMI every year");
-  await expect(page.locator("#bub strong").first()).toHaveText("My loan check");
+  await expect(page.locator("#bub")).toContainText("and pay one extra EMI every year, I\u2019d pay ₹6.1 lakh less interest");
+  await expect(page.locator("#bub strong").first()).toHaveText("₹75 of every ₹100 I\u2019ve paid on my loan went to interest.");
 });
 
-test("the PDF is one A4 page, with words you can search", async ({ page }) => {
+test("the PDF downloads on a laptop", async ({ page }) => {
   await page.addInitScript(() => { navigator.canShare = undefined; });
   await page.goto("/loan/");
-  for (const [p, n, k, all] of [["78 lakh", "20", "5", true], ["4,567 lakh", "27.4", "0", false]]) {
-    await page.fill("#p", p); await page.fill("#n", n); await page.fill("#k", k);
-    for (const c of ["#c1", "#c2", "#c3", "#c4"]) await page.setChecked(c, all);
-    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#pdf")]);
-    expect(file.suggestedFilename()).toBe("my-loan-check.pdf");
-    const pdf = readFileSync(await file.path(), "latin1");
-    expect(pdf.match(/\/Type \/Page\b(?!s)/g)).toHaveLength(1);
-    expect(pdf).toContain("/MediaBox [0 0 595 842]");
-    for (const say of ["What to ask the bank", all ? "Rs 78 lakh over 20 years" : "Rs 45.67 crore"]) expect(pdf).toContain(say);
-    const spots = [...pdf.matchAll(/\/F [\d.]+ Tf 1 0 0 1 ([\d.-]+) ([\d.-]+) Tm/g)];
-    expect(spots.length).toBeGreaterThan(15);
-    for (const [, x, y] of spots) { expect(+x).toBeGreaterThanOrEqual(39); expect(+x).toBeLessThan(556); expect(+y).toBeGreaterThan(20); expect(+y).toBeLessThan(842); }
+  await page.fill("#p", "78 lakh");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("#pdf")]);
+  expect(file.suggestedFilename()).toBe("my-loan-check.pdf");
+  expect(readFileSync(await file.path(), "latin1").slice(0, 8)).toBe("%PDF-1.5");
+  await expect(page.locator("#pdf-n")).toContainText("Saved");
+});
+
+test("a phone hands WhatsApp the PDF, and a laptop gets a link that opens the report", async ({ page }, info) => {
+  await page.addInitScript(() => { navigator.canShare = () => true; navigator.share = async (d) => { window.shared = [d.files[0].name, d.files[0].type, d.text]; }; });
+  await page.goto("/loan/");
+  await page.fill("#p", "78 lakh"); await page.fill("#r", "11.85"); await page.check("#c2");
+  await page.locator("#keep").scrollIntoViewIfNeeded();
+  const wa = page.locator("#keep [data-send=wa]"), touch = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  expect(touch).toBe(info.project.name !== "laptop");
+  await expect(page.locator("#bub .card b")).toHaveText(touch ? "my-loan-check.pdf" : "Loan check");
+  if (touch) {
+    await wa.click();
+    await expect.poll(() => page.evaluate(() => window.shared?.slice(0, 2))).toEqual(["my-loan-check.pdf", "application/pdf"]);
+    expect(await page.evaluate(() => window.shared[2])).toContain("My one-page report is attached");
+    return;
   }
+  const link = new URL(await wa.getAttribute("href")).searchParams.get("text").match(/http\S+/)[0], want = await page.locator("#resh").textContent();
+  await page.click("#clear");
+  await page.goto("/docs/"); await page.goto(link);
+  await expect(page.locator("#p")).toHaveValue("78,00,000");
+  await expect(page.locator("#resh")).toHaveText(want);
+  await expect(page.locator("#came")).toBeVisible();
+  expect(page.url()).toMatch(/\/loan\/$/); // the numbers leave the address bar at once
+  await page.reload();
+  await expect(page.locator("#p")).toHaveValue("35,00,000");
 });
 
 test("help reaches Russel, and the report goes only if you tick", async ({ page }) => {

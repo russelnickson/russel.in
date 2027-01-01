@@ -12,7 +12,7 @@ Any loan with a monthly EMI where interest is charged on what you still owe: hom
 
 ## Who can see my loan numbers?
 
-Nobody. They stay in your browser, on your device. They leave it only if you share the report, have it emailed, or add it to a message to me. "Clear them" on the Loan check page removes them.
+Nobody. They stay in your browser, on your device. They leave it only if you share the report or its link, have it emailed, or add it to a message to me. "Clear them" on the Loan check page removes them.
 
 ## What happens to my email address?
 
@@ -25,6 +25,10 @@ Give it a few minutes and look in spam. Check the address for a typo and send it
 ## How do I save the report as a PDF?
 
 Tap "Get the PDF". On a phone, your share menu opens with the file, so you can send it on WhatsApp or save it. On a computer, it goes to your downloads. It's always one A4 page, and it's made on your device.
+
+## How do I send the PDF on WhatsApp?
+
+On a phone, tap "Share via WhatsApp", pick WhatsApp in the menu, then choose who gets it. Some phones drop the message and send only the PDF. On a computer, the message has a link that opens your report with your numbers in it. To send the PDF from there, get it first and attach it in WhatsApp.
 
 ## What happens to my rating?
 

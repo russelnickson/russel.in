@@ -59,6 +59,10 @@ node scripts/ask.mjs https://your-preview.russel-in.pages.dev
 
 That's 12 questions from the same daily allowance the live site uses.
 
+## Changing the robot, the wordmark or the font
+
+Run `node scripts/og.mjs` for the sharing and email pictures, and `python3 scripts/report-parts.py` for the PDF. Then build.
+
 ## Undoing a change
 
 - **Fastest:** in the Cloudflare dashboard, open Workers & Pages, then `russel-in`, then Deployments. Pick the last good one and choose "Rollback to this deployment".

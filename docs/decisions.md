@@ -26,3 +26,6 @@ What I chose and why, newest last.
 | D20 | 1 Jan 2027 | The page and the WhatsApp message are shown before you take them | You can see what you'll get, and what someone else will see |
 | D21 | 1 Jan 2027 | Each app asks how clear things are now, on a lamp with five steps, then one question that depends on the answer | I want to know if it helped, not collect stars. Ratings are private: still no public comments |
 | D22 | 1 Jan 2027 | Feedback goes into Cloudflare D1, with the day but no name, address or device, and is deleted after a year | ₹0, in the account the site already uses, and it stops at its limit instead of charging |
+| D23 | 1 Jan 2027 | On a phone, "Share via WhatsApp" sends the PDF with a short note. On a computer it sends a link that opens the report. This changes the message in D20 | WhatsApp's links carry only words, never a file. A phone's share menu can carry one |
+| D24 | 1 Jan 2027 | The PDF is drawn as shapes and real text by our own small writer, in the browser and on the server | The emailed PDF and the downloaded one are the same file, sharp at any size and about 45 KB |
+| D25 | 1 Jan 2027 | Every script and stylesheet has the build's name in its address | Browsers keep files for four hours. On 1 January, a phone ran an old script on the new page and the boxes came up empty |

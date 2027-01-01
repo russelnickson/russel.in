@@ -54,7 +54,7 @@ export const PARTS = [
   "app": "Loan check",
   "path": "/help/loan",
   "title": "Who can see my loan numbers?",
-  "text": "Nobody. They stay in your browser, on your device. They leave it only if you share the report, have it emailed, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
+  "text": "Nobody. They stay in your browser, on your device. They leave it only if you share the report or its link, have it emailed, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
  },
  {
   "app": "Loan check",
@@ -73,6 +73,12 @@ export const PARTS = [
   "path": "/help/loan",
   "title": "How do I save the report as a PDF?",
   "text": "Tap \"Get the PDF\". On a phone, your share menu opens with the file, so you can send it on WhatsApp or save it. On a computer, it goes to your downloads. It’s always one A4 page, and it’s made on your device."
+ },
+ {
+  "app": "Loan check",
+  "path": "/help/loan",
+  "title": "How do I send the PDF on WhatsApp?",
+  "text": "On a phone, tap \"Share via WhatsApp\", pick WhatsApp in the menu, then choose who gets it. Some phones drop the message and send only the PDF. On a computer, the message has a link that opens your report with your numbers in it. To send the PDF from there, get it first and attach it in WhatsApp."
  },
  {
   "app": "Loan check",
@@ -192,7 +198,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/privacy",
   "title": "When something else leaves your device",
-  "text": "- Share via WhatsApp: this opens your own WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report and hands it to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Get the PDF: it’s made on your device. Nothing is uploaded. - Rate an app: your rating is saved when you tap it. If you add a choice or a note, that’s saved too. I keep them with the day and the app’s name, and nothing about who you are. They’re deleted after a year. Your loan numbers are never added. Please don’t put private details in a note. I can’t tell which rating is yours, "
+  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Get the PDF: it’s made on your device. Nothing is uploaded. - Rate an app: your rating is saved when you tap it. If you add a choice or a note, that’s saved to"
  },
  {
   "app": "",
@@ -240,13 +246,13 @@ export const PARTS = [
   "app": "",
   "path": "/docs/architecture",
   "title": "Where things are",
-  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/paper.js , src/bubble.js A one-page PDF in the site’s look, and a WhatsApp message as it will look, for any app src/feedback.js The feedback box, for any app db/ The feedback table functions/api/ The server parts: the AI twin, sending a report, and saving feedback functions/lib/ What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ One set for each app, and one for every page on a phone and a laptop public/ The built site. Never edit it by hand"
+  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/pdf.js , src/paper.js A one-page PDF in the site’s look, for any app, and its preview. The email uses the same one src/report-parts.js The font and drawings a report needs. Made by scripts/report-parts.py src/bubble.js A WhatsApp message as it will look src/feedback.js The feedback box, for any app db/ The feedback table functions/api/ The server parts: the AI twin, sending a report, and saving feedback functions/lib/ What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ On"
  },
  {
   "app": "",
   "path": "/docs/architecture",
   "title": "What the build fills in",
-  "text": ""
+  "text": "Every script and stylesheet address ends in the build’s name, such as ?v=5d19633c213c . So a browser can’t run an old script on a new page."
  },
  {
   "app": "",

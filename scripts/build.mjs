@@ -49,12 +49,8 @@ function page(path, { title, description, theme = "day", script, image = "/og.pn
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
-for (const f of ["mark.svg", "og.png", "og-loan.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-for (const f of ["style.css", "find.js", "send.js", "paper.js", "bubble.js", "feedback.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
-
-// The robot and the wordmark as picture files, for drawing on a report (src/paper.js).
-put("robot-night.svg", svg("robot").replace('viewBox="0 0 900 900"', 'viewBox="-200 0 1300 900" width="1300" height="900"'));
-put("word-night.svg", svg("word-techi").replace(/height="[^"]*"/, 'xmlns="http://www.w3.org/2000/svg" width="569" height="100"').replace('class="l"', 'fill="#fff1dc"').replace('class="d"', 'fill="#f0735a"'));
+for (const f of ["mark.svg", "og.png", "og-loan.png", "mail.png", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
+for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "bubble.js", "feedback.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");
@@ -131,8 +127,14 @@ put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`)
 put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 
 // version.json names this exact build, so the live check can tell when it is the one being served.
+// Every script and stylesheet carries that name too. Browsers keep files for hours, and an old script on a new page breaks it.
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : join(d, e.name)));
 const hash = createHash("sha256");
 for (const f of walk(OUT).sort()) hash.update(relative(OUT, f)).update(read(f));
-put("version.json", JSON.stringify({ build: hash.digest("hex").slice(0, 12) }) + "\n");
+const build = hash.digest("hex").slice(0, 12);
+for (const f of walk(OUT)) {
+  if (f.endsWith(".js")) writeFileSync(f, read(f, "utf8").replace(/((?:from|import)\s*\(?\s*)(["'])(\.{1,2}\/[^"']+\.js)\2/g, `$1$2$3?v=${build}$2`));
+  if (f.endsWith(".html")) writeFileSync(f, read(f, "utf8").replace(/(<script[^>]* src="\/[^"?]+\.js|<link rel="stylesheet" href="\/[^"?]+\.css)"/g, `$1?v=${build}"`));
+}
+put("version.json", JSON.stringify({ build }) + "\n");
 console.log(`Built ${pages.length} pages.`);
