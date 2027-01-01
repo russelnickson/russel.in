@@ -16,5 +16,8 @@ What changed on russel.in, newest first.
 - Docs, Dev and Help pages.
 - Second app: the AI twin. Ask it about anything I've built, or how I'd think something through.
 - A page that says where every kind of data lives.
+- The AI twin is now Casper, a small kind ghost who floats on every page. He shows where each answer came from.
+- The two previews on Loan check line up, and every action has its icon.
+- Easier to use: Apps in the menu on a phone, wider sliders, and a clear sign on answers that open.
 - Visits are counted without cookies, by Cloudflare Web Analytics.
 - Every app now has its own docs, help and dev page, and there's a box to find things.

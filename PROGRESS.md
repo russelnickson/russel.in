@@ -9,6 +9,7 @@ Update this in every pull request.
 - 1 January 2027: "Share via WhatsApp" with its icon, the emailed report (sent through Resend, live), and a page on where the data lives.
 - 1 January 2027: the report as one branded A4 page, made on the device. The page and the WhatsApp message are shown before you take them. Feedback box on every app, saved in D1. Live the same day, with the AI twin. Cloudflare Web Analytics is on.
 - 1 January 2027: one-page PDF by email and WhatsApp, clear send screens, and a fix for empty boxes on phones. Then links that open Loan check with its numbers and ticks, and daily totals for tagged links (UTM).
+- 1 January 2027: the AI twin became Casper, with sources on his answers, a private console (notes, tests, his manner), a small one on every page, and a full tidy of the screens.
 
 ## Next
 
@@ -17,6 +18,8 @@ Update this in every pull request.
 
 ## Waiting on Russel
 
+- Read the drafts in Casper's console, and make live the ones that are right.
+- Keep the name Casper, or pick another (decision D29).
 - Try "Get the PDF" on a real iPhone.
 - Optional: protect `main` on GitHub so a change can't be merged until CI passes (Settings, Branches).
 - Optional: an email address for help.

@@ -10,7 +10,7 @@ How changes go live, how to undo one, what's watched, and what it costs.
 4. Merge only when the checks are green. Cloudflare serves `main` at russel.in, usually within a minute or two.
 5. The live check (`.github/workflows/live.yml`) waits until russel.in serves that exact version.
 
-Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for the AI twin, the feedback database and the sender's address. Previews have their own feedback database. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
+Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for Casper, the database and the sender's address. Previews have their own feedback database. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
 
 ## Connecting email
 
@@ -77,15 +77,35 @@ SELECT source, medium, campaign, page, sum(n) AS visits FROM arrivals WHERE day 
 
 These are visits, not people, and ours are in there too. An ad blocker may hide some. It stops at 5,000 a day, and rows older than a year are deleted.
 
-## Changing the AI twin
+## The console
 
-The tests use a pretend model. So before merging a change to the twin, its rules or `about.md`, ask the real one on the preview and read the answers:
+[russel.in/console](https://russel.in/console) is where I look after Casper. It isn't linked from anywhere and search engines are asked to leave it out.
+
+To get in, type the owner's email address. A code arrives by email, works once, for ten minutes and five tries, with at most five codes an hour. The sign-in lasts 14 days on that browser. The page says the same thing for any address, so nobody can find out which one is right.
+
+| Tab | What it's for |
+| --- | --- |
+| What he knows | Add, edit, turn off or go back one step. Drafts reach only the console |
+| Try him | Talk to him with drafts included, and see which notes he was given |
+| Tests | Ask all the test questions, and see what passed and why |
+| How he speaks | His manner. The safety rules are in `functions/lib/casper.js` and change only with a pull request |
+| What people said | Ratings and tagged links. Casper's chats aren't kept, so they aren't there |
+
+The first time it's opened, it fills the database from `src/apps/casper/notes.json`, `voice.md` and `tests.json`. After that the database is the one that counts. "Download a copy" gives a backup.
+
+To change who can sign in, replace the row of kind `owner` in the table `keys`. Its `hash` is the SHA-256 of `russel.in owner ` followed by the address in small letters. Delete the rows of kind `session` to sign everyone out.
+
+The judge in Tests is a model from a different maker than Casper's own, so he never marks his own work.
+
+## Changing Casper
+
+The tests use a pretend model. So before merging a change to his rules, ask the real one on the preview and read the answers:
 
 ```
 node scripts/ask.mjs https://your-preview.russel-in.pages.dev
 ```
 
-That's 12 questions from the same daily allowance the live site uses.
+That's about 20 questions from the same daily allowance the live site uses.
 
 ## Changing the robot, the wordmark or the font
 
@@ -108,12 +128,12 @@ GitHub pauses scheduled checks in a public repository after 60 days with no acti
 | --- | --- |
 | Cloudflare Pages, free plan | ₹0 |
 | GitHub, public repository | ₹0 |
-| Cloudflare Workers AI, for the AI twin | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
+| Cloudflare Workers AI, for Casper | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
 | Resend, for emailed reports | ₹0 up to 100 a day and 3,000 a month, then it stops ([prices](https://resend.com/pricing)) |
 | Cloudflare D1, for feedback and tagged links | ₹0 up to 100,000 rows written a day, then it stops until midnight UTC ([prices](https://developers.cloudflare.com/d1/platform/pricing/)) |
 | Cloudflare Web Analytics | ₹0 |
 | The domain | Its yearly renewal |
 
-Nothing here can run up a bill on Cloudflare's free plan. **If the Cloudflare account ever moves to Workers Paid, the twin stops being capped** and is charged $0.011 for every 1,000 units above the free ones ([prices](https://developers.cloudflare.com/workers-ai/platform/pricing/)). Put a daily limit in `functions/api/twin.js` before that. The free plan is shared with webdefy.com, which is on the same account.
+Nothing here can run up a bill on Cloudflare's free plan. **If the Cloudflare account ever moves to Workers Paid, Casper stops being capped** and is charged $0.011 for every 1,000 units above the free ones ([prices](https://developers.cloudflare.com/workers-ai/platform/pricing/)). Put a daily limit in `functions/api/casper.js` before that. The free plan is shared with webdefy.com, which is on the same account.
 
 Anything else that costs money needs the cost in the pull request first.

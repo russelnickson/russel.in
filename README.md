@@ -4,7 +4,7 @@ Curious Techi: small things Russel Nickson builds to work everyday stuff out. Fr
 
 - **Live:** https://russel.in
 - [Loan check](https://russel.in/loan/), which shows where your home loan EMI has gone and what you can do about it
-- [AI twin](https://russel.in/twin/), which answers questions about the apps, in Russel's voice
+- [Casper](https://russel.in/casper/), a small AI ghost who answers for Russel and shows his sources
 
 ## Run it
 
@@ -27,7 +27,7 @@ npm run build && npm run check && npm test && npm run test:e2e
 npm run new -- rate "Rate check"
 ```
 
-Everything about an app lives in `src/apps/<app>/`. The home page, Docs, Dev, Help and the AI twin pick it up by themselves. See [adding an app](docs/adding-an-app.md).
+Everything about an app lives in `src/apps/<app>/`. The home page, Docs, Dev, Help and Casper pick it up by themselves. See [adding an app](docs/adding-an-app.md).
 
 ## Docs
 

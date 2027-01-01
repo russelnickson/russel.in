@@ -1,0 +1,17 @@
+{
+  "order": 2,
+  "name": "Casper",
+  "line": "A small, kind ghost who knows everything I’ve built and read. Ask him, and he’ll show you where the answer came from.",
+  "live": "Say hello to Casper",
+  "api": "/api/casper",
+  "asks": ["What has Russel built so far?", "Big EMI or small EMI?", "Is my phone listening to me?", "Who are you, really?"],
+  "data": {
+    "keeps": "The chat, in that browser tab only. It’s gone when you close the tab or tap \"Start again\"",
+    "sends": "Your question, the last few messages and the page you’re on, to Cloudflare’s AI, which answers and doesn’t keep them"
+  },
+  "feedback": {
+    "ask": "How clear was Casper?",
+    "low": ["He was wrong", "He didn’t get my question", "He went on too long", "Something didn’t work"],
+    "high": ["Try an app", "Ask him more", "Read where it came from", "Nothing, I was just curious"]
+  }
+}

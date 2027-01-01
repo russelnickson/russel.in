@@ -15,21 +15,21 @@ export const ASKS = {
    "Nothing yet, but now I know"
   ]
  },
- "twin": {
-  "ask": "How clear was the twin?",
+ "casper": {
+  "ask": "How clear was Casper?",
   "low": [
-   "It was wrong",
-   "It didn’t get my question",
-   "It was too long",
+   "He was wrong",
+   "He didn’t get my question",
+   "He went on too long",
    "Something didn’t work"
   ],
   "high": [
    "Try an app",
-   "Ask more",
-   "Read the docs",
+   "Ask him more",
+   "Read where it came from",
    "Nothing, I was just curious"
   ]
  }
 };
 // The pages functions/api/from.js counts visits to.
-export const PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/twin/","/docs/twin","/help/twin","/dev/twin","/docs/privacy","/docs/data","/docs/architecture","/docs/adding-an-app","/docs/operations","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];
+export const PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/casper/","/docs/casper","/help/casper","/dev/casper","/docs/privacy","/docs/data","/docs/architecture","/docs/adding-an-app","/docs/operations","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];

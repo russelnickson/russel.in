@@ -24,7 +24,7 @@ That makes `src/apps/rate/` and its first tests. The app will be at `russel.in/r
 | `help.md` | One `##` heading for each question people ask | `/help/rate` |
 | `dev.md` | How to reuse the code | `/dev/rate` |
 
-You don't edit the home page, Docs, Dev, Help, the find box, the sitemap, the live check or the AI twin. They all read these files.
+You don't edit the home page, Docs, Dev, Help, the find box, the sitemap, the live check or Casper. They all read these files.
 
 ## Rules
 

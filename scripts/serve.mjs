@@ -1,6 +1,7 @@
 // Serves public/ the way Cloudflare Pages does: clean addresses, 404.html, the headers in _headers, _redirects and functions/api/.
 // The AI and the email sender here are pretend ones, so running and testing the site is free. scripts/ask.mjs asks the real AI.
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { extname, join, normalize } from "node:path";
@@ -14,10 +15,11 @@ const isFile = (f) => existsSync(f) && statSync(f).isFile();
 const moved = Object.fromEntries(readFileSync("public/_redirects", "utf8").trim().split("\n").map((l) => { const [from, to, code] = l.split(/\s+/); return [from, [Number(code), to]]; }));
 
 const AI = {
-  async run(_, { messages }) {
+  async run(_, { messages, stream }) {
     const asked = messages.at(-1).content;
+    if (!stream) return { response: '{"fact":5,"kind":4,"why":"A pretend judge"}' };
     if (asked === "be resting") throw new Error("out of free answers");
-    const say = ["This is a pretend answer to: ", asked, ". Have a look at /loan/ or /docs/loan.", "\n\nIt isn\u2019t the real model."];
+    const say = ["This is a pretend answer to: ", asked, " [1]. He said \u201ca quote that is not in my notes\u201d. Have a look at /loan/ or /docs/loan.", "\n\nIt isn\u2019t the real model."];
     return new Blob([...say.map((t) => `data: ${JSON.stringify({ choices: [{ delta: { content: t } }] })}\n\n`), "data: [DONE]\n\n"]).stream();
   },
 };
@@ -29,24 +31,27 @@ globalThis.fetch = async (url, o) => {
   if (o.body.includes("refused@")) return say(422, "validation_error");
   if (o.body.includes("down@")) return say(500, "internal_server_error");
   if (sent.has(key) && sent.get(key) !== o.body) return say(409, "invalid_idempotent_request");
-  sent.set(key, o.body);
+  if (!key) codes.push(JSON.parse(o.body).subject.match(/^[\d ]+/)[0].trim()); else sent.set(key, o.body);
   return say(200);
 };
 // A pretend D1, with the real SQL, in memory.
-const sql = new DatabaseSync(":memory:"); for (const f of ["0001_feedback", "0002_arrivals"]) sql.exec(readFileSync(`db/${f}.sql`, "utf8"));
-const DB = { prepare: (q) => { const s = sql.prepare(q); let v = []; const me = { bind: (...x) => ((v = x), me), first: async () => s.get(...v), run: async () => s.run(...v) }; return me; } };
+const sql = new DatabaseSync(":memory:"); for (const f of ["0001_feedback", "0002_arrivals", "0003_casper"]) sql.exec(readFileSync(`db/${f}.sql`, "utf8"));
+const DB = { prepare: (q) => { const s = sql.prepare(q); let v = []; const me = { bind: (...x) => ((v = x), me), first: async () => s.get(...v), run: async () => s.run(...v), all: async () => ({ results: s.all(...v) }) }; return me; } };
+// The console's owner here is owner@example.com, and /last-code?ticket= says what was sent to them.
+const codes = [], sha = (t) => createHash("sha256").update(t).digest("hex"); sql.prepare("INSERT INTO keys (hash, kind) VALUES (?, 'owner')").run(sha("russel.in owner owner@example.com"));
 const EMAIL = process.env.NO_EMAIL ? {} : { RESEND_KEY: "pretend", EMAIL_FROM: "Curious Techi <reports@example.com>" };
 async function api(file, req, res) {
   const mod = await import(pathToFileURL(file)), run = mod[req.method === "POST" ? "onRequestPost" : "onRequestGet"];
   const chunks = []; for await (const c of req) chunks.push(c);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
-  const r = await run({ request, env: { AI, DB, ...EMAIL } });
+  const r = await run({ request, env: { AI, DB, ...EMAIL }, waitUntil() {} });
   res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
 }
 
 createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (moved[path]) return res.writeHead(moved[path][0], { location: moved[path][1] }).end();
+  if (path === "/last-code") { const t = new URL(req.url, "http://x").searchParams.get("ticket"), row = sql.prepare("SELECT code FROM keys WHERE hash = ?").get(sha(`russel.in ticket ${t}`)); return res.end(codes.find((c) => sha(`russel.in ${t} ${c.replace(" ", "")}`) === row?.code) || ""); };
   const fn = /^\/api\/[a-z0-9-]+$/.test(path) && `functions${path}.js`;
   if (fn && isFile(fn)) return api(fn, req, res).catch((e) => { console.error(e); res.writeHead(500).end(); });
   const base = join("public", normalize(path));

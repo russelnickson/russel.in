@@ -36,7 +36,7 @@ export function layout(out, { title, date, foot, band = 272 }) {
   p.box(0, 0, W, H, INK.paper); p.box(0, 0, W, band, INK.night);
   out.art('robot', W - 257, band - 292, 475 / 1300, [0, 0, W, band]);
   out.art('word', 40, 45, 110 / 569.19, [0, 0, W, band]);
-  p.text([[title + ',', INK.lamp], [date, INK.soft]], 40, 74, { size: 11 });
+  p.text(title, 40, 74, { size: 11, bold: true, fill: INK.lamp }); p.text(date, 50 + width(title, 11, true), 74, { size: 11, fill: INK.soft });
   p.rule(H - 54);
   p.text('russel.in' + foot.path, 40, H - 32, { size: 12, bold: true });
   p.text(foot.says, W - 40, H - 32, { size: 9.5, fill: INK.muted, right: true });
