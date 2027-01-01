@@ -3,7 +3,6 @@
 Update this in every pull request.
 
 ## Done
-
 - 1 January 2027: the site rebuilt as a shelf of small apps, with Loan check, docs, tests and live checks.
 - 1 January 2027: one folder per app, with Docs, Dev, Help, the find box and the live check filled in by the build. AI twin added as the second app.
 - 1 January 2027: "Share via WhatsApp" with its icon, the emailed report (sent through Resend, live), and a page on where the data lives.
@@ -13,6 +12,7 @@ Update this in every pull request.
 - 1 January 2027: Curious Techi became Tinker Labs on every page, the PDF, the email, the sharing pictures and in what Casper says. Casper redrawn without the lamp or the circle, with a new home page card and a small one who peeks over the edge. Loan check shows the report once, with the actions beside it. The home page tells search engines the name.
 - 1 January 2027: a new wordmark. The i in Tinker is short and red, and stands under the arm of the T.
 - 1 January 2027: the new look, step 1. The home page is a 3D studio lit by Casper, the name has a red leaf, the foot is small, and the corner Casper is whole. The steps after it: the chat window, the email screen, the other pages and their words, speed and search, then the written procedure.
+- 1 January 2027: the new look, step 2. Casper's chat panel redrawn: night colours, one box, stop, next questions, a drawer on phones that makes room for the keyboard.
 
 ## Next
 

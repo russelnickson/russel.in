@@ -51,3 +51,6 @@ What I chose and why, newest last.
 | D45 | 1 Jan 2027 | You can ask Casper straight from the banner | He is how a visitor finds things here |
 | D46 | 1 Jan 2027 | The name sits once, top left. The foot has only the address and one short line | Saying the name again told nobody anything new |
 | D47 | 1 Jan 2027 | The small Casper floats whole in the corner, and fades while you scroll. This changes D38 | Peeking over the edge looked like a mistake on a phone |
+| D48 | 1 Jan 2027 | Casper's chat is one dark panel. One box to type in, with send inside it, which turns into stop while he answers | The old one had a label, a box, a button and three lines of small print, and they ran into each other |
+| D49 | 1 Jan 2027 | On a phone it's a drawer. It closes with the x, a tap outside, or a pull down, and the keyboard waits until you tap the box | Opening the keyboard straight away hid the questions he suggests |
+| D50 | 1 Jan 2027 | A long answer grows below your question, and he offers two things to ask next | You read from the top, at your own pace |

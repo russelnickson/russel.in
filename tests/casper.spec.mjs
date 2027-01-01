@@ -10,7 +10,7 @@ test("ask, get an answer, and follow its link", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator(".msg.casper")).toHaveCount(2);
   await expect(page.locator(".msg img")).toHaveCount(0);
-  await expect(page.locator(".cs-go")).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeVisible();
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(await axe(page)).toEqual([]);
   await page.locator(".msg.casper").last().getByRole("link", { name: "russel.in/loan/" }).click();
@@ -42,7 +42,7 @@ test("he floats on every page, remembers the chat, and gets out of the way", asy
   const panel = page.getByRole("dialog", { name: "Casper" });
   await panel.getByRole("button", { name: "What should I ask my bank?" }).click();
   await expect(panel.locator(".msg.casper")).toContainText("pretend answer");
-  await expect(panel.locator(".cs-go")).toBeEnabled();
+  await expect(panel.getByRole("button", { name: "Ask", exact: true })).toBeVisible();
   expect(await axe(page)).toEqual([]);
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   await page.keyboard.press("Escape");
@@ -90,4 +90,34 @@ test("the small one is whole, never cut by the edge", async ({ page }) => {
   const box = await page.locator(".cs-btn svg").boundingBox(), { width, height } = page.viewportSize();
   expect(box.y + box.height).toBeLessThanOrEqual(height);
   expect(box.x + box.width).toBeLessThanOrEqual(width);
+});
+
+test("you can stop a long answer, keep what arrived, and ask the next thing", async ({ page }) => {
+  await page.goto("/casper/");
+  await page.fill("#q", "be slow");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".msg.casper")).toContainText("One slow");
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeDisabled();
+  await expect(page.locator(".msg.casper")).not.toContainText("some more");
+  await page.locator(".next .chip").first().click();
+  await expect(page.locator(".msg.casper").last()).toContainText("pretend answer");
+});
+
+test("his panel closes with the x, a tap outside, and a pull down on a phone", async ({ page, isMobile }) => {
+  await page.goto("/help");
+  const panel = page.getByRole("dialog", { name: "Casper" }), open = () => page.getByRole("button", { name: "Ask Casper" }).click();
+  await open();
+  await panel.getByRole("button", { name: "Close" }).click();
+  await expect(panel).toBeHidden();
+  if (!isMobile) return;
+  await open();
+  await expect(page.locator("#q")).not.toBeFocused(); // or the keyboard would cover the suggestions
+  await page.mouse.click(160, 20);
+  await expect(panel).toBeHidden();
+  await open();
+  await page.waitForTimeout(500);
+  const top = await panel.boundingBox();
+  await page.mouse.move(top.x + 150, top.y + 12); await page.mouse.down(); await page.mouse.move(top.x + 150, top.y + 160, { steps: 4 }); await page.mouse.up();
+  await expect(panel).toBeHidden();
 });

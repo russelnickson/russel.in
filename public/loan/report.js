@@ -1,6 +1,6 @@
 // What Loan check says, in words. The page and the email (functions/api/email.js) both use this, so they can't disagree.
-import { Sums, words, span } from './sums.js?v=c452322bfa74';
-export { page, about } from './page.js?v=c452322bfa74';
+import { Sums, words, span } from './sums.js?v=5912a3f503bb';
+export { page, about } from './page.js?v=5912a3f503bb';
 export const LIM = { p: [10000, 5e8], n: [.5, 40], k: [0, 40], r: [.5, 40], e: [0, 5e7], o: [0, 5e8] };
 const PLAN = { more: [0, 5e7], yearly: [0, 1], lump: [0, 5e8], cut: [0, 2] };
 export const points = (x) => x.toFixed(2).replace(/0$/, '') + ' points';
