@@ -1,30 +1,52 @@
 # How it's built
 
-Plain HTML, CSS and JavaScript, with no server and no database behind it.
+Plain HTML, CSS and JavaScript. The one small database holds feedback.
 
 ## The idea
 
-Each app runs fully in your browser. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run.
+Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin, the emailed report and feedback need a server, and each is one small function.
+
+Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second.
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
-| `src/pages/` | The home, dev, help and not-found pages |
-| `src/loan/` | Loan check: the page, `app.js` for the screen, `sums.js` for the sums |
+| `src/apps/<app>/` | Everything about one app. See [Adding an app](adding-an-app.md) |
+| `src/pages/` | The home, docs, dev, help and not-found pages |
+| `src/help.md` | Questions about the whole site |
+| `src/find.js` | The find box on Docs, Dev and Help |
+| `src/send.js` | "Email it to me", for any app |
+| `src/paper.js`, `src/bubble.js` | A one-page PDF in the site's look, and a WhatsApp message as it will look, for any app |
+| `src/feedback.js` | The feedback box, for any app |
+| `db/` | The feedback table |
+| `functions/api/` | The server parts: the AI twin, sending a report, and saving feedback |
+| `functions/lib/` | What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them |
 | `src/style.css` | One stylesheet: colours, type and every component |
 | `src/assets/` | Fonts, the two wordmarks, the robot and the sharing pictures |
-| `src/site.json` | Name, menu, WhatsApp number and the list of docs |
-| `docs/` | These pages. The site shows the same files you read on GitHub |
-| `scripts/` | Build, local server, checks and sharing pictures |
-| `tests/` | The sums, and the pages on a phone and a laptop |
+| `src/site.json` | Name, menu, WhatsApp number and the list of site docs |
+| `docs/` | The docs about the site itself. The same files you read on GitHub |
+| `wrangler.toml` | Cloudflare settings |
+| `scripts/` | Build, new app, local server, checks, live check and sharing pictures |
+| `tests/` | One set for each app, and one for every page on a phone and a laptop |
 | `public/` | The built site. Never edit it by hand |
+
+## What the build fills in
+
+```
+src/apps/loan/ ──> /loan/            the app
+                   /docs/loan        how it works
+                   /help/loan        questions
+                   /dev/loan         for developers
+                   home, Docs, Dev and Help lists
+                   find box, sitemap, live check, AI twin
+```
 
 ## Rules I keep to
 
 - The sums don't touch the page, and the page doesn't do sums. So the sums can be tested alone.
-- No third-party code reaches the browser. The one font is served from here.
-- The security rules in `src/_headers` let the page load files only from this site.
+- The only third-party code is Cloudflare's visit counter. The one font is served from here.
+- The security rules in `src/_headers` let the page load files only from this site, plus that counter.
 - Phone first: it works at 320 pixels wide, and everything you tap is easy to hit.
 - Pages meet WCAG 2.2 AA as far as automatic checks can tell.
 

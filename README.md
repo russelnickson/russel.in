@@ -3,7 +3,8 @@
 Curious Techi: small things Russel Nickson builds to work everyday stuff out. Free, no sign-up, no strings attached.
 
 - **Live:** https://russel.in
-- **First app:** [Loan check](https://russel.in/loan/), which shows where your home loan EMI has gone and what you can do about it
+- [Loan check](https://russel.in/loan/), which shows where your home loan EMI has gone and what you can do about it
+- [AI twin](https://russel.in/twin/), which answers questions about the apps, in Russel's voice
 
 ## Run it
 
@@ -18,7 +19,15 @@ Before a pull request:
 npm run build && npm run check && npm test && npm run test:e2e
 ```
 
-`npm run check` fails until the built files in `public/` are added to git.
+`npm run check` fails until the built files in `public/` and `functions/lib/` are added to git.
+
+## Add an app
+
+```bash
+npm run new -- rate "Rate check"
+```
+
+Everything about an app lives in `src/apps/<app>/`. The home page, Docs, Dev, Help and the AI twin pick it up by themselves. See [adding an app](docs/adding-an-app.md).
 
 ## Docs
 

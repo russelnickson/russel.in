@@ -1,24 +1,39 @@
 # Privacy
 
-What happens to the numbers you type, and what I can and can't see.
+What happens to what you type, and what I can and can't see.
 
-## Your numbers
+## Your loan numbers
 
-They stay in your browser, on your device. Loan check saves them there so they're still there when you come back. There's no account, no database and no form that sends them to me.
+They stay in your browser, on your device. Loan check saves them there so they're still there when you come back. There's no account, and nothing sends them anywhere unless you share or email your report.
 
 Tap "Clear them" on Loan check to remove them. Clearing your browser's data does the same.
 
-## When something leaves your device
+## What you ask the AI twin
 
-- **Email it to me, WhatsApp it to me:** these open your own email or WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose.
+Your question goes to Cloudflare, which runs the AI, along with the last few messages in the chat. That's the only way it can answer. My code doesn't save it or log it, and I can't read it. Cloudflare says it [doesn't keep what you type or train AI on it](https://developers.cloudflare.com/workers-ai/platform/data-usage/).
+
+The chat is gone when you close the page. Please leave out private details, such as account numbers.
+
+The twin can't see your Loan check numbers.
+
+## When something else leaves your device
+
+- **Share via WhatsApp:** this opens your own WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose.
+- **Email it to me:** you type an email address. Your numbers and that address go to my server, which writes the report and hands it to [Resend](https://resend.com/security/gdpr), the service that delivers it. My code doesn't save either one, and there's no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it's deleted. If you'd rather not, choose "Use my own email app instead". If sending is switched off, the button opens your own email app.
 - **WhatsApp me:** this opens a chat with me. I'll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I'll delete the chat if you ask.
+- **Get the PDF:** it's made on your device. Nothing is uploaded.
+- **Rate an app:** your rating is saved when you tap it. If you add a choice or a note, that's saved too. I keep them with the day and the app's name, and nothing about who you are. They're deleted after a year. Your loan numbers are never added. Please don't put private details in a note. I can't tell which rating is yours, so I can't find it to delete it later.
 - **Make a picture to share:** the picture shows a share out of ₹100. It never has your amounts.
 
 ## Cookies and tracking
 
-My code sets no cookies and has no analytics, adverts or trackers.
+There are no cookies, adverts or trackers that follow you.
 
-Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+I count visits with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/). A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses [no cookies and doesn't fingerprint you](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/). It never gets what you type. An ad blocker stops it, and the site works the same.
+
+Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+The full list of what sits where is in [Where the data lives](data.md).
 
 ## Questions
 

@@ -12,3 +12,17 @@ What I chose and why, newest last.
 | D6 | 1 Jan 2027 | The report goes through the visitor's own email or WhatsApp | It costs nothing and I never see it. I'll add an email service only if people need one |
 | D7 | 1 Jan 2027 | Help is a WhatsApp message to me | It's the quickest way to reach me |
 | D8 | 1 Jan 2027 | Docs, tests and code are open to read | So anyone can check the sums |
+| D9 | 1 Jan 2027 | Each app is one folder, and the site fills in its own lists | I'll keep adding apps. Nothing should depend on me remembering to edit five pages |
+| D10 | 1 Jan 2027 | The AI twin is back, as an app. It learns from the docs and help pages | It can explain each new thing I build without being taught again |
+| D11 | 1 Jan 2027 | The twin talks about the apps and how I think, not my career | The site isn't about me. People can message me for that |
+| D12 | 1 Jan 2027 | The twin runs on a free model with a daily limit, and nothing typed is saved | It can't run up a bill, and your questions are yours |
+| D13 | 1 Jan 2027 | The twin never does your sums | AI is bad at arithmetic. Loan check is tested |
+| D14 | 1 Jan 2027 | The report can be emailed: you type an address and it's sent once. This changes D6 | People expect it. It falls back to your own email app if sending is off |
+| D15 | 1 Jan 2027 | The server writes the email from numbers, never from text it's given | So nobody can use my address to send their own words to someone |
+| D16 | 1 Jan 2027 | Resend delivers it, on the free plan, from mail.russel.in | ₹0 for up to 100 a day, and then it stops. Cloudflare's own sender needs the paid plan to email visitors, which would also take the cap off the AI twin |
+| D17 | 1 Jan 2027 | Every app states what it keeps and what it sends | So the picture stays true as apps are added |
+| D18 | 1 Jan 2027 | Count visits with Cloudflare Web Analytics, and nothing else | I need to know which apps people use. It's free, has no cookies and needs no upkeep |
+| D19 | 1 Jan 2027 | The app makes the PDF itself, on the visitor's device | A phone's print window adds its own margins and splits the page. This is always one A4 page, and nothing is uploaded |
+| D20 | 1 Jan 2027 | The page and the WhatsApp message are shown before you take them | You can see what you'll get, and what someone else will see |
+| D21 | 1 Jan 2027 | Each app asks how clear things are now, on a lamp with five steps, then one question that depends on the answer | I want to know if it helped, not collect stars. Ratings are private: still no public comments |
+| D22 | 1 Jan 2027 | Feedback goes into Cloudflare D1, with the day but no name, address or device, and is deleted after a year | ₹0, in the account the site already uses, and it stops at its limit instead of charging |

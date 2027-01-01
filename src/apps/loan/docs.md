@@ -45,4 +45,4 @@ Checked on 1 January 2027. Rules change, so ask your bank.
 
 ## How it's tested
 
-Every change runs the sums on 200 made-up loans and compares them with a second method, written separately. It also checks that interest paid plus interest still to come adds up to the whole. See `tests/sums.test.mjs`.
+Every change runs the sums on 200 made-up loans and compares them with a second method, written separately. It also checks that interest paid plus interest still to come adds up to the whole. See `tests/loan.test.mjs`.

@@ -1,6 +1,6 @@
 // Builds public/ from src/ and docs/. No framework: pages are HTML, docs are Markdown.
 // Cloudflare Pages serves public/ as it is, so the built files are committed (docs/decisions.md, D3).
-import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync } from "node:fs";
+import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import { marked } from "marked";
@@ -17,11 +17,20 @@ function parse(text) {
   const meta = Object.fromEntries(m[1].split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]));
   return { meta, body: text.slice(m[0].length) };
 }
-const fill = (t) => t.replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{robot}}", svg("robot"));
+const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
+const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{robot}}", svg("robot")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
+
+// The rating box. Its words come from "feedback" in the app's app.json. The lamp gets brighter with each step.
+const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];
+const choices = (list, when, ask) => `<fieldset data-when="${when}" hidden><legend>${ask}</legend>${list.map((t) => `<label class="ct-check"><input type="radio" name="fb-pick-${when}" value="${esc(t)}"> ${esc(t)}</label>`).join("")}</fieldset>`;
+const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app="${a.slug}" data-score="0"><div class="w"><svg viewBox="0 0 400 360" aria-hidden="true"><g class="rings">${[172, 138, 106, 76, 50].map((r, i) => `<circle class="g${5 - i}" cx="200" cy="176" r="${r}"/>`).join("")}</g><path d="M182 190h36v170h-36z"/><circle class="lit" cx="200" cy="176" r="23"/></svg>
+<form><fieldset class="fb-rate"><legend class="ct-heading">${esc(a.feedback.ask)}</legend><div>${LIGHT.map((t, i) => `<label><input type="radio" name="fb-score" value="${i + 1}"><i class="s${i + 1}"></i><span>${t}</span></label>`).join("")}</div></fieldset>
+<div class="fb-more" hidden>${choices(a.feedback.low, "low", "What’s still dark?")}${choices(a.feedback.high, "high", "What will you do next?")}<label for="fb-note">Anything you’d change? <span class="ct-muted">If you like</span></label><textarea id="fb-note" rows="2" maxlength="500"></textarea><button class="ct-btn">Send</button></div>
+<p class="ct-small" role="status" tabindex="-1"></p><p class="ct-small ct-muted">Your rating is saved when you tap it. No name, and none of your numbers. <a class="ct-link" href="/docs/privacy">Privacy</a></p></form></div></section>`;
 
 const pages = [];
 function page(path, { title, description, theme = "day", script, image = "/og.png", index = "yes" }, body) {
-  const here = ([, href]) => (path === href || (href === "/docs/" && path.startsWith("/docs/")) ? ' aria-current="page"' : "");
+  const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
   const html = `<!DOCTYPE html>
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">${index === "no" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">`}
@@ -41,31 +50,82 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
 for (const f of ["mark.svg", "og.png", "og-loan.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-cpSync("src/style.css", `${OUT}/style.css`);
-cpSync("src/_headers", `${OUT}/_headers`);
+for (const f of ["style.css", "find.js", "send.js", "paper.js", "bubble.js", "feedback.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 
-for (const [file, path] of [["index", "/"], ["dev", "/dev"], ["help", "/help"], ["404", "/404"]]) {
-  const { meta, body } = parse(read(`src/pages/${file}.html`, "utf8"));
-  page(path, meta, body);
-}
+// The robot and the wordmark as picture files, for drawing on a report (src/paper.js).
+put("robot-night.svg", svg("robot").replace('viewBox="0 0 900 900"', 'viewBox="-200 0 1300 900" width="1300" height="900"'));
+put("word-night.svg", svg("word-techi").replace(/height="[^"]*"/, 'xmlns="http://www.w3.org/2000/svg" width="569" height="100"').replace('class="l"', 'fill="#fff1dc"').replace('class="d"', 'fill="#f0735a"'));
 
-// Apps: every folder in src/ with an index.html becomes /<folder>/.
-for (const dir of readdirSync("src").filter((d) => d !== "pages").filter((d) => { try { return statSync(`src/${d}/index.html`).isFile(); } catch { return false; } })) {
-  const { meta, body } = parse(read(`src/${dir}/index.html`, "utf8"));
-  page(`/${dir}/`, meta, body);
-  for (const f of readdirSync(`src/${dir}`)) if (f !== "index.html") cpSync(`src/${dir}/${f}`, `${OUT}/${dir}/${f}`);
-}
-
-// Docs: the same Markdown you read on GitHub.
+const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");
-const docs = site.docs.map((slug) => {
-  const text = read(`docs/${slug}.md`, "utf8");
-  const [, title, lead, rest] = text.match(/^# (.+)\n\n(.+)\n\n([\s\S]*)$/).map(curl);
-  const html = curl(marked.parse(rest)).replace(/href="([a-z0-9-]+)\.md(#[^"]*)?"/g, (_, s, h = "") => `href="/docs/${s}${h}"`).replace(/<table>/g, '<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>").replace(/<pre>/g, '<pre tabindex="0">');
-  page(`/docs/${slug}`, { title: `${title}, ${site.name}`, description: lead }, `<main class="w page"><p><a class="ct-link lk" href="/docs/">All docs</a></p><h1 class="ct-display">${esc(title)}</h1><p class="ct-lead">${esc(lead)}</p><div class="md">${html}</div><p style="margin-top:56px"><a class="ct-link lk" href="${site.repo}/blob/main/docs/${slug}.md">See this page on GitHub</a></p></main>`);
-  return { slug, title, lead };
-});
-page("/docs/", { title: `Docs, ${site.name}`, description: "How everything on russel.in works, what I decided and why, and what changed." }, `<main class="w page"><h1 class="ct-display">Docs</h1><p class="ct-lead">How everything here works, what I decided and why, and what changed.</p><ul class="rows">${docs.map((d) => `<li><a href="/docs/${d.slug}"><b>${esc(d.title)}</b><span>${esc(d.lead)}</span></a></li>`).join("")}</ul></main>`);
+const plain = (md) => md.replace(/```[\s\S]*?```/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/^\|[ |:-]+\|$/gm, "").replace(/[`*|#]/g, " ").replace(/\s+/g, " ").trim();
+const html = (md) => curl(marked.parse(md).replace(/<code>\{\{/g, "<code>&#123;&#123;")) // {{names}} in code stay as written
+ 
+  .replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${id(t.replace(/<[^>]+>|&[a-z#0-9]+;/g, ""))}">${t}</h2>`)
+  .replace(/href="(?:\.\.\/)*src\/apps\/([a-z0-9-]+)\/(docs|help|dev)\.md(#[^"]*)?"/g, (_, s, k, h = "") => `href="/${k}/${s}${h}"`)
+  .replace(/href="([a-z0-9-]+)\.md(#[^"]*)?"/g, (_, s, h = "") => `href="/docs/${s}${h}"`)
+  .replace(/<table>/g, '<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>").replace(/<pre>/g, '<pre tabindex="0">');
+// A Markdown page is "# title", a one-line summary, then the rest.
+const md = (file) => { const [, title, lead, rest] = curl(read(file, "utf8")).match(/^# (.+)\n\n(.+)\n\n([\s\S]*)$/); return { file, title, lead, rest }; };
+const sections = (rest) => rest.split(/^## /m).slice(1).map((s) => [s.slice(0, s.indexOf("\n")).trim(), s.slice(s.indexOf("\n")).trim()]);
+
+// Apps: every folder in src/apps. Its docs.md, help.md and dev.md become /docs/<app>, /help/<app> and /dev/<app>.
+const apps = readdirSync("src/apps").map((slug) => ({ slug, ...JSON.parse(read(`src/apps/${slug}/app.json`, "utf8")), docs: md(`src/apps/${slug}/docs.md`), help: md(`src/apps/${slug}/help.md`), dev: md(`src/apps/${slug}/dev.md`) })).sort((a, b) => a.order - b.order);
+const SOURCE = ["index.html", "card.html", "app.json", "about.md", "docs.md", "help.md", "dev.md"];
+
+const rows = (list) => `<ul class="rows">${list.map(([href, name, line]) => `<li><a href="${href}"><b>${esc(name)}</b><span>${esc(line)}</span></a></li>`).join("")}</ul>`;
+const qa = (rest) => sections(rest).map(([q, a]) => `<details><summary>${esc(q)}</summary><div id="${id(q)}">${html(a)}</div></details>`).join("");
+const github = (file) => `<p class="end"><a class="ct-link lk" href="${site.repo}/blob/main/${file}">See this page on GitHub</a></p>`;
+const tabs = (a, on) => `<nav class="tabs" aria-label="${esc(a.name)}"><a href="/${a.slug}/">Open ${esc(a.name)}</a>${[["docs", "How it works"], ["help", "Help"], ["dev", "Dev"]].map(([k, n]) => `<a href="/${k}/${a.slug}"${k === on ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`;
+const askMe = (text) => `<h2 class="ct-heading">Still stuck? Ask me.</h2><p class="ct-lead">Tell me what you were trying to do and what looked wrong. I\u2019ll see your WhatsApp number when you message me.</p><div class="pair"><a class="ct-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp me</a><a class="ct-btn quiet" href="${site.repo}/issues">Report a bug on GitHub</a></div>`;
+const find = `<div class="find" hidden><label for="find">Find something</label><input id="find" type="search" autocomplete="off"><p class="ct-small" id="find-n" role="status"></p><ul class="rows" id="find-r"></ul></div>`;
+
+for (const a of apps) {
+  const { meta, body } = parse(read(`src/apps/${a.slug}/index.html`, "utf8"));
+  page(`/${a.slug}/`, meta, body.replace("{{feedback}}", () => rate(a)));
+  for (const f of readdirSync(`src/apps/${a.slug}`)) if (!SOURCE.includes(f)) cpSync(`src/apps/${a.slug}/${f}`, `${OUT}/${a.slug}/${f}`);
+  for (const k of ["docs", "help", "dev"]) {
+    const d = a[k];
+    const inside = k === "help" ? qa(d.rest) + askMe(`Hi Russel, I have a question about ${a.name}.`) : `<div class="md">${html(d.rest)}</div>${github(d.file)}`;
+    page(`/${k}/${a.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main class="w page${k === "help" ? " qa" : ""}">${tabs(a, k)}<h1 class="ct-display">${esc(d.title)}</h1><p class="ct-lead">${esc(d.lead)}</p>${inside}</main>`);
+  }
+}
+
+// The site's own docs, then the three hubs. Hubs list the apps themselves, so a new app needs no edit here.
+const docs = site.docs.map((slug) => ({ slug, ...md(`docs/${slug}.md`) }));
+// docs/data.md has one row for each app, from "data" in its app.json.
+const held = `| App | What it keeps | What leaves your device |\n| --- | --- | --- |\n${apps.map((a) => `| ${a.name} | ${a.data.keeps} | ${a.data.sends} |`).join("\n")}`;
+for (const d of docs) d.rest = d.rest.replace("<!-- apps -->", () => held);
+for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead }, `<main class="w page"><p><a class="ct-link lk" href="/docs/">All docs</a></p><h1 class="ct-display">${esc(d.title)}</h1><p class="ct-lead">${esc(d.lead)}</p><div class="md">${html(d.rest)}</div>${github(d.file)}</main>`);
+const general = md("src/help.md");
+const hub = { find, apps: (k) => rows(apps.map((a) => [`/${k}/${a.slug}`, a.name, a[k].lead])), docs: rows(docs.map((d) => [`/docs/${d.slug}`, d.title, d.lead])), help: qa(general.rest), ask: askMe("Hi Russel, I have a question about something on russel.in.") };
+const shelf = `<ul class="shelf">${apps.map((a) => `<li><a href="/${a.slug}/"><div><h3 class="ct-heading">${esc(a.name)}</h3><p>${esc(a.line)}</p><span class="tap ct-link">Open it</span></div>${read(`src/apps/${a.slug}/card.html`, "utf8").trim()}</a></li>`).join("")}</ul>`;
+for (const [file, path] of [["index", "/"], ["docs", "/docs/"], ["dev", "/dev"], ["help", "/help"], ["404", "/404"]]) {
+  const { meta, body } = parse(read(`src/pages/${file}.html`, "utf8"));
+  page(path, meta, body.replace("{{shelf}}", () => shelf).replace("{{find}}", () => hub.find).replace(/\{\{apps (docs|help|dev)\}\}/, (_, k) => hub.apps(k)).replace("{{docs}}", () => hub.docs).replace("{{help}}", () => hub.help).replace("{{ask}}", () => hub.ask));
+}
+
+// Every section of every page: the find box reads find.json, and the AI twin reads functions/lib/know.js.
+const all = [...apps.flatMap((a) => ["docs", "help", "dev"].map((k) => ({ app: a.name, kind: k, path: `/${k}/${a.slug}`, ...a[k] }))), { app: "", kind: "help", path: "/help", ...general }, ...docs.map((d) => ({ app: "", kind: "docs", path: `/docs/${d.slug}`, ...d }))];
+const parts = all.flatMap((d) => sections(d.rest).map(([title, text]) => ({ app: d.app, kind: d.kind, path: d.path, page: d.title, title, text: plain(text) })));
+put("find.json", JSON.stringify([...apps.map((a) => ({ t: a.name, p: "App", u: `/${a.slug}/`, x: a.line })), ...parts.map((p) => ({ t: p.title, p: p.page, u: `${p.path}#${id(p.title)}`, x: p.text }))]));
+const know = parts.filter((p) => p.kind !== "dev" && !/\/(changelog|decisions|operations|adding-an-app)$/.test(p.path)).map(({ app, path, title, text }) => ({ app, path, title, text: text.slice(0, 1200) }));
+mkdirSync("functions/lib", { recursive: true });
+writeFileSync("functions/lib/know.js", `// Written by scripts/build.mjs from the docs and help pages. Don't edit it here.
+export const ABOUT = ${JSON.stringify(read("src/apps/twin/about.md", "utf8").trim())};
+export const APPS = ${JSON.stringify(apps.map((a) => `- ${a.name} (/${a.slug}/): ${a.line}`).join("\n"))};
+export const PARTS = ${JSON.stringify(know, null, 1)};
+`);
+
+// Apps with a report.js can email it: functions/api/email.js looks them up here.
+const senders = apps.filter((a) => existsSync(`src/apps/${a.slug}/report.js`));
+writeFileSync("functions/lib/reports.js", `// Written by scripts/build.mjs. Don't edit it here.
+${senders.map((a, i) => `import * as a${i} from "../../src/apps/${a.slug}/report.js";`).join("\n")}
+export const REPORTS = { ${senders.map((a, i) => `"${a.slug}": a${i}`).join(", ")} };
+`);
+
+// What each app's rating box offers: functions/api/feedback.js accepts nothing else.
+writeFileSync("functions/lib/asks.js", `// Written by scripts/build.mjs from each app.json. Don't edit it here.\nexport const ASKS = ${JSON.stringify(Object.fromEntries(apps.map((a) => [a.slug, a.feedback])), null, 1)};\n`);
 
 put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);

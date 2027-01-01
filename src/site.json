@@ -4,5 +4,5 @@
   "repo": "https://github.com/russelnickson/russel.in",
   "whatsapp": "919150292101",
   "nav": [["Apps", "/#apps"], ["Docs", "/docs/"], ["Dev", "/dev"], ["Help", "/help"]],
-  "docs": ["how-loan-check-works", "privacy", "architecture", "adding-an-app", "operations", "decisions", "changelog"]
+  "docs": ["privacy", "data", "architecture", "adding-an-app", "operations", "decisions", "changelog"]
 }

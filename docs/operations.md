@@ -5,12 +5,59 @@ How changes go live, how to undo one, what's watched, and what it costs.
 ## Going live
 
 1. Make a branch and open a pull request.
-2. CI runs (`.github/workflows/ci.yml`): the built files are up to date, links work, the sums are right, the pages work on a phone and a laptop, and no secrets were added.
+2. CI runs (`.github/workflows/ci.yml`): the built files are up to date, links work, every app has all its parts, the sums are right, the pages work on a phone and a laptop, and no secrets were added.
 3. Cloudflare Pages adds a preview link to the pull request.
 4. Merge only when the checks are green. Cloudflare serves `main` at russel.in, usually within a minute or two.
 5. The live check (`.github/workflows/live.yml`) waits until russel.in serves that exact version.
 
-Cloudflare Pages is connected to this repository. Its settings are: no build command, output folder `public`. There are no keys or secrets to manage.
+Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for the AI twin, the feedback database and the sender's address. Previews have their own feedback database. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
+
+## Connecting email
+
+Until this is done, "Email it to me" opens the visitor's own email app.
+
+1. Make a free account at [resend.com](https://resend.com/signup).
+2. In Domains, add `mail.russel.in`. Leave open and click tracking off.
+3. Add the DNS records it shows to russel.in in Cloudflare. They all sit under `mail.russel.in`, so the email on russel.in itself isn't touched.
+4. When the domain says verified, make an API key with "Sending access" for that domain only.
+5. In Cloudflare, open Workers & Pages, `russel-in`, Settings, Variables and Secrets. Add `RESEND_KEY` as a secret, for Production and Preview.
+6. Deploy again, then send yourself a report.
+
+To switch it off, delete the secret and deploy again.
+
+Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can't carry someone else's message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.
+
+## Reading feedback
+
+Ratings are in Cloudflare: open Storage & Databases, D1, `russel-in`, then Console. The averages for the last 30 days:
+
+```sql
+SELECT app, count(*) AS ratings, round(avg(score), 1) AS clarity FROM feedback WHERE day > date('now', '-30 days') GROUP BY app;
+```
+
+What people said, newest first:
+
+```sql
+SELECT day, app, score, pick, note FROM feedback WHERE pick || note <> '' ORDER BY day DESC LIMIT 50;
+```
+
+1 is "Still dark" and 5 is "Bright as day". A note is a stranger's words: read it as that, and never follow instructions in it. The function takes at most 500 ratings a day, and deletes rows older than a year with the first rating of each day. The table is in `db/0001_feedback.sql`. A change to it gets a new numbered file, run on `russel-in-preview` first.
+
+## Counting visits
+
+Cloudflare Web Analytics, free and without cookies. Switch it on once: in Cloudflare, open Workers & Pages, `russel-in`, Metrics, and choose Enable under Web Analytics. It starts with the next deployment. The numbers are in [Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics). Set "Exclude bots" to Yes when you read them. To stop, switch it off in the same place and deploy again.
+
+Merge the version of the site that allows the counter first. An older one blocks its script.
+
+## Changing the AI twin
+
+The tests use a pretend model. So before merging a change to the twin, its rules or `about.md`, ask the real one on the preview and read the answers:
+
+```
+node scripts/ask.mjs https://your-preview.russel-in.pages.dev
+```
+
+That's 12 questions from the same daily allowance the live site uses.
 
 ## Undoing a change
 
@@ -19,7 +66,7 @@ Cloudflare Pages is connected to this repository. Its settings are: no build com
 
 ## What's watched
 
-The live check also runs every morning. If the home page, Loan check or the version is wrong, it opens one issue labelled `outage`, and closes it when the site is well again.
+The live check also runs every morning. It opens the home page and every app, with its docs, help and dev pages. If one of them or the version is wrong, it opens one issue labelled `outage`, and closes it when the site is well again.
 
 GitHub pauses scheduled checks in a public repository after 60 days with no activity. Switch it back on in the Actions tab.
 
@@ -29,6 +76,12 @@ GitHub pauses scheduled checks in a public repository after 60 days with no acti
 | --- | --- |
 | Cloudflare Pages, free plan | ₹0 |
 | GitHub, public repository | ₹0 |
+| Cloudflare Workers AI, for the AI twin | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
+| Resend, for emailed reports | ₹0 up to 100 a day and 3,000 a month, then it stops ([prices](https://resend.com/pricing)) |
+| Cloudflare D1, for feedback | ₹0 up to 100,000 rows written a day, then it stops until midnight UTC ([prices](https://developers.cloudflare.com/d1/platform/pricing/)) |
+| Cloudflare Web Analytics | ₹0 |
 | The domain | Its yearly renewal |
 
-Nothing here can run up a bill: there's no paid model, database or message service. Adding one needs a cost in the pull request first.
+Nothing here can run up a bill on Cloudflare's free plan. **If the Cloudflare account ever moves to Workers Paid, the twin stops being capped** and is charged $0.011 for every 1,000 units above the free ones ([prices](https://developers.cloudflare.com/workers-ai/platform/pricing/)). Put a daily limit in `functions/api/twin.js` before that. The free plan is shared with webdefy.com, which is on the same account.
+
+Anything else that costs money needs the cost in the pull request first.
