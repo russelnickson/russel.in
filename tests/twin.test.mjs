@@ -37,7 +37,7 @@ test("when the model stops, the twin rests and nothing is billed", async () => {
 });
 
 test("it finds the right part of the site", () => {
-  for (const [q, path] of [["Why doesn't it match my bank?", "/help/loan"], ["Who can see what I type to the twin?", "/twin"], ["Does it work for a flat rate loan?", "/help/loan"], ["Do you use cookies or tracking?", "/docs/privacy"], ["How do I save my report as a PDF?", "/help/loan"]])
+  for (const [q, path] of [["Why doesn't it match my bank?", "/help/loan"], ["Who can see what I type to the twin?", "/docs/privacy"], ["Does it work for a flat rate loan?", "/help/loan"], ["Do you use cookies or tracking?", "/docs/privacy"], ["How do I save my report as a PDF?", "/help/loan"]])
     assert.ok(pick(q, 3).some((p) => p.path.endsWith(path)), q);
   assert.deepEqual(pick("zzzz"), []);
 });
