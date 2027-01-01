@@ -32,7 +32,7 @@ export async function email({ app, data, on }) {
     // At least a second, so the screen can be read before it changes.
     const [r] = await Promise.all([fetch("/api/email", { method: "POST", headers: { "content-type": "application/json" }, body, signal: AbortSignal.timeout?.(20000) }).catch(() => ({ status: 0 })), new Promise((k) => setTimeout(k, 1100))]);
     if (me !== turn) return;
-    if (r.status === 200) { last = body; show("sent", "It\u2019s on its way", `I\u2019ve sent your report to ${to.value}.`, `Look for an email from Curious Techi. It can take a minute. ${where}`); }
+    if (r.status === 200) { last = body; show("sent", "It\u2019s on its way", `I\u2019ve sent your report to ${to.value}.`, `Look for an email from Tinker Labs. It can take a minute. ${where}`); }
     else if (r.status === 400) wrong("That address didn\u2019t work. Please check it.");
     else if (r.status === 429) { show("failed", "That\u2019s three today", `${to.value} has had three reports in 24 hours, so this one wasn\u2019t sent.`, "Try tomorrow, or use your own email app."); box.dataset.state = "full"; }
     else show("failed", "It didn\u2019t send", r.status ? "Something went wrong at my end. Your address is fine." : "I couldn\u2019t reach the server. Check your connection.", "Try again, or use your own email app.");

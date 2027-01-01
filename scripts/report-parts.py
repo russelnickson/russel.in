@@ -40,6 +40,6 @@ def art(file, classes={}):
     return out
 
 parts = {"regular": font(400, 14), "bold": font(600, 20)}
-pics = {"robot": art("src/assets/robot.svg"), "word": art("src/assets/word-techi.svg", {"l": "#fff1dc", "d": "#f0735a"})}
+pics = {"robot": art("src/assets/robot.svg"), "word": art("src/assets/word-tinker.svg", {"l": "#fff1dc", "d": "#f0735a"})}
 open("src/report-parts.js", "w").write("// Written by scripts/report-parts.py. Don't edit it here. Inter is under the SIL Open Font License.\n"
     f"export const FONTS = {json.dumps(parts, ensure_ascii=False, separators=(',', ':'))};\nexport const ART = {json.dumps(pics, separators=(',', ':'))};\n")

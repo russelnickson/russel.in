@@ -109,7 +109,7 @@ That's about 20 questions from the same daily allowance the live site uses.
 
 ## Changing the robot, the wordmark or the font
 
-Run `node scripts/og.mjs` for the sharing and email pictures, and `python3 scripts/report-parts.py` for the PDF. Then build.
+Run `node scripts/og.mjs` for the sharing and email pictures, and `python3 scripts/report-parts.py` for the PDF. Then build. The name and its line are in `src/site.json`. If the name changes, run `python3 scripts/wordmark.py` first.
 
 ## Undoing a change
 

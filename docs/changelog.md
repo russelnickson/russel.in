@@ -4,6 +4,7 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
+- The site is now called Tinker Labs: experiments in AI, architecture, and systems by Russel. Same address, same apps, same look.
 - russel.in is now a shelf of small apps.
 - First app: Loan check. See how much of your EMI went to interest, what's left, and what you can do about it.
 - A one-page report you can save as a PDF, share via WhatsApp or have emailed to you. You see the page and the message before you take them.

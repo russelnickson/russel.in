@@ -1,4 +1,4 @@
-// A one-page A4 report in the Curious Techi look, for any app. The same drawing makes the PDF, here or on the server, and the preview on the page (paper.js).
+// A one-page A4 report in the Tinker Labs look, for any app. The same drawing makes the PDF, here or on the server, and the preview on the page (paper.js).
 // It touches neither the page nor the network, and the same numbers always make the same file.
 import { FONTS, ART } from './report-parts.js';
 export { ART };
@@ -35,7 +35,7 @@ export function layout(out, { title, date, foot, band = 272 }) {
   };
   p.box(0, 0, W, H, INK.paper); p.box(0, 0, W, band, INK.night);
   out.art('robot', W - 257, band - 292, 475 / 1300, [0, 0, W, band]);
-  out.art('word', 40, 45, 110 / 569.19, [0, 0, W, band]);
+  out.art('word', 40, 45, 0.1933, [0, 0, W, band]);
   p.text(title, 40, 74, { size: 11, bold: true, fill: INK.lamp }); p.text(date, 50 + width(title, 11, true), 74, { size: 11, fill: INK.soft });
   p.rule(H - 54);
   p.text('russel.in' + foot.path, 40, H - 32, { size: 12, bold: true });

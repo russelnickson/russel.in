@@ -1,6 +1,6 @@
-// A one-page A4 report in the Curious Techi look, for any app. The same drawing makes the PDF, here or on the server, and the preview on the page (paper.js).
+// A one-page A4 report in the Tinker Labs look, for any app. The same drawing makes the PDF, here or on the server, and the preview on the page (paper.js).
 // It touches neither the page nor the network, and the same numbers always make the same file.
-import { FONTS, ART } from './report-parts.js?v=8d53b7616ce6';
+import { FONTS, ART } from './report-parts.js?v=78505978c778';
 export { ART };
 export const W = 595, H = 842;
 export const INK = { night: '#0f1219', raised: '#fdeedd', paper: '#fff8ee', ink: '#1b1a21', muted: '#6a4f4b', line: '#ecd3bd', deep: '#94585a', glow: '#e39a7e', lamp: '#fff1dc', soft: '#c9b3a5', link: '#a63a24', spark: '#f0735a', unlit: '#57383f' };
@@ -35,7 +35,7 @@ export function layout(out, { title, date, foot, band = 272 }) {
   };
   p.box(0, 0, W, H, INK.paper); p.box(0, 0, W, band, INK.night);
   out.art('robot', W - 257, band - 292, 475 / 1300, [0, 0, W, band]);
-  out.art('word', 40, 45, 110 / 569.19, [0, 0, W, band]);
+  out.art('word', 40, 45, 0.1933, [0, 0, W, band]);
   p.text(title, 40, 74, { size: 11, bold: true, fill: INK.lamp }); p.text(date, 50 + width(title, 11, true), 74, { size: 11, fill: INK.soft });
   p.rule(H - 54);
   p.text('russel.in' + foot.path, 40, H - 32, { size: 12, bold: true });

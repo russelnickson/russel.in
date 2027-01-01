@@ -38,3 +38,5 @@ What I chose and why, newest last.
 | D32 | 1 Jan 2027 | The way in to the console is a code sent by email, with no password | There's nothing to remember or leak, and it uses the sender we already have |
 | D33 | 1 Jan 2027 | The judge of his tests is a different maker's model | Whoever did the work shouldn't be the one who checks it |
 | D34 | 1 Jan 2027 | Small movements only: they never block a tap, and they stop if your device asks for less motion | They should be felt, not noticed |
+| D35 | 1 Jan 2027 | The site is called Tinker Labs, with the line "Experiments in AI, architecture, and systems by Russel". The lit dot moves to the i in Tinker | It says what this is: I try things and show the working. It leaves room for more than money apps |
+| D36 | 1 Jan 2027 | The name always travels with "by Russel" or russel.in, and the address stays russel.in | Other people use similar names, so the name alone wouldn't find me |

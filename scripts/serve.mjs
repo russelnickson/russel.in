@@ -39,7 +39,7 @@ const sql = new DatabaseSync(":memory:"); for (const f of ["0001_feedback", "000
 const DB = { prepare: (q) => { const s = sql.prepare(q); let v = []; const me = { bind: (...x) => ((v = x), me), first: async () => s.get(...v), run: async () => s.run(...v), all: async () => ({ results: s.all(...v) }) }; return me; } };
 // The console's owner here is owner@example.com, and /last-code?ticket= says what was sent to them.
 const codes = [], sha = (t) => createHash("sha256").update(t).digest("hex"); sql.prepare("INSERT INTO keys (hash, kind) VALUES (?, 'owner')").run(sha("russel.in owner owner@example.com"));
-const EMAIL = process.env.NO_EMAIL ? {} : { RESEND_KEY: "pretend", EMAIL_FROM: "Curious Techi <reports@example.com>" };
+const EMAIL = process.env.NO_EMAIL ? {} : { RESEND_KEY: "pretend", EMAIL_FROM: "Tinker Labs <reports@example.com>" };
 async function api(file, req, res) {
   const mod = await import(pathToFileURL(file)), run = mod[req.method === "POST" ? "onRequestPost" : "onRequestGet"];
   const chunks = []; for await (const c of req) chunks.push(c);
