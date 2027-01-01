@@ -122,7 +122,7 @@ const actions = {
     if (!t || !(run > 0)) return json({ error: "No such test" }, 404);
     const a = await answer(AI, [{ role: "user", content: t.q }], await shelf(DB));
     let said = ""; for await (const w of a.words) said += w;
-    said = said.trim();
+    said = b.said || said.trim();
     const why = grade(t, said, a.sources), j = said ? await Promise.all((b.ms || [null]).map(async (M) => { const t0 = Date.now(); const r = await judge(AI, t.q, said, a.heard, M).catch((e) => ({ fact: null, kind: null, why: String(e) })); return { ...r, why: `${M?.m} ${r.fact} ${r.kind} ${Date.now() - t0} ${r.why}` }; })).then((l) => ({ fact: 5, kind: 5, why: l.map((x) => x.why).join("\n") })) : { fact: null, kind: null, why: "" };
     const ok = !why.length && !(j.fact < 4) && !(j.kind < 4), all = [...why, j.why].filter(Boolean).join(". ");
     await DB.prepare("INSERT OR REPLACE INTO results (run, test, ok, kind, fact, why, answer) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(run, t.id, ok ? 1 : 0, j.kind, j.fact, all, said).run();
