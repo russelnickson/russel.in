@@ -18,7 +18,7 @@ function parse(text) {
   return { meta, body: text.slice(m[0].length) };
 }
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
-const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{robot}}", svg("robot")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
+const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{name}}", svg("word-tinker-2")).replaceAll("{{robot}}", svg("robot")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
 // The rating box. Its words come from "feedback" in the app's app.json. Casper gets brighter with each step.
 const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];

@@ -4,7 +4,7 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
-- The site is now called Tinker Labs: experiments in AI, architecture, and systems by Russel. Same address, same apps, same look.
+- The site is now called Tinker Labs: experiments in AI, architecture, and systems by Russel. Same address, same apps, same look. The i in Tinker is red and short, and stands under the arm of the T.
 - Casper lost his lamp and his circle. He peeks over the edge of the page, and ducks while you scroll.
 - Casper's card on the home page shows him answering a question.
 - Loan check shows your report once, with everything you can do with it beside it.
