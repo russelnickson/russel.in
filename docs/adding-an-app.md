@@ -1,6 +1,8 @@
 # Adding an app
 
-The steps from a question to a live app, in order.
+What each file in an app is for, and the rules they keep.
+
+This page is about the files. [Step by step](sop.md) has the whole procedure.
 
 ## Before building
 

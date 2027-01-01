@@ -135,7 +135,7 @@ for (const [file, path] of [["index", "/"], ["docs", "/docs/"], ["dev", "/dev"],
 const all = [...apps.flatMap((a) => ["docs", "help", "dev"].map((k) => ({ app: a.name, kind: k, path: `/${k}/${a.slug}`, ...a[k] }))), { app: "", kind: "help", path: "/help", ...general }, ...docs.map((d) => ({ app: "", kind: "docs", path: `/docs/${d.slug}`, ...d }))];
 const parts = all.flatMap((d) => sections(d.rest).map(([title, text]) => ({ app: d.app, kind: d.kind, path: d.path, page: d.title, title, text: plain(text) })));
 put("find.json", JSON.stringify([...apps.map((a) => ({ t: a.name, p: "App", u: `/${a.slug}/`, x: a.line })), ...parts.map((p) => ({ t: p.title, p: p.page, u: `${p.path}#${id(p.title)}`, x: p.text }))]));
-const know = parts.filter((p) => p.kind !== "dev" && !/\/(changelog|decisions|operations|adding-an-app)$/.test(p.path)).map(({ app, path, page, title, text }) => ({ app, url: `${path}#${id(title)}`, source: page, title, text: text.slice(0, 1200) }));
+const know = parts.filter((p) => p.kind !== "dev" && !/\/(changelog|decisions|operations|adding-an-app|sop)$/.test(p.path)).map(({ app, path, page, title, text }) => ({ app, url: `${path}#${id(title)}`, source: page, title, text: text.slice(0, 1200) }));
 mkdirSync("functions/lib", { recursive: true });
 writeFileSync("functions/lib/know.js", `// Written by scripts/build.mjs from the docs and help pages. Don't edit it here.
 // NOTES, VOICE and TESTS are the first set. Once the console has been opened, the database has the current ones.

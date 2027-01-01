@@ -16,6 +16,7 @@ Update this in every pull request.
 - 1 January 2027: the new look, step 3. The email and picture screens share one drawer (`drawer` in `src/casper.js`), and the PDF and email show Casper.
 - 1 January 2027: the new look, step 4. Every page opens in the studio, Casper's page is the live studio, and the words no longer say "I".
 - 1 January 2027: the new look, step 5. Page load, search, AI answers, sharing pictures, and checks for all of them.
+- 1 January 2027: the new look, step 6. The whole procedure is in `docs/sop.md`.
 
 ## Next
 
@@ -26,6 +27,6 @@ Update this in every pull request.
 
 - Read the drafts in Casper's console, and make live the ones that are right.
 - Keep the name Casper, or pick another (decision D29).
-- Try "Get the PDF" on a real iPhone.
+- Try the chat, the email screen and "Get the PDF" on a real iPhone.
 - Optional: protect `main` on GitHub so a change can't be merged until CI passes (Settings, Branches).
 - Optional: an email address for help.
