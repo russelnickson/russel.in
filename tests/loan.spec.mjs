@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { test, expect, axe } from "./base.mjs";
+import { test, expect, axe, overflow } from "./base.mjs";
 
 test("from the home page to where you stand", async ({ page }) => {
   await page.goto("/");
@@ -36,8 +36,8 @@ test("what you can do adds up, and goes into the report", async ({ page }) => {
   expect(wa.origin + wa.pathname).toBe("https://wa.me/");
   expect(wa.searchParams.get("text")).toContain("₹6.1 lakh less interest");
   await expect(page.locator("#keep [data-send=wa]")).toHaveText("Share via WhatsApp");
-  await expect(page.locator("#bub")).toContainText("and pay one extra EMI every year, I\u2019d pay ₹6.1 lakh less interest");
-  await expect(page.locator("#bub strong").first()).toHaveText("₹75 of every ₹100 I\u2019ve paid on my loan went to interest.");
+  expect(wa.searchParams.get("text")).toContain("and pay one extra EMI every year, I\u2019d pay ₹6.1 lakh less interest");
+  expect(wa.searchParams.get("text")).toContain("₹75 of every ₹100 I\u2019ve paid on my loan went to interest.");
 });
 
 test("the PDF downloads on a laptop", async ({ page }) => {
@@ -57,7 +57,15 @@ test("a phone hands WhatsApp the PDF, and a laptop gets a link that opens the re
   await page.locator("#keep").scrollIntoViewIfNeeded();
   const wa = page.locator("#keep [data-send=wa]"), touch = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
   expect(touch).toBe(info.project.name !== "laptop");
-  await expect(page.locator("#bub .card b")).toHaveText(touch ? "my-loan-check.pdf" : "Loan check");
+  const how = page.locator("#wa-how");
+  await expect(how).toContainText(touch ? "The PDF goes with the message" : "a link that opens this report");
+  await expect(how).toBeHidden();
+  const tip = page.getByRole("button", { name: "What WhatsApp will send" });
+  await tip.click();
+  await expect(how).toBeVisible();
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+  await page.keyboard.press("Escape");
+  await expect(how).toBeHidden();
   if (touch) {
     await wa.click();
     await expect.poll(() => page.evaluate(() => window.shared?.slice(0, 2))).toEqual(["my-loan-check.pdf", "application/pdf"]);
