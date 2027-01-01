@@ -33,5 +33,7 @@ if (process.argv[1].endsWith("room.mjs")) {
     const { page, empty, lit } = await stage(b, w, h, s, { centre: true });
     for (const [kind, pose] of [["dark", empty], ["lit", lit]]) { await pose(); writeFileSync(`src/room/${name}-${kind}.webp`, await webp(page, await page.screenshot())); }
   }));
+  // The quieter pictures behind the title of every other page.
+  await Promise.all([["band", 1680, 440, 1, [1.15, 1.45]], ["band-phone", 390, 300, 2, [.95, 1.5]]].map(async ([name, w, h, s, at]) => { const { page, lit } = await stage(b, w, h, s, { at }); await lit(); writeFileSync(`src/room/${name}.webp`, await webp(page, await page.screenshot(), .72)); }));
   await b.close();
 }

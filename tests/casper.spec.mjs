@@ -87,6 +87,9 @@ test("a question typed in the studio opens his chat with the answer", async ({ p
 
 test("the small one is whole, never cut by the edge", async ({ page }) => {
   await page.goto("/help");
+  await page.locator(".site-foot").scrollIntoViewIfNeeded();
+  await expect(page.locator(".cs-dock")).not.toHaveClass(/away/);
+  await page.waitForTimeout(700);
   const box = await page.locator(".cs-btn svg").boundingBox(), { width, height } = page.viewportSize();
   expect(box.y + box.height).toBeLessThanOrEqual(height);
   expect(box.x + box.width).toBeLessThanOrEqual(width);

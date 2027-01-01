@@ -1,11 +1,11 @@
 # How Loan check works
 
-The sums behind Loan check, what I assume, and where it can be wrong.
+The sums behind Loan check, what it assumes, and where it can be wrong.
 
 ## What you put in
 
 - What you borrowed, for how many years, how long you've been paying, and the rate now.
-- If you have them, your exact EMI and what you still owe. These replace my estimates.
+- If you have them, your exact EMI and what you still owe. These replace the estimates.
 
 ## The sums
 
@@ -18,7 +18,7 @@ Interest is worked out every month on what you still owe. Your EMI pays that int
 | Interest still to come | The loan is run month by month from today until it's paid off |
 | What you'd save | The same run with your changes, compared with the run without them |
 
-When you pay extra, I keep the EMI the same and let the loan end sooner. One extra EMI a year is paid every 12th month from now. A one-off payment is made today. A lower rate starts today.
+When you pay extra, the EMI stays the same and the loan ends sooner. One extra EMI a year is paid every 12th month from now. A one-off payment is made today. A lower rate starts today.
 
 Amounts are rounded for reading. A month with a part payment at the end counts as a month.
 
@@ -28,12 +28,12 @@ Amounts are rounded for reading. A month with a part payment at the end counts a
 
 ## Where it can be wrong
 
-- Without your exact EMI and balance, I assume the rate never changed.
-- With them, I assume you've paid the same EMI every month so far.
+- Without your exact EMI and balance, it assumes the rate never changed.
+- With them, it assumes you've paid the same EMI every month so far.
 - It leaves out tax, charges, insurance and missed payments.
 - It doesn't work for loans sold at a flat rate.
 
-## What I say about bank rules
+## What it says about bank rules
 
 | Claim | Source |
 | --- | --- |

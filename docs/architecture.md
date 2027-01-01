@@ -49,7 +49,7 @@ src/apps/loan/ ──> /loan/            the app
 
 Every script and stylesheet address ends in the build's name, such as `?v=5d19633c213c`. So a browser can't run an old script on a new page.
 
-## Rules I keep to
+## The rules it keeps
 
 - The sums don't touch the page, and the page doesn't do sums. So the sums can be tested alone.
 - The only third-party code is Cloudflare's visit counter. The one font is served from here.

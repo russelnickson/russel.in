@@ -4,6 +4,9 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
+- Every page opens in the lab at night now, with Casper by the window. Press him to ask something.
+- Casper's page is the studio itself.
+- The words on every page were rewritten.
 - Emailing a report is simpler: one box and Send. On a phone it slides up, and closes with the x, a tap outside or a pull down.
 - Casper is on the PDF and in the email now.
 - Casper's chat is calmer: one box, a way to stop him, and two things to ask next. On a phone it's a drawer you can pull down.
@@ -25,7 +28,7 @@ What changed on russel.in, newest first.
 - Fixed: Loan check could open with empty boxes on a phone that had visited before.
 - Copy a link that opens Loan check with your numbers and ticks.
 - Docs, Dev and Help pages.
-- Second app: the AI twin. Ask it about anything I've built, or how I'd think something through.
+- Second app: the AI twin. Ask it about anything here, or how Russel would think something through.
 - A page that says where every kind of data lives.
 - The AI twin is now Casper, a small kind ghost who floats on every page. He shows where each answer came from.
 - Every action on Loan check has its icon.

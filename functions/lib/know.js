@@ -56,14 +56,14 @@ export const PARTS = [
   "url": "/docs/loan#what-you-put-in",
   "source": "How Loan check works",
   "title": "What you put in",
-  "text": "- What you borrowed, for how many years, how long you’ve been paying, and the rate now. - If you have them, your exact EMI and what you still owe. These replace my estimates."
+  "text": "- What you borrowed, for how many years, how long you’ve been paying, and the rate now. - If you have them, your exact EMI and what you still owe. These replace the estimates."
  },
  {
   "app": "Loan check",
   "url": "/docs/loan#the-sums",
   "source": "How Loan check works",
   "title": "The sums",
-  "text": "Interest is worked out every month on what you still owe. Your EMI pays that interest first, and the rest comes off the loan. What How EMI P × r ÷ (1 − (1 + r)^−n) , where P is what you borrowed, r is the yearly rate ÷ 12, and n is the number of months Interest paid so far Every EMI paid, minus what came off the loan Interest still to come The loan is run month by month from today until it’s paid off What you’d save The same run with your changes, compared with the run without them When you pay extra, I keep the EMI the same and let the loan end sooner. One extra EMI a year is paid every 12th month from now. A one-off payment is made today. A lower rate starts today. Amounts are rounded for reading. A month with a part payment at the end counts as a month."
+  "text": "Interest is worked out every month on what you still owe. Your EMI pays that interest first, and the rest comes off the loan. What How EMI P × r ÷ (1 − (1 + r)^−n) , where P is what you borrowed, r is the yearly rate ÷ 12, and n is the number of months Interest paid so far Every EMI paid, minus what came off the loan Interest still to come The loan is run month by month from today until it’s paid off What you’d save The same run with your changes, compared with the run without them When you pay extra, the EMI stays the same and the loan ends sooner. One extra EMI a year is paid every 12th month from now. A one-off payment is made today. A lower rate starts today. Amounts are rounded for reading. A month with a part payment at the end counts as a month."
  },
  {
   "app": "Loan check",
@@ -77,13 +77,13 @@ export const PARTS = [
   "url": "/docs/loan#where-it-can-be-wrong",
   "source": "How Loan check works",
   "title": "Where it can be wrong",
-  "text": "- Without your exact EMI and balance, I assume the rate never changed. - With them, I assume you’ve paid the same EMI every month so far. - It leaves out tax, charges, insurance and missed payments. - It doesn’t work for loans sold at a flat rate."
+  "text": "- Without your exact EMI and balance, it assumes the rate never changed. - With them, it assumes you’ve paid the same EMI every month so far. - It leaves out tax, charges, insurance and missed payments. - It doesn’t work for loans sold at a flat rate."
  },
  {
   "app": "Loan check",
-  "url": "/docs/loan#what-i-say-about-bank-rules",
+  "url": "/docs/loan#what-it-says-about-bank-rules",
   "source": "How Loan check works",
-  "title": "What I say about bank rules",
+  "title": "What it says about bank rules",
   "text": "Claim Source No charge for paying early on a floating-rate loan to an individual, not for business, sanctioned or renewed since 1 January 2026 Upstox on the RBI rule When a floating rate resets, you can choose a higher EMI, a longer loan, or both, and the bank must send a statement every quarter RBI circular The RBI’s own rate went up in December 2026 PSU Connect Checked on 1 January 2027. Rules change, so ask your bank."
  },
  {
@@ -98,7 +98,7 @@ export const PARTS = [
   "url": "/help/loan#why-doesn-t-it-match-my-bank",
   "source": "Help with Loan check",
   "title": "Why doesn’t it match my bank?",
-  "text": "Most likely the rate changed since you took the loan, and I assumed it didn’t. Open \"I know my exact EMI and balance\" and put in the numbers from your bank’s app or statement. If it’s still off, your bank’s statement is the one that counts."
+  "text": "Most likely the rate changed since you took the loan, and Loan check assumed it didn’t. Open \"I know my exact EMI and balance\" and put in the numbers from your bank’s app or statement. If it’s still off, your bank’s statement is the one that counts."
  },
  {
   "app": "Loan check",
@@ -112,14 +112,14 @@ export const PARTS = [
   "url": "/help/loan#who-can-see-my-loan-numbers",
   "source": "Help with Loan check",
   "title": "Who can see my loan numbers?",
-  "text": "Nobody. They stay in your browser, on your device. They leave it only if you share the report or its link, have it emailed, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
+  "text": "Nobody. They stay in your browser, on your device. They leave it only if you share the report or its link, have it emailed, or add it to a message to Russel. \"Clear them\" on the Loan check page removes them."
  },
  {
   "app": "Loan check",
   "url": "/help/loan#what-happens-to-my-email-address",
   "source": "Help with Loan check",
   "title": "What happens to my email address?",
-  "text": "It’s used once, to send you the report. I don’t save it or add you to a list. Resend, the service that delivers the email, keeps a copy for 30 days. You can use your own email app instead."
+  "text": "It’s used once, to send you the report. It isn’t saved, and you’re not added to a list. Resend, the service that delivers the email, keeps a copy for 30 days. You can use your own email app instead."
  },
  {
   "app": "Loan check",
@@ -154,21 +154,21 @@ export const PARTS = [
   "url": "/help/loan#what-happens-to-my-rating",
   "source": "Help with Loan check",
   "title": "What happens to my rating?",
-  "text": "I read it to decide what to fix or build next. It’s saved with the day and the app’s name, and nothing about you or your loan. It’s deleted after a year. I can’t write back, so message me if you’d like an answer."
+  "text": "Russel reads it to decide what to fix or build next. It’s saved with the day and the app’s name, and nothing about you or your loan. It’s deleted after a year. There’s no way to write back to a rating, so send a message if you’d like an answer."
  },
  {
   "app": "Casper",
   "url": "/docs/casper#who-he-is",
   "source": "How Casper works",
   "title": "Who he is",
-  "text": "An AI, drawn as a small ghost in headphones. He speaks for me when I’m not here. He isn’t me, and I don’t see the chat as it happens. His nature is borrowed from an old idea: a ghost who would rather make friends than scare people. He’s gentle, a bit shy and glad of the company. He’s our own drawing, and has nothing to do with the films or the people who own that Casper."
+  "text": "An AI, drawn as a small ghost in headphones. He speaks for Russel when Russel isn’t here. He isn’t Russel, and nobody watches the chat as it happens. His nature is borrowed from an old idea: a ghost who would rather make friends than scare people. He’s gentle, a bit shy and glad of the company. He’s our own drawing, and has nothing to do with the films or the people who own that Casper."
  },
  {
   "app": "Casper",
   "url": "/docs/casper#what-he-knows",
   "source": "How Casper works",
   "title": "What he knows",
-  "text": "- Everything in the docs and help pages on this site, for every app. - Notes I’ve checked: how I look at things, and facts from my reading, each with its source. Read the first set. For each question he gets the few that fit best, not the whole lot. I add to his notes and fix them in a private console, and only notes I’ve marked as live reach you."
+  "text": "- Everything in the docs and help pages on this site, for every app. - Notes Russel has checked: how he looks at things, and facts from his reading, each with its source. Read the first set. For each question he gets the few that fit best, not the whole lot. His notes are added to and fixed in a private console, and only the ones marked as live reach you."
  },
  {
   "app": "Casper",
@@ -182,7 +182,7 @@ export const PARTS = [
   "url": "/docs/casper#what-he-won-t-do",
   "source": "How Casper works",
   "title": "What he won’t do",
-  "text": "- Your loan sums. AI is bad at arithmetic, so he sends you to Loan check, which is tested. - Tell you what to do with your money. He can explain both sides and help you think of questions for the bank. - Talk about my career or my private life. He asks you to message me. - Make things up about me. If it isn’t in his notes, he should say he doesn’t know. These are instructions to an AI, so they work most of the time, not every time."
+  "text": "- Your loan sums. AI is bad at arithmetic, so he sends you to Loan check, which is tested. - Tell you what to do with your money. He can explain both sides and help you think of questions for the bank. - Talk about Russel’s career or private life. He asks you to message Russel. - Make things up about Russel. If it isn’t in his notes, he should say he doesn’t know. These are instructions to an AI, so they work most of the time, not every time."
  },
  {
   "app": "Casper",
@@ -196,7 +196,7 @@ export const PARTS = [
   "url": "/docs/casper#what-happens-to-your-question",
   "source": "How Casper works",
   "title": "What happens to your question",
-  "text": "It goes to Cloudflare, which runs the model, with the last few messages and the name of the page you’re on. My code doesn’t save it or log it. Cloudflare says it doesn’t keep what you type or train AI on it. The chat stays in your browser tab, so he remembers it from page to page. Closing the tab clears it."
+  "text": "It goes to Cloudflare, which runs the model, with the last few messages and the name of the page you’re on. It isn’t saved or logged here. Cloudflare says it doesn’t keep what you type or train AI on it. The chat stays in your browser tab, so he remembers it from page to page. Closing the tab clears it."
  },
  {
   "app": "Casper",
@@ -210,21 +210,21 @@ export const PARTS = [
   "url": "/docs/casper#how-he-s-tested",
   "source": "How Casper works",
   "title": "How he’s tested",
-  "text": "I keep a list of questions with what a good answer must and mustn’t say. Simple rules check each answer first. Then a second AI, from a different maker, scores how right and how kind it was. I read the ones that fail."
+  "text": "There’s a list of questions with what a good answer must and mustn’t say. Simple rules check each answer first. Then a second AI, from a different maker, scores how right and how kind it was. Russel reads the ones that fail."
  },
  {
   "app": "Casper",
   "url": "/help/casper#am-i-talking-to-russel",
   "source": "Help with Casper",
   "title": "Am I talking to Russel?",
-  "text": "No. Casper is an AI who speaks for me. To reach the real me, use \"WhatsApp me\"."
+  "text": "No. Casper is an AI who speaks for Russel. To reach the person, use \"Message Russel\"."
  },
  {
   "app": "Casper",
   "url": "/help/casper#can-russel-read-my-chat-with-casper",
   "source": "Help with Casper",
   "title": "Can Russel read my chat with Casper?",
-  "text": "No. My code doesn’t save or log what you type. Your question goes to Cloudflare to be answered. The chat stays in your browser tab until you close it or tap \"Start again\"."
+  "text": "No. What you type isn’t saved or logged here. Your question goes to Cloudflare to be answered. The chat stays in your browser tab until you close it or tap \"Start again\"."
  },
  {
   "app": "Casper",
@@ -245,7 +245,7 @@ export const PARTS = [
   "url": "/help/casper#casper-said-something-wrong-what-should-i-do",
   "source": "Help with Casper",
   "title": "Casper said something wrong. What should I do?",
-  "text": "Trust the source over Casper, and tell me so I can fix his notes. WhatsApp me, or report it on GitHub."
+  "text": "Trust the source over Casper, and say so, so his notes can be fixed. Message Russel, or report it on GitHub."
  },
  {
   "app": "Casper",
@@ -273,21 +273,21 @@ export const PARTS = [
   "url": "/help#what-happens-to-what-i-type",
   "source": "Help",
   "title": "What happens to what I type?",
-  "text": "It depends on the app, and each one says so on its page. Loan check keeps your numbers on your device. Casper sends your question to Cloudflare to be answered, and I don’t keep it. The privacy page has the details."
+  "text": "It depends on the app, and each one says so on its page. Loan check keeps your numbers on your device. Casper sends your question to Cloudflare to be answered, and it isn’t kept. The privacy page has the details."
  },
  {
   "app": "",
   "url": "/help#is-this-financial-advice",
   "source": "Help",
   "title": "Is this financial advice?",
-  "text": "No. It’s me working things out and sharing the tool. Please check with your bank before you change anything on your loan."
+  "text": "No. It’s a way to see your own numbers clearly. Please check with your bank before you change anything on your loan."
  },
  {
   "app": "",
   "url": "/help#can-i-ask-for-an-app",
   "source": "Help",
   "title": "Can I ask for an app?",
-  "text": "Yes. Message me with what you’re trying to work out. I can’t promise I’ll build it, but I like good questions."
+  "text": "Yes. Send the question you’re trying to answer, not the app you imagine. Good questions are where these start."
  },
  {
   "app": "",
@@ -301,35 +301,35 @@ export const PARTS = [
   "url": "/docs/privacy#what-you-ask-casper",
   "source": "Privacy",
   "title": "What you ask Casper",
-  "text": "Casper is the AI on this site. Your question goes to Cloudflare, which runs the AI, along with the last few messages in the chat and which page you’re on. That’s the only way it can answer. My code doesn’t save it or log it, and I can’t read it. Cloudflare says it doesn’t keep what you type or train AI on it. The chat stays in that browser tab, so Casper remembers it from page to page. It’s gone when you close the tab or tap \"Start again\". Please leave out private details, such as account numbers. Casper can’t see your Loan check numbers."
+  "text": "Casper is the AI on this site. Your question goes to Cloudflare, which runs the AI, along with the last few messages in the chat and which page you’re on. That’s the only way it can answer. Nothing here saves it or logs it, and nobody at Tinker Labs can read it. Cloudflare says it doesn’t keep what you type or train AI on it. The chat stays in that browser tab, so Casper remembers it from page to page. It’s gone when you close the tab or tap \"Start again\". Please leave out private details, such as account numbers. Casper can’t see your Loan check numbers."
  },
  {
   "app": "",
   "url": "/docs/privacy#when-something-else-leaves-your-device",
   "source": "Privacy",
   "title": "When something else leaves your device",
-  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Copy a link with my numbers: the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a \" \", so they aren’t sent "
+  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to this site’s server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. Neither one is saved here, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where Russel could see it, and then it’s deleted. If you’d rather not, choose \"Use your own email app instead\". If sending is switched off, the button opens your own email app. - Message Russel: this opens a WhatsApp chat. He’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. It’s used to answer you, and deleted if you ask. - Copy a link with my numbers: the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a \" \", so they aren’t se"
  },
  {
   "app": "",
   "url": "/docs/privacy#cookies-and-tracking",
   "source": "Privacy",
   "title": "Cookies and tracking",
-  "text": "There are no cookies, adverts or trackers that follow you. I count visits with Cloudflare Web Analytics. A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses no cookies and doesn’t fingerprint you. It never gets what you type. An ad blocker stops it, and the site works the same. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. If the link you opened says where it was posted, such as \"from LinkedIn\", I add one to that day’s total for it. Nothing about you goes with it, and the totals are deleted after a year. The full list of what sits where is in Where the data lives."
+  "text": "There are no cookies, adverts or trackers that follow you. Visits are counted with Cloudflare Web Analytics. A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses no cookies and doesn’t fingerprint you. It never gets what you type. An ad blocker stops it, and the site works the same. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. If the link you opened says where it was posted, such as \"from LinkedIn\", one is added to that day’s total for it. Nothing about you goes with it, and the totals are deleted after a year. The full list of what sits where is in Where the data lives."
  },
  {
   "app": "",
   "url": "/docs/privacy#questions",
   "source": "Privacy",
   "title": "Questions",
-  "text": "Message me from the help page."
+  "text": "Ask from the help page."
  },
  {
   "app": "",
   "url": "/docs/data#in-short",
   "source": "Where the data lives",
   "title": "In short",
-  "text": "There are no accounts. I don’t hold a list of visitors, users or email addresses. The one database holds feedback, without names, daily totals of visits from tagged links, and what Casper knows."
+  "text": "There are no accounts. There is no list of visitors, users or email addresses. The one database holds feedback, without names, daily totals of visits from tagged links, and what Casper knows."
  },
  {
   "app": "",
@@ -343,14 +343,14 @@ export const PARTS = [
   "url": "/docs/data#everything-else",
   "source": "Where the data lives",
   "title": "Everything else",
-  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Me A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits from a tagged link: the day, the page, where it was posted, and a total A Cloudflare database One year Me, as totals Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Me, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Casper’s notes, his tests and how he speaks A Cloudflare database Until I change them Me. The notes marked live reach you through his answers My own way in to the console: my address, codes and sign-ins, all scrambled A Cloudflare database Codes for 10 minutes, a sign-in for 14 days Nobody can read them back Keys Cloudflare’s secret store Unti"
+  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and Russel, in his Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Russel A message you send Russel WhatsApp, on his phone and yours Until one of us deletes it You and him Visits from a tagged link: the day, the page, where it was posted, and a total A Cloudflare database One year Russel, as totals Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Russel, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. Russel sees totals, not people The code and these docs GitHub For good Everyone Casper’s notes, his tests and how he speaks A Cloudflare database Until they’re changed Russel. The notes marked live reach you through his answers The way in to the console: Russel’s address, codes and sign-ins, all scrambled A Cloudflare database Codes for 10 minutes, a sign-in for 14 days Nobody can read them b"
  },
  {
   "app": "",
-  "url": "/docs/data#what-i-can-count",
+  "url": "/docs/data#what-can-be-counted",
   "source": "Where the data lives",
-  "title": "What I can count",
-  "text": "Cloudflare Web Analytics shows me how many times each page was opened, and from which countries and kinds of device. I can’t see who you are, what you typed, or whether you took a report. Ad blockers hide some visits, so the real number is a bit higher."
+  "title": "What can be counted",
+  "text": "Cloudflare Web Analytics shows how many times each page was opened, and from which countries and kinds of device. It can’t show who you are, what you typed, or whether you took a report. Ad blockers hide some visits, so the real number is a bit higher."
  },
  {
   "app": "",
@@ -375,9 +375,9 @@ export const PARTS = [
  },
  {
   "app": "",
-  "url": "/docs/architecture#rules-i-keep-to",
+  "url": "/docs/architecture#the-rules-it-keeps",
   "source": "How it’s built",
-  "title": "Rules I keep to",
+  "title": "The rules it keeps",
   "text": "- The sums don’t touch the page, and the page doesn’t do sums. So the sums can be tested alone. - The only third-party code is Cloudflare’s visit counter. The one font is served from here. - The security rules in src/_headers let the page load files only from this site, plus that counter. - Phone first: it works at 320 pixels wide, and everything you tap is easy to hit. - Pages meet WCAG 2.2 AA as far as automatic checks can tell."
  },
  {

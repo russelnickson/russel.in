@@ -122,7 +122,10 @@ function dock() {
   shut.innerHTML = X; shut.setAttribute("aria-label", "Close");
   side.setAttribute("aria-label", "Casper"); btn.type = shut.type = "button"; btn.setAttribute("aria-label", "Ask Casper"); btn.setAttribute("aria-haspopup", "dialog"); panel.setAttribute("aria-label", "Casper"); panel.dataset.theme = "night"; panel.tabIndex = -1;
   panel.append(top, body); document.body.append(side, panel);
-  let chat, hi;
+  let chat, hi, from = btn;
+  // In the picture at the top of a page he can be pressed too.
+  const room0 = document.querySelector(".open .set");
+  if (room0) { side.classList.add("away"); side.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { side.style.transition = ""; })); const b = make("button", "open-ask", make("span", "", "Ask Casper")); b.type = "button"; b.setAttribute("aria-haspopup", "dialog"); b.onclick = () => { from = b; btn.onclick(); from = b; }; room0.append(b); room0.removeAttribute("aria-hidden"); }
   const close = () => panel.close();
   btn.onclick = () => {
     hi?.remove();
@@ -132,12 +135,12 @@ function dock() {
     touch.matches ? panel.focus() : chat.focus(); // on a phone the keyboard would cover the suggestions
   };
   shut.onclick = close; drawer(panel, top, close);
-  panel.addEventListener("close", () => { side.classList.remove("open"); mood("idle"); btn.focus({ preventScroll: true }); });
+  panel.addEventListener("close", () => { side.classList.remove("open"); mood("idle"); from.focus({ preventScroll: true }); from = btn; });
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
   // The banner on the home page opens him too, sometimes with a question already typed.
   document.addEventListener("ask-casper", ({ detail }) => { if (!panel.open) btn.click(); if (detail) chat.ask(detail); });
   // One Casper at a time: while a bigger one is on the screen, the small one stays down. He also fades while the page is moving, so he isn't in the way of reading.
-  const bigger = new Set(), eye = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) bigger[isIntersecting ? "add" : "delete"](target); side.classList.toggle("away", !!bigger.size); }, { threshold: .5 });
+  const bigger = new Set(), eye = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) bigger[isIntersecting ? "add" : "delete"](target); side.classList.toggle("away", !!bigger.size); }, { threshold: .4 });
   for (const c of document.querySelectorAll("#main .cs, .set")) eye.observe(c);
   let still;
   addEventListener("scroll", () => { if (calm.matches) return; side.classList.add("duck"); clearTimeout(still); still = setTimeout(() => side.classList.remove("duck"), 350); }, { passive: true });

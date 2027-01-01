@@ -6,7 +6,7 @@ if (box) {
   let score = 0, pick = "";
   const send = async (say) => {
     const r = await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ app: box.dataset.app, id, score, pick, note: words.value.trim() }) }).catch(() => ({}));
-    note.textContent = r.ok ? say : "That didn\u2019t save. You can WhatsApp me instead, just below.";
+    note.textContent = r.ok ? say : "That didn\u2019t save. You can send a message instead, just below.";
     return r.ok;
   };
   box.addEventListener("change", (e) => {
@@ -21,7 +21,7 @@ if (box) {
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const go = $("button"); go.disabled = true;
-    if (await send(score > 3 ? "Thank you. That tells me what to build next." : "Thank you. I\u2019ll look at it. I can\u2019t write back from here, so message me if you\u2019d like an answer.")) { $(".fb-more").hidden = true; note.focus(); }
+    if (await send(score > 3 ? "Thank you. That tells me what to build next." : "Thank you. Russel will read it. Nobody can write back from here, so send a message if you\u2019d like an answer.")) { $(".fb-more").hidden = true; note.focus(); }
     go.disabled = false;
   });
 }

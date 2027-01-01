@@ -4,16 +4,16 @@ Who he is, what he knows, where his answers come from, and where he can be wrong
 
 ## Who he is
 
-An AI, drawn as a small ghost in headphones. He speaks for me when I'm not here. He isn't me, and I don't see the chat as it happens.
+An AI, drawn as a small ghost in headphones. He speaks for Russel when Russel isn't here. He isn't Russel, and nobody watches the chat as it happens.
 
 His nature is borrowed from an old idea: a ghost who would rather make friends than scare people. He's gentle, a bit shy and glad of the company. He's our own drawing, and has nothing to do with the films or the people who own that Casper.
 
 ## What he knows
 
 - Everything in the docs and help pages on this site, for every app.
-- Notes I've checked: how I look at things, and facts from my reading, each with its source. [Read the first set](https://github.com/russelnickson/russel.in/blob/main/src/apps/casper/notes.json).
+- Notes Russel has checked: how he looks at things, and facts from his reading, each with its source. [Read the first set](https://github.com/russelnickson/russel.in/blob/main/src/apps/casper/notes.json).
 
-For each question he gets the few that fit best, not the whole lot. I add to his notes and fix them in a private console, and only notes I've marked as live reach you.
+For each question he gets the few that fit best, not the whole lot. His notes are added to and fixed in a private console, and only the ones marked as live reach you.
 
 ## Where his answers come from
 
@@ -25,8 +25,8 @@ He can only put words in quotation marks if they're in his notes word for word. 
 
 - **Your loan sums.** AI is bad at arithmetic, so he sends you to [Loan check](https://russel.in/loan/), which is tested.
 - **Tell you what to do with your money.** He can explain both sides and help you think of questions for the bank.
-- **Talk about my career or my private life.** He asks you to message me.
-- **Make things up about me.** If it isn't in his notes, he should say he doesn't know.
+- **Talk about Russel's career or private life.** He asks you to message Russel.
+- **Make things up about Russel.** If it isn't in his notes, he should say he doesn't know.
 
 These are instructions to an AI, so they work most of the time, not every time.
 
@@ -38,7 +38,7 @@ These are instructions to an AI, so they work most of the time, not every time.
 
 ## What happens to your question
 
-It goes to Cloudflare, which runs the model, with the last few messages and the name of the page you're on. My code doesn't save it or log it. Cloudflare says it [doesn't keep what you type or train AI on it](https://developers.cloudflare.com/workers-ai/platform/data-usage/). The chat stays in your browser tab, so he remembers it from page to page. Closing the tab clears it.
+It goes to Cloudflare, which runs the model, with the last few messages and the name of the page you're on. It isn't saved or logged here. Cloudflare says it [doesn't keep what you type or train AI on it](https://developers.cloudflare.com/workers-ai/platform/data-usage/). The chat stays in your browser tab, so he remembers it from page to page. Closing the tab clears it.
 
 ## What it costs
 
@@ -46,4 +46,4 @@ Nothing. He uses Cloudflare's free daily allowance. When that runs out, he rests
 
 ## How he's tested
 
-I keep a list of questions with what a good answer must and mustn't say. Simple rules check each answer first. Then a second AI, from a different maker, scores how right and how kind it was. I read the ones that fail.
+There's a list of questions with what a good answer must and mustn't say. Simple rules check each answer first. Then a second AI, from a different maker, scores how right and how kind it was. Russel reads the ones that fail.
