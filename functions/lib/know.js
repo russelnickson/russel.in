@@ -54,7 +54,7 @@ export const PARTS = [
   "app": "Loan check",
   "path": "/help/loan",
   "title": "Who can see my loan numbers?",
-  "text": "Nobody. They stay in your browser, on your device. They leave it only if you email or WhatsApp the report yourself, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
+  "text": "Nobody. They stay in your browser, on your device. They leave it only if you send the report to someone yourself, or add it to a message to me. \"Clear them\" on the Loan check page removes them."
  },
  {
   "app": "Loan check",
