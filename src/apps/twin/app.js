@@ -34,7 +34,7 @@ async function ask(text) {
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
     for (let x; !(x = await reader.read()).done;) { out += x.value; if (out.trim()) write(el, out.trim()); }
     if (!out.trim()) throw new Error("resting");
-    turns.push({ role: "assistant", content: out.trim() }); status.textContent = "";
+    turns.push({ role: "assistant", content: out.trim() }); status.textContent = ""; $("rate").hidden = false;
   } catch {
     turns.pop();
     if (out.trim()) status.textContent = "That answer was cut short. Please ask again.";

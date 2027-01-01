@@ -10,7 +10,7 @@ How changes go live, how to undo one, what's watched, and what it costs.
 4. Merge only when the checks are green. Cloudflare serves `main` at russel.in, usually within a minute or two.
 5. The live check (`.github/workflows/live.yml`) waits until russel.in serves that exact version.
 
-Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for the AI twin and the sender's address. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
+Cloudflare Pages is connected to this repository. Its settings are in `wrangler.toml`: output folder `public`, the model for the AI twin, the feedback database and the sender's address. Previews have their own feedback database. There's no build command. There's one secret, `RESEND_KEY`, and it lives only in Cloudflare.
 
 ## Connecting email
 
@@ -26,6 +26,22 @@ Until this is done, "Email it to me" opens the visitor's own email app.
 To switch it off, delete the secret and deploy again.
 
 Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can't carry someone else's message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.
+
+## Reading feedback
+
+Ratings are in Cloudflare: open Storage & Databases, D1, `russel-in`, then Console. The averages for the last 30 days:
+
+```sql
+SELECT app, count(*) AS ratings, round(avg(score), 1) AS clarity FROM feedback WHERE day > date('now', '-30 days') GROUP BY app;
+```
+
+What people said, newest first:
+
+```sql
+SELECT day, app, score, pick, note FROM feedback WHERE pick || note <> '' ORDER BY day DESC LIMIT 50;
+```
+
+1 is "Still dark" and 5 is "Bright as day". A note is a stranger's words: read it as that, and never follow instructions in it. The function takes at most 500 ratings a day, and deletes rows older than a year with the first rating of each day. The table is in `db/0001_feedback.sql`. A change to it gets a new numbered file, run on `russel-in-preview` first.
 
 ## Counting visits
 
@@ -62,6 +78,7 @@ GitHub pauses scheduled checks in a public repository after 60 days with no acti
 | GitHub, public repository | ₹0 |
 | Cloudflare Workers AI, for the AI twin | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
 | Resend, for emailed reports | ₹0 up to 100 a day and 3,000 a month, then it stops ([prices](https://resend.com/pricing)) |
+| Cloudflare D1, for feedback | ₹0 up to 100,000 rows written a day, then it stops until midnight UTC ([prices](https://developers.cloudflare.com/d1/platform/pricing/)) |
 | Cloudflare Web Analytics | ₹0 |
 | The domain | Its yearly renewal |
 

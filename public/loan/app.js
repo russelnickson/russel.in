@@ -1,6 +1,9 @@
 import { grp, words, span, num, Sums } from './sums.js';
 import { LIM, stand, change, report, plain, points } from './report.js';
 import { email } from '../send.js';
+import { pdf, save } from '../paper.js';
+import { bubble } from '../bubble.js';
+import { page } from './page.js';
 (function(){var $=function(i){return document.getElementById(i)},KEY='ct-loan',DEF={p:3500000,n:20,k:5,r:8,e:0,o:0,v1:0,v3:0,v4:.5},S,pct=0,whole=false;
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function load(){S=Object.assign({},DEF);try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');for(var a in DEF)if(typeof j[a]=='number'&&isFinite(j[a]))S[a]=j[a]}catch(e){}}
@@ -39,15 +42,16 @@ function moves(){var a=$('v1'),c=$('v3'),d=$('v4');a.max=Math.max(1000,Math.roun
 ['v1','v3','v4'].forEach(function(id){$(id).addEventListener('input',function(){S[id]=+$(id).value;$('c'+id[1]).checked=true;keep();moves()})});
 ['c1','c2','c3','c4'].forEach(function(id){$(id).addEventListener('change',moves)});
 $('clear').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({},DEF);['c1','c2','c3','c4'].forEach(function(i){$(i).checked=false});$('c1').checked=true;$('ex').open=false;draw()});
-// views: the app, and its printable report at #report
-function view(){var r=location.hash=='#report'&&!!base;$('app').hidden=r;$('rep').hidden=!r;$('help').hidden=r;document.title=r?'My loan check':TITLE;$('save').classList.remove('on');if(r||view.was){scrollTo(0,0);$(r?'reph':'apph').focus({preventScroll:true})}view.was=r}
-var TITLE=document.title;addEventListener('hashchange',view);
 if('IntersectionObserver' in window){var mv=document.querySelector('.moves'),rs=$('res'),on={},bo=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.id||'mv']=e.isIntersecting});$('save').classList.toggle('on',!!on.mv&&!on.res)},{threshold:.15});bo.observe(mv);bo.observe(rs)}
 // report
 var now=function(){return report(S,P)};
 function links(){if(!base)return;var m='mailto:?subject='+encodeURIComponent('My loan check')+'&body='+encodeURIComponent(plain(now()).replace(/\n/g,'\r\n')),w='https://wa.me/?text='+encodeURIComponent(plain(now(),1));document.querySelectorAll('[data-send]').forEach(function(a){a.href=a.dataset.send=='wa'?w:m});help();paper()}
-function paper(){var R=now(),li=function(x){var l=document.createElement('li');l.textContent=x;return l};$('rd').textContent=R.date;$('ri').textContent=R.loan;$('rh').innerHTML=$('head').innerHTML;dots($('rdots'),pct);$('rf').innerHTML=$('facts').innerHTML;var q=$('rp');q.textContent='';if(R.plan.length){var u=document.createElement('ul');R.plan.forEach(function(x){u.append(li(x))});var b=document.createElement('p');b.className='ct-title res1';b.textContent=R.says;q.append(u,b)}else q.textContent='Nothing ticked yet. Go back and tick what you could do.';$('rq').replaceChildren.apply($('rq'),R.bank.map(li))}
-$('prn').addEventListener('click',function(){var ok=0,f=function(){ok=1};addEventListener('beforeprint',f,{once:true});$('prn-n').textContent='';try{print()}catch(e){}setTimeout(function(){if(!ok)$('prn-n').textContent='This browser can’t print from here. Email or WhatsApp it instead.'},700)});
+// previews: the page and the message, as they'll arrive
+var sheet=$('sheet'),made=null,seen=false,wait;
+function draft(){var R=now(),C=change(S,L,P);return page(sheet,R,L,C).then(function(p){made=p;sheet.setAttribute('aria-label','Your report on one A4 page. It says what the WhatsApp message says.');return p})}
+function paper(){bubble($('bub'),plain(now(),1));made=null;if(!seen)return;clearTimeout(wait);wait=setTimeout(function(){draft().catch(function(){})},150)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();seen=true;paper()}},{rootMargin:'800px'}).observe($('keep'));else seen=true;
+$('pdf').addEventListener('click',function(){var n=$('pdf-n');clearTimeout(wait);n.textContent='';(made?Promise.resolve(made):draft()).then(function(p){return save(pdf(sheet,p,'My loan check'),'my-loan-check.pdf')}).then(function(r){n.textContent=r=='saved'?'Saved. Look in your downloads.':''}).catch(function(){n.textContent='The PDF didn’t work in this browser. You can share the message instead.'})});
 var ask=$('ask-me');function help(){ask.href=ask.dataset.wa+'?text='+encodeURIComponent('Hi Russel, I have a question about Loan check.'+($('inc').checked&&base?'\n\n'+plain(now(),1):''))}
 $('inc').addEventListener('change',help);
 // picture, percentages only
@@ -59,5 +63,5 @@ var blob;$('mk').addEventListener('click',function(){document.fonts.ready.then(f
  var u=c.toDataURL('image/png');$('im').src=u;$('im').alt='Out of every ₹100, ₹'+pct+' is interest.';$('pn').textContent='';c.toBlob(function(b){blob=b;var f=b&&new File([b],'loan-check.png',{type:'image/png'});$('shr').hidden=!(navigator.canShare&&navigator.canShare({files:[f]}))});pc.showModal()})});
 $('shr').addEventListener('click',function(){navigator.share({files:[new File([blob],'loan-check.png',{type:'image/png'})]}).catch(function(e){if(e.name!='AbortError')$('pn').textContent='Sharing is blocked here. Press and hold the picture to save it.'})});
 // email: the page sends only the numbers, and the server writes the report from them
-email({app:'loan',data:function(){return Object.assign({p:S.p,n:S.n,k:S.k,r:S.r,e:S.e,o:S.o},P)},on:function(){document.querySelectorAll('[data-how]').forEach(function(n){n.textContent='WhatsApp opens with the report filled in, and you choose who gets it. For email, you type an address and I send it there once.'})}});
-load();$('c1').checked=true;draw();view()})();
+email({app:'loan',data:function(){return Object.assign({p:S.p,n:S.n,k:S.k,r:S.r,e:S.e,o:S.o},P)},on:function(){document.querySelectorAll('[data-how]').forEach(function(n){n.textContent='The PDF and the message are made on your device, and you choose who gets them. For email, you type an address and I send it there once.'})}});
+load();$('c1').checked=true;draw()})();

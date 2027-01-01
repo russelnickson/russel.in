@@ -24,4 +24,8 @@ Give it a few minutes and look in spam. Check the address for a typo and send it
 
 ## How do I save the report as a PDF?
 
-Open your report and tap "Save as PDF". Your browser's print window opens. On a computer or Android, choose "Save as PDF". On an iPhone, tap the share button in that window, then save it to Files.
+Tap "Get the PDF". On a phone, your share menu opens with the file, so you can send it on WhatsApp or save it. On a computer, it goes to your downloads. It's always one A4 page, and it's made on your device.
+
+## What happens to my rating?
+
+I read it to decide what to fix or build next. It's saved with the day and the app's name, and nothing about you or your loan. It's deleted after a year. I can't write back, so message me if you'd like an answer.

@@ -7,6 +7,7 @@ Update this in every pull request.
 - 1 January 2027: the site rebuilt as a shelf of small apps, with Loan check, docs, tests and live checks.
 - 1 January 2027: one folder per app, with Docs, Dev, Help, the find box and the live check filled in by the build. AI twin added as the second app.
 - 1 January 2027: "Share via WhatsApp" with its icon, the emailed report (built, not connected), and a page on where the data lives.
+- 1 January 2027: the report as one branded A4 page, made on the device. The page and the WhatsApp message are shown before you take them. Feedback box on every app, saved in D1.
 
 ## Next
 

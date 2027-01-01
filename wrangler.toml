@@ -10,3 +10,21 @@ binding = "AI"
 # Who the emailed reports come from. Sending is off until the secret RESEND_KEY is set in the dashboard (docs/operations.md).
 [vars]
 EMAIL_FROM = "Curious Techi <reports@mail.russel.in>"
+
+# Ratings and feedback. Table: db/0001_feedback.sql.
+[[d1_databases]]
+binding = "DB"
+database_name = "russel-in"
+database_id = "7cb5bd0c-d423-4e21-bd4b-385dbf7441f6"
+
+# Previews have their own database, so trying things out doesn't mix with real feedback. Cloudflare needs every setting repeated here.
+[env.preview.ai]
+binding = "AI"
+
+[env.preview.vars]
+EMAIL_FROM = "Curious Techi <reports@mail.russel.in>"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "russel-in-preview"
+database_id = "995f5065-fa84-454d-b313-4544d358c8ff"

@@ -72,7 +72,13 @@ export const PARTS = [
   "app": "Loan check",
   "path": "/help/loan",
   "title": "How do I save the report as a PDF?",
-  "text": "Open your report and tap \"Save as PDF\". Your browser’s print window opens. On a computer or Android, choose \"Save as PDF\". On an iPhone, tap the share button in that window, then save it to Files."
+  "text": "Tap \"Get the PDF\". On a phone, your share menu opens with the file, so you can send it on WhatsApp or save it. On a computer, it goes to your downloads. It’s always one A4 page, and it’s made on your device."
+ },
+ {
+  "app": "Loan check",
+  "path": "/help/loan",
+  "title": "What happens to my rating?",
+  "text": "I read it to decide what to fix or build next. It’s saved with the day and the app’s name, and nothing about you or your loan. It’s deleted after a year. I can’t write back, so message me if you’d like an answer."
  },
  {
   "app": "AI twin",
@@ -186,7 +192,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/privacy",
   "title": "When something else leaves your device",
-  "text": "- Share via WhatsApp: this opens your own WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report and hands it to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Make a picture to share: the picture shows a share out of ₹100. It never has your amounts."
+  "text": "- Share via WhatsApp: this opens your own WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to my server, which writes the report and hands it to Resend, the service that delivers it. My code doesn’t save either one, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it’s deleted. If you’d rather not, choose \"Use my own email app instead\". If sending is switched off, the button opens your own email app. - WhatsApp me: this opens a chat with me. I’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I’ll delete the chat if you ask. - Get the PDF: it’s made on your device. Nothing is uploaded. - Rate an app: your rating is saved when you tap it. If you add a choice or a note, that’s saved too. I keep them with the day and the app’s name, and nothing about who you are. They’re deleted after a year. Your loan numbers are never added. Please don’t put private details in a note. I can’t tell which rating is yours, "
  },
  {
   "app": "",
@@ -204,7 +210,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/data",
   "title": "In short",
-  "text": "There’s no database and there are no accounts. I don’t hold a list of visitors, users or email addresses."
+  "text": "There are no accounts. I don’t hold a list of visitors, users or email addresses. The one database holds feedback, without names."
  },
  {
   "app": "",
@@ -216,7 +222,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/data",
   "title": "Everything else",
-  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Me, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
+  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Me A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Me, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
  },
  {
   "app": "",
@@ -228,13 +234,13 @@ export const PARTS = [
   "app": "",
   "path": "/docs/architecture",
   "title": "The idea",
-  "text": "Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin and the emailed report need a server, and each is one small function. Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second."
+  "text": "Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin, the emailed report and feedback need a server, and each is one small function. Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second."
  },
  {
   "app": "",
   "path": "/docs/architecture",
   "title": "Where things are",
-  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app functions/api/ The server parts: the AI twin, and sending a report functions/lib/ What the twin knows, and which apps have a report to send. The build writes both src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ One set for each app, and one for every page on a phone and a laptop public/ The built site. Never edit it by hand"
+  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/paper.js , src/bubble.js A one-page PDF in the site’s look, and a WhatsApp message as it will look, for any app src/feedback.js The feedback box, for any app db/ The feedback table functions/api/ The server parts: the AI twin, sending a report, and saving feedback functions/lib/ What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the two wordmarks, the robot and the sharing pictures src/site.json Name, menu, WhatsApp number and the list of site docs docs/ The docs about the site itself. The same files you read on GitHub wrangler.toml Cloudflare settings scripts/ Build, new app, local server, checks, live check and sharing pictures tests/ One set for each app, and one for every page on a phone and a laptop public/ The built site. Never edit it by hand"
  },
  {
   "app": "",

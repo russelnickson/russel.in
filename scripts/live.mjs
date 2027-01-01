@@ -18,6 +18,7 @@ else {
   await see("/", "Built so far");
   await see("/find.json", "{");
   await see("/api/email", '"ok":');
+  await see("/api/feedback", '"ok":true');
   for (const a of apps) {
     await see(`/${a.slug}/`, a.live);
     for (const k of ["docs", "help", "dev"]) await see(`/${k}/${a.slug}`, a.name);

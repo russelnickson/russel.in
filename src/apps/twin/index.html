@@ -12,4 +12,6 @@ script: /twin/app.js
 <noscript><p>The twin needs JavaScript. You can read the <a class="ct-link" href="/docs/">docs</a> without it.</p></noscript>
 <p class="ct-small ct-muted">Your question goes to Cloudflare’s AI to be answered. I don’t keep it, and I can’t see it. Please leave out private details. <a class="ct-link" href="/docs/privacy">Privacy</a>. <a class="ct-link" href="/docs/twin">How it works</a>.</p>
 </div></main>
+<div id="rate" hidden>{{feedback}}</div>
 <section class="ct help" data-theme="night"><div class="w"><div><h2 class="ct-heading">Want the real me?</h2><p class="ct-lead">If the twin got it wrong, or you’d just rather ask a person, message me.</p></div><div><div class="pair"><a class="ct-btn" href="https://wa.me/{{whatsapp}}?text=Hi%20Russel%2C%20your%20AI%20twin%20sent%20me." target="_blank" rel="noopener">WhatsApp me</a></div><p class="ct-small" style="margin-top:12px"><a class="ct-link" href="/help/twin">Common questions</a></p></div></div></section>
+<script type="module" src="/feedback.js"></script>

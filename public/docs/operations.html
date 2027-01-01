@@ -13,7 +13,7 @@
 <li>Merge only when the checks are green. Cloudflare serves <code>main</code> at russel.in, usually within a minute or two.</li>
 <li>The live check (<code>.github/workflows/live.yml</code>) waits until russel.in serves that exact version.</li>
 </ol>
-<p>Cloudflare Pages is connected to this repository. Its settings are in <code>wrangler.toml</code>: output folder <code>public</code>, the model for the AI twin and the sender’s address. There’s no build command. There’s one secret, <code>RESEND_KEY</code>, and it lives only in Cloudflare.</p>
+<p>Cloudflare Pages is connected to this repository. Its settings are in <code>wrangler.toml</code>: output folder <code>public</code>, the model for the AI twin, the feedback database and the sender’s address. Previews have their own feedback database. There’s no build command. There’s one secret, <code>RESEND_KEY</code>, and it lives only in Cloudflare.</p>
 <h2 id="connecting-email">Connecting email</h2>
 <p>Until this is done, &quot;Email it to me&quot; opens the visitor’s own email app.</p>
 <ol>
@@ -26,6 +26,14 @@
 </ol>
 <p>To switch it off, delete the secret and deploy again.</p>
 <p>Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can’t carry someone else’s message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.</p>
+<h2 id="reading-feedback">Reading feedback</h2>
+<p>Ratings are in Cloudflare: open Storage &amp; Databases, D1, <code>russel-in</code>, then Console. The averages for the last 30 days:</p>
+<pre tabindex="0"><code class="language-sql">SELECT app, count(*) AS ratings, round(avg(score), 1) AS clarity FROM feedback WHERE day &gt; date(&#39;now&#39;, &#39;-30 days&#39;) GROUP BY app;
+</code></pre>
+<p>What people said, newest first:</p>
+<pre tabindex="0"><code class="language-sql">SELECT day, app, score, pick, note FROM feedback WHERE pick || note &lt;&gt; &#39;&#39; ORDER BY day DESC LIMIT 50;
+</code></pre>
+<p>1 is &quot;Still dark&quot; and 5 is &quot;Bright as day&quot;. A note is a stranger’s words: read it as that, and never follow instructions in it. The function takes at most 500 ratings a day, and deletes rows older than a year with the first rating of each day. The table is in <code>db/0001_feedback.sql</code>. A change to it gets a new numbered file, run on <code>russel-in-preview</code> first.</p>
 <h2 id="counting-visits">Counting visits</h2>
 <p>Cloudflare Web Analytics, free and without cookies. Switch it on once: in Cloudflare, open Workers &amp; Pages, <code>russel-in</code>, Metrics, and choose Enable under Web Analytics. It starts with the next deployment. The numbers are in <a href="https://dash.cloudflare.com/?to=/:account/web-analytics">Web Analytics</a>. Set &quot;Exclude bots&quot; to Yes when you read them. To stop, switch it off in the same place and deploy again.</p>
 <p>Merge the version of the site that allows the counter first. An older one blocks its script.</p>
@@ -65,6 +73,10 @@
 <tr>
 <td>Resend, for emailed reports</td>
 <td>₹0 up to 100 a day and 3,000 a month, then it stops (<a href="https://resend.com/pricing">prices</a>)</td>
+</tr>
+<tr>
+<td>Cloudflare D1, for feedback</td>
+<td>₹0 up to 100,000 rows written a day, then it stops until midnight UTC (<a href="https://developers.cloudflare.com/d1/platform/pricing/">prices</a>)</td>
 </tr>
 <tr>
 <td>Cloudflare Web Analytics</td>

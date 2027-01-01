@@ -21,6 +21,8 @@ The twin can't see your Loan check numbers.
 - **Share via WhatsApp:** this opens your own WhatsApp with the report written for you. Nothing goes until you send it, and it goes to whoever you choose.
 - **Email it to me:** you type an email address. Your numbers and that address go to my server, which writes the report and hands it to [Resend](https://resend.com/security/gdpr), the service that delivers it. My code doesn't save either one, and there's no mailing list. Resend keeps a copy of the email for 30 days, where I could see it, and then it's deleted. If you'd rather not, choose "Use my own email app instead". If sending is switched off, the button opens your own email app.
 - **WhatsApp me:** this opens a chat with me. I'll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. I use it to answer you, and I'll delete the chat if you ask.
+- **Get the PDF:** it's made on your device. Nothing is uploaded.
+- **Rate an app:** your rating is saved when you tap it. If you add a choice or a note, that's saved too. I keep them with the day and the app's name, and nothing about who you are. They're deleted after a year. Your loan numbers are never added. Please don't put private details in a note. I can't tell which rating is yours, so I can't find it to delete it later.
 - **Make a picture to share:** the picture shows a share out of ₹100. It never has your amounts.
 
 ## Cookies and tracking

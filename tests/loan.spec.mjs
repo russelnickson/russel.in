@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect, axe } from "./base.mjs";
 
 test("from the home page to where you stand", async ({ page }) => {
@@ -35,20 +36,26 @@ test("what you can do adds up, and goes into the report", async ({ page }) => {
   expect(wa.origin + wa.pathname).toBe("https://wa.me/");
   expect(wa.searchParams.get("text")).toContain("₹6.1 lakh less interest");
   await expect(page.locator("#keep [data-send=wa]")).toHaveText("Share via WhatsApp");
-  await page.click("#keep a[href='#report']");
-  await expect(page.locator("#rep")).toBeVisible();
-  await expect(page.locator("#app")).toBeHidden();
-  await expect(page.locator("#rp")).toContainText("Pay one extra EMI every year");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  expect(await axe(page)).toEqual([]);
-  await page.click(".tools .lk");
-  await expect(page.locator("#app")).toBeVisible();
+  await expect(page.locator("#bub")).toContainText("Pay one extra EMI every year");
+  await expect(page.locator("#bub strong").first()).toHaveText("My loan check");
 });
 
-test("the report is one page on paper", async ({ page }, info) => {
-  await page.goto("/loan/#report");
-  const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString("latin1");
-  expect(pdf.match(/\/Type\s*\/Page\b(?!s)/g)).toHaveLength(1);
+test("the PDF is one A4 page, with words you can search", async ({ page }) => {
+  await page.addInitScript(() => { navigator.canShare = undefined; });
+  await page.goto("/loan/");
+  for (const [p, n, k, all] of [["78 lakh", "20", "5", true], ["4,567 lakh", "27.4", "0", false]]) {
+    await page.fill("#p", p); await page.fill("#n", n); await page.fill("#k", k);
+    for (const c of ["#c1", "#c2", "#c3", "#c4"]) await page.setChecked(c, all);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#pdf")]);
+    expect(file.suggestedFilename()).toBe("my-loan-check.pdf");
+    const pdf = readFileSync(await file.path(), "latin1");
+    expect(pdf.match(/\/Type \/Page\b(?!s)/g)).toHaveLength(1);
+    expect(pdf).toContain("/MediaBox [0 0 595 842]");
+    for (const say of ["What to ask the bank", all ? "Rs 78 lakh over 20 years" : "Rs 45.67 crore"]) expect(pdf).toContain(say);
+    const spots = [...pdf.matchAll(/\/F [\d.]+ Tf 1 0 0 1 ([\d.-]+) ([\d.-]+) Tm/g)];
+    expect(spots.length).toBeGreaterThan(15);
+    for (const [, x, y] of spots) { expect(+x).toBeGreaterThanOrEqual(39); expect(+x).toBeLessThan(556); expect(+y).toBeGreaterThan(20); expect(+y).toBeLessThan(842); }
+  }
 });
 
 test("help reaches Russel, and the report goes only if you tick", async ({ page }) => {
@@ -95,7 +102,7 @@ test("the report is emailed to the address you type", async ({ page }, info) => 
 test("without a sender, the button opens your own email app", async ({ page }) => {
   await page.route("**/api/email", (r) => r.fulfill({ json: { ok: false } }));
   await page.goto("/loan/");
-  await expect(page.locator("#keep [data-how]")).toContainText("your own email or WhatsApp");
+  await expect(page.locator("#keep [data-how]")).toContainText("your own email app opens");
   expect(decodeURIComponent(await page.locator("#keep [data-send=mail]").getAttribute("href"))).toMatch(/^mailto:\?subject=My loan check&body=/);
   await expect(page.locator("#keep [data-send=mail]")).not.toHaveAttribute("aria-haspopup");
 });

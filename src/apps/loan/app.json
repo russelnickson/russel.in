@@ -6,5 +6,20 @@
   "data": {
     "keeps": "Your loan numbers, in your browser on your device, until you tap \"Clear them\"",
     "sends": "Nothing by itself. A report goes out only when you share it or email it"
+  },
+  "feedback": {
+    "ask": "How clear is your loan now?",
+    "low": [
+      "The numbers don’t match my bank",
+      "I didn’t follow a word or a number",
+      "I don’t know what to do next",
+      "Something didn’t work"
+    ],
+    "high": [
+      "Pay a bit extra",
+      "Call my bank",
+      "Look for a lower rate",
+      "Nothing yet, but now I know"
+    ]
   }
 }

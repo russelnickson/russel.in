@@ -2,6 +2,7 @@
 // The AI and the email sender here are pretend ones, so running and testing the site is free. scripts/ask.mjs asks the real AI.
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { extname, join, normalize } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -31,12 +32,15 @@ globalThis.fetch = async (url, o) => {
   sent.set(key, o.body);
   return say(200);
 };
+// A pretend D1, with the real SQL, in memory.
+const sql = new DatabaseSync(":memory:"); sql.exec(readFileSync("db/0001_feedback.sql", "utf8"));
+const DB = { prepare: (q) => { const s = sql.prepare(q); let v = []; const me = { bind: (...x) => ((v = x), me), first: async () => s.get(...v), run: async () => s.run(...v) }; return me; } };
 const EMAIL = process.env.NO_EMAIL ? {} : { RESEND_KEY: "pretend", EMAIL_FROM: "Curious Techi <reports@example.com>" };
 async function api(file, req, res) {
   const mod = await import(pathToFileURL(file)), run = mod[req.method === "POST" ? "onRequestPost" : "onRequestGet"];
   const chunks = []; for await (const c of req) chunks.push(c);
   const request = new Request(`http://${req.headers.host}${req.url}`, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
-  const r = await run({ request, env: { AI, ...EMAIL } });
+  const r = await run({ request, env: { AI, DB, ...EMAIL } });
   res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
 }
 

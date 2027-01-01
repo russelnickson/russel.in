@@ -1,10 +1,10 @@
 # How it's built
 
-Plain HTML, CSS and JavaScript, with no database behind it.
+Plain HTML, CSS and JavaScript. The one small database holds feedback.
 
 ## The idea
 
-Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin and the emailed report need a server, and each is one small function.
+Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin, the emailed report and feedback need a server, and each is one small function.
 
 Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second.
 
@@ -17,8 +17,11 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `src/help.md` | Questions about the whole site |
 | `src/find.js` | The find box on Docs, Dev and Help |
 | `src/send.js` | "Email it to me", for any app |
-| `functions/api/` | The server parts: the AI twin, and sending a report |
-| `functions/lib/` | What the twin knows, and which apps have a report to send. The build writes both |
+| `src/paper.js`, `src/bubble.js` | A one-page PDF in the site's look, and a WhatsApp message as it will look, for any app |
+| `src/feedback.js` | The feedback box, for any app |
+| `db/` | The feedback table |
+| `functions/api/` | The server parts: the AI twin, sending a report, and saving feedback |
+| `functions/lib/` | What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them |
 | `src/style.css` | One stylesheet: colours, type and every component |
 | `src/assets/` | Fonts, the two wordmarks, the robot and the sharing pictures |
 | `src/site.json` | Name, menu, WhatsApp number and the list of site docs |

@@ -22,10 +22,13 @@ const more = Sums.run(owed, 8, emi, { more: 3000 });
 | `index.html` | The page |
 | `app.js` | The screen: inputs, chart and buttons |
 | `sums.js` | The sums. It never touches the page |
-| `report.js` | What it says, in words. The page and the email both use it |
+| `report.js` | What it says, in words. The page, the PDF, the message and the email all use it |
+| `page.js` | The one-page PDF, drawn with [`/paper.js`](/paper.js) |
 | `tests/loan.test.mjs` | The sums against a second method, on 200 made-up loans |
 | `tests/loan.spec.mjs` | The page, on a phone and a laptop |
 
 ## What runs where
 
-Everything runs in the browser, except "Email it to me". That sends the numbers and the address to `/api/email`, which writes the same report and sends it. The address and the numbers aren't saved or logged.
+The PDF is made in the browser, with no library: the page is drawn on a canvas, then saved with its words laid over it unseen, so you can search and copy them.
+
+Everything runs in the browser, except feedback and "Email it to me". Feedback sends the rating, the choice and the note to `/api/feedback`, never the loan numbers. Email sends the numbers and the address to `/api/email`, which writes the same report and sends it. The address and the numbers aren't saved or logged.

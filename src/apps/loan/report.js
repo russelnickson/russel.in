@@ -54,7 +54,7 @@ export function fromNumbers(d) {
 export function plain(R, bold) {
   const s = (t) => (bold ? '*' + t + '*' : t);
   return [s(R.title) + ', ' + R.date, R.loan, '', s(bare(R.head)), '', ...R.facts.map((f) => f[0] + ': ' + f[1]), ...(R.plan.length ? ['', s('What I could do'), ...R.plan.map((x) => '- ' + x), R.says] : []),
-    '', s('What to ask the bank'), ...R.bank.map((x, i) => i + 1 + '. ' + x), '', 'Worked out at russel.in. An estimate, not financial advice.'].join('\n');
+    '', s('What to ask the bank'), ...R.bank.map((x, i) => i + 1 + '. ' + x), '', 'Check yours at russel.in/loan. An estimate, not financial advice.'].join('\n');
 }
 // As an email. Every word comes from this file; only numbers come from outside.
 export function html(R) {

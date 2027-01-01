@@ -20,6 +20,14 @@ function parse(text) {
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
 const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{robot}}", svg("robot")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
+// The rating box. Its words come from "feedback" in the app's app.json. The lamp gets brighter with each step.
+const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];
+const choices = (list, when, ask) => `<fieldset data-when="${when}" hidden><legend>${ask}</legend>${list.map((t) => `<label class="ct-check"><input type="radio" name="fb-pick-${when}" value="${esc(t)}"> ${esc(t)}</label>`).join("")}</fieldset>`;
+const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app="${a.slug}" data-score="0"><div class="w"><svg viewBox="0 0 400 360" aria-hidden="true"><g class="rings">${[172, 138, 106, 76, 50].map((r, i) => `<circle class="g${5 - i}" cx="200" cy="176" r="${r}"/>`).join("")}</g><path d="M182 190h36v170h-36z"/><circle class="lit" cx="200" cy="176" r="23"/></svg>
+<form><fieldset class="fb-rate"><legend class="ct-heading">${esc(a.feedback.ask)}</legend><div>${LIGHT.map((t, i) => `<label><input type="radio" name="fb-score" value="${i + 1}"><i class="s${i + 1}"></i><span>${t}</span></label>`).join("")}</div></fieldset>
+<div class="fb-more" hidden>${choices(a.feedback.low, "low", "What’s still dark?")}${choices(a.feedback.high, "high", "What will you do next?")}<label for="fb-note">Anything you’d change? <span class="ct-muted">If you like</span></label><textarea id="fb-note" rows="2" maxlength="500"></textarea><button class="ct-btn">Send</button></div>
+<p class="ct-small" role="status" tabindex="-1"></p><p class="ct-small ct-muted">Your rating is saved when you tap it. No name, and none of your numbers. <a class="ct-link" href="/docs/privacy">Privacy</a></p></form></div></section>`;
+
 const pages = [];
 function page(path, { title, description, theme = "day", script, image = "/og.png", index = "yes" }, body) {
   const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
@@ -42,12 +50,17 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
 for (const f of ["mark.svg", "og.png", "og-loan.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-for (const f of ["style.css", "find.js", "send.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+for (const f of ["style.css", "find.js", "send.js", "paper.js", "bubble.js", "feedback.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+
+// The robot and the wordmark as picture files, for drawing on a report (src/paper.js).
+put("robot-night.svg", svg("robot").replace('viewBox="0 0 900 900"', 'viewBox="-200 0 1300 900" width="1300" height="900"'));
+put("word-night.svg", svg("word-techi").replace(/height="[^"]*"/, 'xmlns="http://www.w3.org/2000/svg" width="569" height="100"').replace('class="l"', 'fill="#fff1dc"').replace('class="d"', 'fill="#f0735a"'));
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");
 const plain = (md) => md.replace(/```[\s\S]*?```/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/^\|[ |:-]+\|$/gm, "").replace(/[`*|#]/g, " ").replace(/\s+/g, " ").trim();
-const html = (md) => curl(marked.parse(md))
+const html = (md) => curl(marked.parse(md).replace(/<code>\{\{/g, "<code>&#123;&#123;")) // {{names}} in code stay as written
+ 
   .replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${id(t.replace(/<[^>]+>|&[a-z#0-9]+;/g, ""))}">${t}</h2>`)
   .replace(/href="(?:\.\.\/)*src\/apps\/([a-z0-9-]+)\/(docs|help|dev)\.md(#[^"]*)?"/g, (_, s, k, h = "") => `href="/${k}/${s}${h}"`)
   .replace(/href="([a-z0-9-]+)\.md(#[^"]*)?"/g, (_, s, h = "") => `href="/docs/${s}${h}"`)
@@ -69,7 +82,7 @@ const find = `<div class="find" hidden><label for="find">Find something</label><
 
 for (const a of apps) {
   const { meta, body } = parse(read(`src/apps/${a.slug}/index.html`, "utf8"));
-  page(`/${a.slug}/`, meta, body);
+  page(`/${a.slug}/`, meta, body.replace("{{feedback}}", () => rate(a)));
   for (const f of readdirSync(`src/apps/${a.slug}`)) if (!SOURCE.includes(f)) cpSync(`src/apps/${a.slug}/${f}`, `${OUT}/${a.slug}/${f}`);
   for (const k of ["docs", "help", "dev"]) {
     const d = a[k];
@@ -110,6 +123,9 @@ writeFileSync("functions/lib/reports.js", `// Written by scripts/build.mjs. Don'
 ${senders.map((a, i) => `import * as a${i} from "../../src/apps/${a.slug}/report.js";`).join("\n")}
 export const REPORTS = { ${senders.map((a, i) => `"${a.slug}": a${i}`).join(", ")} };
 `);
+
+// What each app's rating box offers: functions/api/feedback.js accepts nothing else.
+writeFileSync("functions/lib/asks.js", `// Written by scripts/build.mjs from each app.json. Don't edit it here.\nexport const ASKS = ${JSON.stringify(Object.fromEntries(apps.map((a) => [a.slug, a.feedback])), null, 1)};\n`);
 
 put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
