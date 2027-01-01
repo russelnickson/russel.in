@@ -7,7 +7,7 @@ export const test = base.extend({
   page: async ({ page }, use) => {
     const bad = [];
     page.on("pageerror", (e) => bad.push(e.message));
-    page.on("console", (m) => m.type() === "error" && !/status of (400|404|503)/.test(m.text()) && bad.push(m.text()));
+    page.on("console", (m) => m.type() === "error" && !/status of (400|401|404|503)/.test(m.text()) && bad.push(m.text()));
     page.on("request", (r) => !/^(http:\/\/localhost:4321|data:|blob:)/.test(r.url()) && bad.push(`asked another site: ${r.url()}`));
     await use(page);
     expect(bad).toEqual([]);

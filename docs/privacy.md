@@ -8,13 +8,13 @@ They stay in your browser, on your device. Loan check saves them there so they'r
 
 Tap "Clear them" on Loan check to remove them. Clearing your browser's data does the same.
 
-## What you ask the AI twin
+## What you ask Casper
 
-Your question goes to Cloudflare, which runs the AI, along with the last few messages in the chat. That's the only way it can answer. My code doesn't save it or log it, and I can't read it. Cloudflare says it [doesn't keep what you type or train AI on it](https://developers.cloudflare.com/workers-ai/platform/data-usage/).
+Casper is the AI on this site. Your question goes to Cloudflare, which runs the AI, along with the last few messages in the chat and which page you're on. That's the only way it can answer. My code doesn't save it or log it, and I can't read it. Cloudflare says it [doesn't keep what you type or train AI on it](https://developers.cloudflare.com/workers-ai/platform/data-usage/).
 
-The chat is gone when you close the page. Please leave out private details, such as account numbers.
+The chat stays in that browser tab, so Casper remembers it from page to page. It's gone when you close the tab or tap "Start again". Please leave out private details, such as account numbers.
 
-The twin can't see your Loan check numbers.
+Casper can't see your Loan check numbers.
 
 ## When something else leaves your device
 

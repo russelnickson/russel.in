@@ -3,7 +3,7 @@ name = "russel-in"
 pages_build_output_dir = "./public"
 compatibility_date = "2026-12-17"
 
-# The AI twin's model. On the Workers Free plan it stops at the free daily allowance and can't be billed.
+# Casper's model. On the Workers Free plan it stops at the free daily allowance and can't be billed.
 [ai]
 binding = "AI"
 
@@ -11,7 +11,7 @@ binding = "AI"
 [vars]
 EMAIL_FROM = "Curious Techi <reports@mail.russel.in>"
 
-# Ratings and feedback. Table: db/0001_feedback.sql.
+# Feedback, tagged links, and Casper's notes and console. Tables: db/.
 [[d1_databases]]
 binding = "DB"
 database_name = "russel-in"

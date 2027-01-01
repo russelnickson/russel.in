@@ -31,3 +31,10 @@ What I chose and why, newest last.
 | D25 | 1 Jan 2027 | Every script and stylesheet has the build's name in its address | Browsers keep files for four hours. On 1 January, a phone ran an old script on the new page and the boxes came up empty |
 | D26 | 1 Jan 2027 | A link can open Loan check with its numbers and ticks. They sit after the `#`, and are made only when asked for | Browsers don't send that part to a server. Changing the address with every move would put a loan in the browser's history and within reach of the visit counter |
 | D27 | 1 Jan 2027 | Tagged links (UTM) are counted in our own database, as daily totals. This adds to D18 | Cloudflare Web Analytics doesn't record UTM. A total says which post worked, and nothing about who came |
+| D28 | 1 Jan 2027 | The AI twin is now Casper, a small ghost who speaks for me. This replaces D10's name and look, and keeps D11 to D13 | People talk to someone kind more easily than to a tool |
+| D29 | 1 Jan 2027 | Casper is our own drawing, with no film art, lines or tagline | The name belongs to a well-known film character, and its owner holds trademarks. Changing the name later touches one folder |
+| D30 | 1 Jan 2027 | Casper numbers his sources, and the code takes quotation marks off words that aren't in his notes | An AI can sound sure and be wrong. You should be able to check |
+| D31 | 1 Jan 2027 | What he knows lives in the database, edited in a private console | I can fix a note in a minute, without a release |
+| D32 | 1 Jan 2027 | The way in to the console is a code sent by email, with no password | There's nothing to remember or leak, and it uses the sender we already have |
+| D33 | 1 Jan 2027 | The judge of his tests is a different maker's model | Whoever did the work shouldn't be the one who checks it |
+| D34 | 1 Jan 2027 | Small movements only: they never block a tap, and they stop if your device asks for less motion | They should be felt, not noticed |

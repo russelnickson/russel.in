@@ -1,10 +1,10 @@
 # How it's built
 
-Plain HTML, CSS and JavaScript. One small database holds feedback and a count of tagged links.
+Plain HTML, CSS and JavaScript. One small database holds feedback, a count of tagged links, and Casper's notes.
 
 ## The idea
 
-Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only the AI twin, the emailed report and feedback need a server, and each is one small function.
+Each app runs in your browser wherever it can. That keeps your numbers on your device, keeps the site fast on a phone, and costs nothing to run. Only Casper, the emailed report and feedback need a server, and each is one small function.
 
 Each app is one folder that holds everything about it: the page, the sums, the docs, the help and the notes for developers. The build reads the folders and fills in the rest of the site. So the tenth app is no harder to add than the second.
 
@@ -22,9 +22,11 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `src/bubble.js` | A WhatsApp message as it will look |
 | `src/feedback.js` | The feedback box, for any app |
 | `src/from.js` | Counts a visit from a tagged link, on every page |
-| `db/` | The two tables: feedback, and visits from tagged links |
-| `functions/api/` | The server parts: the AI twin, sending a report, saving feedback, and counting tagged links |
-| `functions/lib/` | What the twin knows, and which apps have a report to send, and what each feedback box offers. The build writes them |
+| `src/casper.js` | Casper on the page: his moods, the chat, and the small one in the corner |
+| `src/console.js` | The private console at `/console`. See [Running it](operations.md) |
+| `db/` | The tables: feedback, visits from tagged links, and Casper's notes, tests and sign-ins |
+| `functions/api/` | The server parts: Casper, his console, sending a report, saving feedback, and counting tagged links |
+| `functions/lib/` | `casper.js` is Casper's rules and how he finds his notes. The build writes the others: what he was built knowing, which apps have a report to send, and what each feedback box offers |
 | `src/style.css` | One stylesheet: colours, type and every component |
 | `src/assets/` | Fonts, the two wordmarks, the robot and the sharing pictures |
 | `src/site.json` | Name, menu, WhatsApp number and the list of site docs |
@@ -42,7 +44,7 @@ src/apps/loan/ ──> /loan/            the app
                    /help/loan        questions
                    /dev/loan         for developers
                    home, Docs, Dev and Help lists
-                   find box, sitemap, live check, AI twin
+                   find box, sitemap, live check, Casper
 ```
 
 Every script and stylesheet address ends in the build's name, such as `?v=5d19633c213c`. So a browser can't run an old script on a new page.

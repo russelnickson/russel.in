@@ -5,7 +5,7 @@ import { test, expect, axe, overflow } from "./base.mjs";
 for (const app of readdirSync("src/apps"))
   test(`${app}: rate it, say why, and it's saved as one answer`, async ({ page }) => {
     await page.goto(`/${app}/`);
-    if (app === "twin") { await expect(page.locator("#fb")).toBeHidden(); await page.fill("#q", "Hello"); await page.click("#go"); }
+    if (app === "casper") { await expect(page.locator("#fb")).toBeHidden(); await page.fill("#q", "Hello"); await page.click(".cs-go"); }
     const box = page.locator("#fb"), sent = [];
     page.on("request", (r) => { if (r.url().endsWith("/api/feedback")) sent.push(r.postDataJSON()); });
     await box.getByRole("radio", { name: "Still dark" }).check();

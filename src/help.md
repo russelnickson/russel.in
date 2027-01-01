@@ -8,7 +8,7 @@ No. There's nothing to sign up for, and nothing to pay.
 
 ## What happens to what I type?
 
-It depends on the app, and each one says so on its page. Loan check keeps your numbers on your device. The AI twin sends your question to Cloudflare to be answered, and I don't keep it. The [privacy page](https://russel.in/docs/privacy) has the details.
+It depends on the app, and each one says so on its page. Loan check keeps your numbers on your device. Casper sends your question to Cloudflare to be answered, and I don't keep it. The [privacy page](https://russel.in/docs/privacy) has the details.
 
 ## Is this financial advice?
 

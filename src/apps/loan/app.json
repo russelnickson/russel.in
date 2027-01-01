@@ -3,6 +3,7 @@
   "name": "Loan check",
   "line": "See how much of your EMI has gone to interest, what’s left, and what you can do about it.",
   "live": "I borrowed",
+  "asks": ["Why does so much of my EMI go to interest?", "What should I ask my bank?", "Can you see my numbers?"],
   "data": {
     "keeps": "Your loan numbers, in your browser on your device, until you tap \"Clear them\"",
     "sends": "Nothing by itself. A report or a link goes out only when you share it or email it"
