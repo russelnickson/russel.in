@@ -25,7 +25,9 @@ The twin can't see your Loan check numbers.
 
 ## Cookies and tracking
 
-My code sets no cookies and has no analytics, adverts or trackers.
+There are no cookies, adverts or trackers that follow you.
+
+I count visits with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/). A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses [no cookies and doesn't fingerprint you](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/). It never gets what you type. An ad blocker stops it, and the site works the same.
 
 Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 

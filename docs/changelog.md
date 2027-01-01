@@ -10,4 +10,5 @@ What changed on russel.in, newest first.
 - Docs, Dev and Help pages.
 - Second app: the AI twin. Ask it about anything I've built, or how I'd think something through.
 - A page that says where every kind of data lives.
+- Visits are counted without cookies, by Cloudflare Web Analytics.
 - Every app now has its own docs, help and dev page, and there's a box to find things.

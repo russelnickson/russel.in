@@ -42,8 +42,8 @@ src/apps/loan/ ──> /loan/            the app
 ## Rules I keep to
 
 - The sums don't touch the page, and the page doesn't do sums. So the sums can be tested alone.
-- No third-party code reaches the browser. The one font is served from here.
-- The security rules in `src/_headers` let the page load files only from this site.
+- The only third-party code is Cloudflare's visit counter. The one font is served from here.
+- The security rules in `src/_headers` let the page load files only from this site, plus that counter.
 - Phone first: it works at 320 pixels wide, and everything you tap is easy to hit.
 - Pages meet WCAG 2.2 AA as far as automatic checks can tell.
 

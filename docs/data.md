@@ -18,11 +18,11 @@ Each app says this about itself in its `app.json`, and the checks refuse an app 
 | --- | --- | --- | --- |
 | An emailed report, with the address it went to | Resend, the service that delivers it | 30 days | The person who gets it, and me in my Resend account |
 | A message you send me | WhatsApp, on my phone and yours | Until one of us deletes it | You and me |
-| Visits | Not counted by my code | | |
+| Visits: the page, country, type of device and where you came from | Cloudflare Web Analytics, with no cookies | Set by Cloudflare | Me, as totals |
 | Technical details, such as your IP address | Cloudflare, which hosts the site | Set by [Cloudflare](https://www.cloudflare.com/privacypolicy/) | Cloudflare. I see totals, not people |
 | The code and these docs | [GitHub](https://github.com/russelnickson/russel.in) | For good | Everyone |
 | Keys | Cloudflare's secret store | Until I change them | Nobody can read them back |
 
 ## What I can count
 
-Cloudflare's dashboard shows me totals for the whole domain, such as requests and countries. Those include bots, so I don't treat them as visitors. I can't see which app people use, or whether they finish.
+Cloudflare Web Analytics shows me how many times each page was opened, and from which countries and kinds of device. I can't see who you are, what you typed, or whether you took a report. Ad blockers hide some visits, so the real number is a bit higher.

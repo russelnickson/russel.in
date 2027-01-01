@@ -21,3 +21,4 @@ What I chose and why, newest last.
 | D15 | 1 Jan 2027 | The server writes the email from numbers, never from text it's given | So nobody can use my address to send their own words to someone |
 | D16 | 1 Jan 2027 | Resend delivers it, on the free plan, from mail.russel.in | ₹0 for up to 100 a day, and then it stops. Cloudflare's own sender needs the paid plan to email visitors, which would also take the cap off the AI twin |
 | D17 | 1 Jan 2027 | Every app states what it keeps and what it sends | So the picture stays true as apps are added |
+| D18 | 1 Jan 2027 | Count visits with Cloudflare Web Analytics, and nothing else | I need to know which apps people use. It's free, has no cookies and needs no upkeep |

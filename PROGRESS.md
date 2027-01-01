@@ -16,6 +16,6 @@ Update this in every pull request.
 ## Waiting on Russel
 
 - Connect Resend, for emailed reports (docs/operations.md, "Connecting email").
-- Whether to count visits, and how.
+- Switch on Cloudflare Web Analytics once this is live (docs/operations.md, "Counting visits").
 - Optional: protect `main` on GitHub so a change can't be merged until CI passes (Settings, Branches).
 - Optional: an email address for help.

@@ -9,7 +9,7 @@ Curious Techi: a shelf of small, free apps by Russel Nickson. Static site on Clo
 ## Rules
 
 - The site is not about Russel: no profile, CV or work history, and no links to LinkedIn (Russel, 1 January 2027).
-- No sign-up, no comments, no tracking. A visitor's numbers never leave their device unless they send them.
+- No sign-up, no comments, no cookies, no tracking of people. Visits are counted only by Cloudflare Web Analytics (Russel, 1 January 2027). A visitor's numbers never leave their device unless they send them.
 - Anything that adds a running cost states the monthly cost first and needs Russel's yes.
 - Secrets never go in the repo.
 - Every claim has a source. Every app says where it could be wrong. Sums are tested against a second method.

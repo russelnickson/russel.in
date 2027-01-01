@@ -26,6 +26,9 @@
 </ol>
 <p>To switch it off, delete the secret and deploy again.</p>
 <p>Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can’t carry someone else’s message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.</p>
+<h2 id="counting-visits">Counting visits</h2>
+<p>Cloudflare Web Analytics, free and without cookies. Switch it on once: in Cloudflare, open Workers &amp; Pages, <code>russel-in</code>, Metrics, and choose Enable under Web Analytics. It starts with the next deployment. The numbers are in <a href="https://dash.cloudflare.com/?to=/:account/web-analytics">Web Analytics</a>. Set &quot;Exclude bots&quot; to Yes when you read them. To stop, switch it off in the same place and deploy again.</p>
+<p>Merge the version of the site that allows the counter first. An older one blocks its script.</p>
 <h2 id="changing-the-ai-twin">Changing the AI twin</h2>
 <p>The tests use a pretend model. So before merging a change to the twin, its rules or <code>about.md</code>, ask the real one on the preview and read the answers:</p>
 <pre tabindex="0"><code>node scripts/ask.mjs https://your-preview.russel-in.pages.dev
@@ -62,6 +65,10 @@
 <tr>
 <td>Resend, for emailed reports</td>
 <td>₹0 up to 100 a day and 3,000 a month, then it stops (<a href="https://resend.com/pricing">prices</a>)</td>
+</tr>
+<tr>
+<td>Cloudflare Web Analytics</td>
+<td>₹0</td>
 </tr>
 <tr>
 <td>The domain</td>

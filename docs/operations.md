@@ -27,6 +27,12 @@ To switch it off, delete the secret and deploy again.
 
 Limits: three different reports to one address in 24 hours, and 100 emails a day in all. The function accepts only numbers, so it can't carry someone else's message. If a script ever uses up the daily 100, add Cloudflare Turnstile (free) to the form.
 
+## Counting visits
+
+Cloudflare Web Analytics, free and without cookies. Switch it on once: in Cloudflare, open Workers & Pages, `russel-in`, Metrics, and choose Enable under Web Analytics. It starts with the next deployment. The numbers are in [Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics). Set "Exclude bots" to Yes when you read them. To stop, switch it off in the same place and deploy again.
+
+Merge the version of the site that allows the counter first. An older one blocks its script.
+
 ## Changing the AI twin
 
 The tests use a pretend model. So before merging a change to the twin, its rules or `about.md`, ask the real one on the preview and read the answers:
@@ -56,6 +62,7 @@ GitHub pauses scheduled checks in a public repository after 60 days with no acti
 | GitHub, public repository | ₹0 |
 | Cloudflare Workers AI, for the AI twin | ₹0 up to 10,000 units a day, then it stops until midnight UTC |
 | Resend, for emailed reports | ₹0 up to 100 a day and 3,000 a month, then it stops ([prices](https://resend.com/pricing)) |
+| Cloudflare Web Analytics | ₹0 |
 | The domain | Its yearly renewal |
 
 Nothing here can run up a bill on Cloudflare's free plan. **If the Cloudflare account ever moves to Workers Paid, the twin stops being capped** and is charged $0.011 for every 1,000 units above the free ones ([prices](https://developers.cloudflare.com/workers-ai/platform/pricing/)). Put a daily limit in `functions/api/twin.js` before that. The free plan is shared with webdefy.com, which is on the same account.

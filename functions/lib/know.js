@@ -192,7 +192,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/privacy",
   "title": "Cookies and tracking",
-  "text": "My code sets no cookies and has no analytics, adverts or trackers. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. The full list of what sits where is in Where the data lives."
+  "text": "There are no cookies, adverts or trackers that follow you. I count visits with Cloudflare Web Analytics. A small script from Cloudflare reports which page was opened, the site you came from, your country, the type of device and browser, and how fast the page loaded. Cloudflare says it uses no cookies and doesn’t fingerprint you. It never gets what you type. An ad blocker stops it, and the site works the same. Cloudflare hosts the site. Like any host, it handles technical details such as your IP address to deliver the pages and block attacks. If a page fails to load, your browser may report the error to Cloudflare. See Cloudflare’s privacy policy. The full list of what sits where is in Where the data lives."
  },
  {
   "app": "",
@@ -216,13 +216,13 @@ export const PARTS = [
   "app": "",
   "path": "/docs/data",
   "title": "Everything else",
-  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits Not counted by my code Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
+  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and me in my Resend account A message you send me WhatsApp, on my phone and yours Until one of us deletes it You and me Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Me, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. I see totals, not people The code and these docs GitHub For good Everyone Keys Cloudflare’s secret store Until I change them Nobody can read them back"
  },
  {
   "app": "",
   "path": "/docs/data",
   "title": "What I can count",
-  "text": "Cloudflare’s dashboard shows me totals for the whole domain, such as requests and countries. Those include bots, so I don’t treat them as visitors. I can’t see which app people use, or whether they finish."
+  "text": "Cloudflare Web Analytics shows me how many times each page was opened, and from which countries and kinds of device. I can’t see who you are, what you typed, or whether you took a report. Ad blockers hide some visits, so the real number is a bit higher."
  },
  {
   "app": "",
@@ -246,7 +246,7 @@ export const PARTS = [
   "app": "",
   "path": "/docs/architecture",
   "title": "Rules I keep to",
-  "text": "- The sums don’t touch the page, and the page doesn’t do sums. So the sums can be tested alone. - No third-party code reaches the browser. The one font is served from here. - The security rules in src/_headers let the page load files only from this site. - Phone first: it works at 320 pixels wide, and everything you tap is easy to hit. - Pages meet WCAG 2.2 AA as far as automatic checks can tell."
+  "text": "- The sums don’t touch the page, and the page doesn’t do sums. So the sums can be tested alone. - The only third-party code is Cloudflare’s visit counter. The one font is served from here. - The security rules in src/_headers let the page load files only from this site, plus that counter. - Phone first: it works at 320 pixels wide, and everything you tap is easy to hit. - Pages meet WCAG 2.2 AA as far as automatic checks can tell."
  },
  {
   "app": "",
