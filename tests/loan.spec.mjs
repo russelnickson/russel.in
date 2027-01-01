@@ -75,6 +75,21 @@ test("a phone hands WhatsApp the PDF, and a laptop gets a link that opens the re
   await expect(page.locator("#p")).toHaveValue("35,00,000");
 });
 
+test("copy a link, and it opens with the same numbers and ticks", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t) => { window.copied = t; } } }));
+  await page.goto("/loan/");
+  await page.fill("#p", "60 lakh"); await page.check("#c2"); await page.check("#c4"); await page.uncheck("#c1");
+  const want = await page.locator("#resh").textContent();
+  await page.click("#copy");
+  await expect(page.locator("#copy-n")).toContainText("Copied");
+  const link = await page.evaluate(() => window.copied);
+  await page.goto("/docs/"); await page.goto(link.replace("#", "&utm_campaign=x#"));
+  await expect(page.locator("#p")).toHaveValue("60,00,000");
+  await expect(page.locator("#resh")).toHaveText(want);
+  await expect(page.locator("#c1")).not.toBeChecked();
+  expect(page.url()).toMatch(/\/loan\/$/);
+});
+
 test("help reaches Russel, and the report goes only if you tick", async ({ page }) => {
   await page.goto("/loan/");
   const text = async () => new URL(await page.locator("#ask-me").getAttribute("href")).searchParams.get("text");

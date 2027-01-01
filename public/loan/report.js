@@ -1,6 +1,6 @@
 // What Loan check says, in words. The page and the email (functions/api/email.js) both use this, so they can't disagree.
-import { Sums, words, span } from './sums.js?v=727176418cd8';
-export { page, about } from './page.js?v=727176418cd8';
+import { Sums, words, span } from './sums.js?v=bc4b20d75b4e';
+export { page, about } from './page.js?v=bc4b20d75b4e';
 export const LIM = { p: [10000, 5e8], n: [.5, 40], k: [0, 40], r: [.5, 40], e: [0, 5e7], o: [0, 5e8] };
 const PLAN = { more: [0, 5e7], yearly: [0, 1], lump: [0, 5e8], cut: [0, 2] };
 export const points = (x) => x.toFixed(2).replace(/0$/, '') + ' points';
@@ -84,5 +84,5 @@ export function html(R, site) {
     + `<tr><td style="background:#0f1219;font-size:0"><img src="${site}/mail.png" width="600" alt="" style="display:block;width:100%;height:auto;border:0"></td></tr>`
     + box('#fff8ee', `<p style="margin:0 0 18px">${R.loan}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${pairs.join('')}</table>`, '26px 28px 18px')
     + (R.plan.length ? box('#fdeedd', `${h('What I could do')}<ul style="margin:0 0 14px;padding-left:20px">${R.plan.map((x) => `<li style="margin:0 0 4px">${x}</li>`).join('')}</ul><p style="margin:0;font-size:19px;line-height:1.35;font-weight:600;color:#a63a24">${R.says}</p>${R.bars.map(bar).join('')}`) : '')
-    + box('#fff8ee', `${h('What to ask the bank')}<ol style="margin:0;padding-left:22px">${R.bank.map((x) => `<li style="margin:0 0 8px">${x}</li>`).join('')}</ol><p style="margin:22px 0 0">Your one-page PDF is attached, with space to write down what the bank says.</p><p style="margin:22px 0 0"><a href="https://russel.in/loan/" style="display:inline-block;background:#1b1a21;color:#fff1dc;padding:13px 22px;font-weight:600;text-decoration:none">Try other numbers</a></p><p style="margin:24px 0 0;font-size:14px;color:#6a4f4b">An estimate to help you ask better questions, not financial advice. Your bank’s statement is the one that counts.</p>`);
+    + box('#fff8ee', `${h('What to ask the bank')}<ol style="margin:0;padding-left:22px">${R.bank.map((x) => `<li style="margin:0 0 8px">${x}</li>`).join('')}</ol><p style="margin:22px 0 0">Your one-page PDF is attached, with space to write down what the bank says.</p><p style="margin:22px 0 0"><a href="${site}/loan/?from=email" style="display:inline-block;background:#1b1a21;color:#fff1dc;padding:13px 22px;font-weight:600;text-decoration:none">Try other numbers</a></p><p style="margin:24px 0 0;font-size:14px;color:#6a4f4b">An estimate to help you ask better questions, not financial advice. Your bank’s statement is the one that counts.</p>`);
 }

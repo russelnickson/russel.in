@@ -31,3 +31,5 @@ export const ASKS = {
   ]
  }
 };
+// The pages functions/api/from.js counts visits to.
+export const PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/twin/","/docs/twin","/help/twin","/dev/twin","/docs/privacy","/docs/data","/docs/architecture","/docs/adding-an-app","/docs/operations","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];

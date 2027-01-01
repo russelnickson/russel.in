@@ -33,6 +33,7 @@ You don't edit the home page, Docs, Dev, Help, the find box, the sitemap, the li
 - To let people email a report, add `report.js` with `fromNumbers`, `plain`, `html`, `page` and `about`, as Loan check does. The PDF is attached for you. Then put `{{email}}` at the end of `index.html` and call `email()` from `/send.js`. The report must be written from numbers or fixed choices, never from text someone typed.
 - To give people a PDF, draw one page as `src/apps/loan/page.js` does. `preview()` from `/paper.js` shows it on the screen, and `file()` makes the PDF. Reports can use plain English letters, numbers and ₹. Anything else needs adding in `scripts/report-parts.py`. `bubble()` from `/bubble.js` shows a WhatsApp message as it will look.
 - Every app has `{{feedback}}` near the end of its page. The question and the choices come from `feedback` in `app.json`. `low` is for a rating of 1 to 3 and `high` for 4 or 5. Pick choices that would change what you build next.
+- If someone might want to keep or share what they picked, add a link that opens it, with the choices after a `#`, as `toLink` and `fromLink` in Loan check do. Never put a visitor's numbers before the `#`.
 - If it adds a running cost, write the monthly cost in the pull request first.
 
 ## Before it goes live

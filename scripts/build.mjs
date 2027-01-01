@@ -35,7 +35,7 @@ function page(path, { title, description, theme = "day", script, image = "/og.pn
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">${index === "no" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${site.url}${path}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${site.url}${path}"><meta property="og:image" content="${site.url}${image}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${theme === "night" ? "#0f1219" : "#fff8ee"}"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">${script ? `<script type="module" src="${script}"></script>` : ""}</head>
+<meta name="theme-color" content="${theme === "night" ? "#0f1219" : "#fff8ee"}"><link rel="icon" href="/mark.svg"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script type="module" src="/from.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
 <body class="ct" data-theme="${theme}"><a class="skip" href="#main">Skip to the page</a>
 <div class="w site-head"><header class="ct-header"><a href="/" aria-label="${site.name}, home">${svg("word-techi")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
 <div id="main">${fill(body).trim()}</div>
@@ -50,7 +50,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
 for (const f of ["mark.svg", "og.png", "og-loan.png", "mail.png", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "bubble.js", "feedback.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "bubble.js", "feedback.js", "from.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");
@@ -121,7 +121,7 @@ export const REPORTS = { ${senders.map((a, i) => `"${a.slug}": a${i}`).join(", "
 `);
 
 // What each app's rating box offers: functions/api/feedback.js accepts nothing else.
-writeFileSync("functions/lib/asks.js", `// Written by scripts/build.mjs from each app.json. Don't edit it here.\nexport const ASKS = ${JSON.stringify(Object.fromEntries(apps.map((a) => [a.slug, a.feedback])), null, 1)};\n`);
+writeFileSync("functions/lib/asks.js", `// Written by scripts/build.mjs from each app.json. Don't edit it here.\nexport const ASKS = ${JSON.stringify(Object.fromEntries(apps.map((a) => [a.slug, a.feedback])), null, 1)};\n// The pages functions/api/from.js counts visits to.\nexport const PAGES = ${JSON.stringify(pages)};\n`);
 
 put("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
