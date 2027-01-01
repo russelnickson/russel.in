@@ -1,6 +1,7 @@
 import { grp, words, span, num, Sums } from './sums.js';
 import { LIM, stand, change, report, plain, points, note, toLink, fromLink, about, page } from './report.js';
 import { email } from '../send.js';
+import { drawer } from '../casper.js';
 (function(){var $=function(i){return document.getElementById(i)},KEY='ct-loan',DEF={p:3500000,n:20,k:5,r:8,e:0,o:0,v1:0,v3:0,v4:.5},S,pct=0,whole=false;
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function load(){S=Object.assign({},DEF);try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');for(var a in DEF)if(typeof j[a]=='number'&&isFinite(j[a]))S[a]=j[a]}catch(e){}}
@@ -62,7 +63,7 @@ document.querySelectorAll('.tip').forEach(function(t){var b=t.querySelector('but
 var ask=$('ask-me');function help(){ask.href=ask.dataset.wa+'?text='+encodeURIComponent('Hi Russel, I have a question about Loan check.'+($('inc').checked&&base?'\n\n'+plain(now(),1):''))}
 $('inc').addEventListener('change',help);
 // picture, percentages only
-var pc=$('pic');pc.addEventListener('click',function(e){if(e.target==pc||e.target.closest('[data-close]'))pc.close()});
+var pc=$('pic');pc.addEventListener('click',function(e){if(e.target.closest('[data-close]'))pc.close()});drawer(pc,pc.querySelector('.grip'),function(){pc.close()});
 var blob;$('mk').addEventListener('click',function(){document.fonts.ready.then(function(){var c=document.createElement('canvas');c.width=c.height=1080;var g=c.getContext('2d');g.fillStyle='#0f1219';g.fillRect(0,0,1080,1080);
  for(var j=0;j<100;j++){g.beginPath();g.arc(109+(j%20)*45.4,640+Math.floor(j/20)*45.4,17,0,7);g.fillStyle=j<pct?'#e39a7e':'#94585a';g.fill()}
  g.fillStyle='#fff1dc';g.font='600 78px Inter, sans-serif';try{g.letterSpacing='-3px'}catch(e){}(whole?['Out of every ₹100','I’ll pay on my loan,']:['Out of every ₹100','I’ve paid on my loan,']).forEach(function(t,i){g.fillText(t,90,200+i*92)});g.fillStyle='#e39a7e';g.fillText('₹'+pct+(whole?' is interest.':' went to interest.'),90,384);

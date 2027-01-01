@@ -13,6 +13,7 @@ Update this in every pull request.
 - 1 January 2027: a new wordmark. The i in Tinker is short and red, and stands under the arm of the T.
 - 1 January 2027: the new look, step 1. The home page is a 3D studio lit by Casper, the name has a red leaf, the foot is small, and the corner Casper is whole. The steps after it: the chat window, the email screen, the other pages and their words, speed and search, then the written procedure.
 - 1 January 2027: the new look, step 2. Casper's chat panel redrawn: night colours, one box, stop, next questions, a drawer on phones that makes room for the keyboard.
+- 1 January 2027: the new look, step 3. The email and picture screens share one drawer (`drawer` in `src/casper.js`), and the PDF and email show Casper.
 
 ## Next
 
