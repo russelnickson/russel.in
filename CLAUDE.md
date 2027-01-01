@@ -1,20 +1,24 @@
 # russel.in
 
-Russel Nickson's personal home on the web: a live lab of LLM applications that show how he architects AI. Hosted on Cloudflare (Pages + Workers), deployed from `main`.
+Curious Techi: a shelf of small, free apps by Russel Nickson. Static site on Cloudflare Pages, deployed from `main`.
 
-## How we work (in this order)
-1. Basic setup (done)
-2. Sign off specifics one by one (`docs/signoff.md`)
-3. Document what was signed off (`docs/brief.md`, `docs/architecture.md`, ADRs)
-4. UX design, then sign-off
-5. MVP, push live, then build incrementally
+## Read first
 
-Do not start step N+1 until Russel signs off step N.
+`docs/architecture.md`, `docs/adding-an-app.md`, `docs/operations.md`, `docs/decisions.md`, `PROGRESS.md`.
 
 ## Rules
-- Spend: every change that adds running cost (models, storage, paid APIs) states the monthly cost first. Hard spend caps on every paid model. Free tiers first.
-- Secrets: never in the repo. API keys live in Cloudflare encrypted settings, entered by Russel.
-- Facts about Russel come only from `~/Jobs/00_profile/evidence-bank.md` (mirrored into `content/` once signed off). Never invent a number.
-- Writing: plain UK English, no long dashes, nothing that reads as AI-written.
-- Light process: ADRs and issues only for big or parallel work.
-- Check before a PR: run locally, CI green (secret scan + internal links).
+
+- The site is not about Russel: no profile, CV or work history, and no links to LinkedIn (Russel, 1 January 2027).
+- No sign-up, no comments, no tracking. A visitor's numbers never leave their device unless they send them.
+- Anything that adds a running cost states the monthly cost first and needs Russel's yes.
+- Secrets never go in the repo.
+- Every claim has a source. Every app says where it could be wrong. Sums are tested against a second method.
+- Phone first. It must work at 320 pixels wide and pass the accessibility checks.
+- Words: plain UK English in Russel's voice (humble, still learning), no long dashes, no hype. Money in lakh and crore.
+- Look: one lamp. The dot on the "i" is lit. Night sections for pictures, warm paper for reading. Inter, square corners, round dots, our own flat drawings. No stock pictures in this public repository.
+- Edit `src/` and `docs/`, never `public/`. Run `npm run build` and commit both.
+- Merging to `main` changes the live site, so Russel says yes first.
+
+## Before a pull request
+
+`npm run build && npm run check && npm test && npm run test:e2e`. Update `PROGRESS.md` and `docs/changelog.md`.
