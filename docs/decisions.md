@@ -44,3 +44,4 @@ What I chose and why, newest last.
 | D38 | 1 Jan 2027 | The small Casper peeks over the bottom edge, ducks while you scroll, and stays down when a bigger Casper is on the screen | [Baymard's tests](https://baymard.com/blog/live-chat-usability-issues) found floating chat buttons often cover what people are reading, most of all on phones |
 | D39 | 1 Jan 2027 | Casper's card on the home page shows him answering one question, with his source | It shows what he does, not only what he looks like |
 | D40 | 1 Jan 2027 | Loan check shows only the report. The WhatsApp message isn't drawn any more, and its note is in a tooltip. This changes D20 | The two pictures said the same thing. WhatsApp shows the message before you send it |
+| D41 | 1 Jan 2027 | In the name, the i is short and red, and stands under the arm of the T. This changes the dot in D35 | With only the dot lit, the T and i looked spaced out, and the dot got lost at small sizes |
