@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Sums, words, span, num } from "../src/loan/sums.js";
+import { Sums, words, span, num } from "../src/apps/loan/sums.js";
 
 // A second method, written separately: exact whole numbers (one unit = 1e-12 rupee) instead of floating point.
 const U = 10n ** 12n, R = 10n ** 18n;

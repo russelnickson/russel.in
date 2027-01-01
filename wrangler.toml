@@ -1,0 +1,8 @@
+# Cloudflare Pages settings. This file wins over the dashboard.
+name = "russel-in"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-17"
+
+# The AI twin's model. On the Workers Free plan it stops at the free daily allowance and can't be billed.
+[ai]
+binding = "AI"

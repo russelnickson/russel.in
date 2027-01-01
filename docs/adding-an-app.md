@@ -6,19 +6,36 @@ The steps I follow each time I build a new small thing.
 
 Write one line: who it's for, and what they'll know in 30 seconds that they didn't before. If a good free tool already does it, don't build it.
 
-## Building
+## Start it
 
-1. Make a folder in `src/`, such as `src/rate/`. It becomes `russel.in/rate/`.
-2. Add `index.html`. It starts with a comment that gives the title, description, theme and script.
-3. Put the sums in their own file, with no mention of the page.
-4. Put the screen in `app.js`. Nothing may send a visitor's numbers anywhere.
-5. Add it to the list on the home page, `src/pages/index.html`.
-6. Write `docs/how-<name>-works.md` with the sums, sources and limits, and add it to `docs` in `src/site.json`.
+```
+npm run new -- rate "Rate check"
+```
+
+That makes `src/apps/rate/` and its first tests. The app will be at `russel.in/rate/`. Each file has a TODO in it, and the checks fail until they're all gone.
+
+| File | What goes in it | Where it shows up |
+| --- | --- | --- |
+| `app.json` | Name, one line, place on the shelf | Home page, menus, live check |
+| `card.html` | A small picture | Home page |
+| `index.html`, `app.js` | The screen | `/rate/` |
+| `sums.js` | The sums, with no mention of the page | `/rate/sums.js` |
+| `docs.md` | How it works, sources and limits | `/docs/rate` |
+| `help.md` | One `##` heading for each question people ask | `/help/rate` |
+| `dev.md` | How to reuse the code | `/dev/rate` |
+
+You don't edit the home page, Docs, Dev, Help, the find box, the sitemap, the live check or the AI twin. They all read these files.
+
+## Rules
+
+- Nothing may send what a visitor types anywhere, unless the page says so next to the box and the [privacy page](privacy.md) explains it.
+- If it needs a server, add `functions/api/rate.js` and put `"api": "/api/rate"` in `app.json`. It must answer a plain visit with `{"ok":true}`, so the live check can watch it.
+- If it adds a running cost, write the monthly cost in the pull request first.
 
 ## Before it goes live
 
 - Test the sums against a second method, written separately.
-- Add a page test for a phone and a laptop.
+- Test the page the way a person would use it. Fit, contrast and links are checked for every page already.
 - Every claim has a source, and the page says where it could be wrong.
 - Add a line to the [changelog](changelog.md).
 - Run `npm run build`, then `npm run check && npm test && npm run test:e2e`.

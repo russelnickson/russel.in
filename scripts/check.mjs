@@ -10,6 +10,7 @@ for (const f of files) {
   const t = text[f];
   for (const [, url] of t.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|data:|mailto:)/.test(url) || url === "#") continue;
+    if (/\.md(#|$)/.test(url)) { bad.push(`${f}: ${url} points at a Markdown file`); continue; }
     const [p, id] = url.split("#");
     const target = p ? fileFor(p) : f;
     if (!target) bad.push(`${f}: ${url} goes nowhere`);
@@ -21,5 +22,14 @@ for (const f of files) {
   if (/[\u2013\u2014]/.test(t)) bad.push(`${f}: has a long dash`);
   if (/\{\{/.test(t)) bad.push(`${f}: has an unfilled {{value}}`);
 }
+// Every app has all its parts, and nothing left over from "npm run new".
+const apps = readdirSync("src/apps");
+for (const a of apps) {
+  const need = ["app.json", "index.html", "card.html", "docs.md", "help.md", "dev.md"].map((f) => `src/apps/${a}/${f}`).concat(`tests/${a}.spec.mjs`);
+  for (const f of need) if (!existsSync(f)) bad.push(`${f}: missing`); else if (/\bTODO\b/.test(readFileSync(f, "utf8"))) bad.push(`${f}: still has a TODO`);
+  const { order, name, line, live } = JSON.parse(readFileSync(`src/apps/${a}/app.json`, "utf8"));
+  if (!order || !name || !line || !live) bad.push(`${a}/app.json: needs order, name, line and live`);
+  else if (!text[`public/${a}/index.html`].includes(live)) bad.push(`${a}: the page doesn't say "${live}", so the live check would fail`);
+}
 if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
-console.log(`${files.length} pages checked.`);
+console.log(`${files.length} pages and ${apps.length} apps checked.`);

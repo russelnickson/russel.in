@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://russel.in/</loc></url>
-<url><loc>https://russel.in/dev</loc></url>
-<url><loc>https://russel.in/help</loc></url>
 <url><loc>https://russel.in/loan/</loc></url>
-<url><loc>https://russel.in/docs/how-loan-check-works</loc></url>
+<url><loc>https://russel.in/docs/loan</loc></url>
+<url><loc>https://russel.in/help/loan</loc></url>
+<url><loc>https://russel.in/dev/loan</loc></url>
+<url><loc>https://russel.in/twin/</loc></url>
+<url><loc>https://russel.in/docs/twin</loc></url>
+<url><loc>https://russel.in/help/twin</loc></url>
+<url><loc>https://russel.in/dev/twin</loc></url>
 <url><loc>https://russel.in/docs/privacy</loc></url>
 <url><loc>https://russel.in/docs/architecture</loc></url>
 <url><loc>https://russel.in/docs/adding-an-app</loc></url>
 <url><loc>https://russel.in/docs/operations</loc></url>
 <url><loc>https://russel.in/docs/decisions</loc></url>
 <url><loc>https://russel.in/docs/changelog</loc></url>
+<url><loc>https://russel.in/</loc></url>
 <url><loc>https://russel.in/docs/</loc></url>
+<url><loc>https://russel.in/dev</loc></url>
+<url><loc>https://russel.in/help</loc></url>
 </urlset>

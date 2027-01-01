@@ -143,3 +143,16 @@ html{scroll-behavior:smooth;background:#0f1219;scroll-padding-top:24px}body{marg
 .page.qa h2.ct-heading{margin:72px 0 12px}.page .ct-display{margin-top:4px}
 @media(max-width:820px){.hero .bot{margin-top:-20px}}
 @media(min-width:821px){.hero .bot{margin-top:-60px;margin-bottom:-84px}}
+
+/* hubs, tabs and find */
+.hub .ct-title{margin:8px 0 16px}.hub .rows+.ct-title,.hub .rows+.md{margin-top:56px}.end{margin-top:56px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:28px;border-bottom:1px solid var(--line)}.tabs a{display:inline-flex;align-items:center;min-height:48px;color:var(--link);text-decoration:none;font-size:17px;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a:hover{text-decoration:underline;text-underline-offset:.2em}.tabs a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--spark)}
+.find{margin-bottom:40px}.find label,.say2 label{display:block;font-weight:600;margin-bottom:6px}.find input,.say2 textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line-strong);border-radius:0;background:var(--ground);color:var(--ink);font:400 18px/1.45 var(--font-sans);-webkit-appearance:none;appearance:none}.find .rows{margin:12px 0 0;border:0}.find .rows:empty{display:none}.find p{margin-top:10px}
+.qa details a{color:var(--link);text-underline-offset:.2em}.qa details div{scroll-margin-top:96px}
+/* chat */
+.chat .page{padding-bottom:64px}.asks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.asks p{flex:1 1 100%}.asks .ct-btn{font-weight:500;text-align:left;justify-content:flex-start;padding-inline:18px}
+.log{display:grid;gap:24px;margin-bottom:32px}.msg>b{display:block;font-size:15px;line-height:1.5;margin-bottom:4px}.msg p+p{margin-top:12px}.msg{overflow-wrap:anywhere}
+.msg.you{justify-self:end;max-width:85%;padding:14px 18px;background:var(--ground-raised)}.msg.twin{max-width:62ch;padding-left:18px;border-left:3px solid var(--spark)}
+.say2>div{display:flex;gap:12px;align-items:stretch}.say2 textarea{resize:none;field-sizing:content;max-height:9em}.say2+p{min-height:1.5em;margin:8px 0}
+.shelf .art{display:block;width:100%;max-width:360px;height:auto;justify-self:center}
+@media(max-width:640px){.shelf .art{max-width:220px;justify-self:start}.tabs{gap:0 18px}.tabs a{font-size:16px}}

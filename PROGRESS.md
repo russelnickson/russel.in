@@ -5,6 +5,7 @@ Update this in every pull request.
 ## Done
 
 - 1 January 2027: the site rebuilt as a shelf of small apps, with Loan check, docs, tests and live checks.
+- 1 January 2027: one folder per app, with Docs, Dev, Help, the find box and the live check filled in by the build. AI twin added as the second app.
 
 ## Next
 

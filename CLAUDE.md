@@ -16,7 +16,9 @@ Curious Techi: a shelf of small, free apps by Russel Nickson. Static site on Clo
 - Phone first. It must work at 320 pixels wide and pass the accessibility checks.
 - Words: plain UK English in Russel's voice (humble, still learning), no long dashes, no hype. Money in lakh and crore.
 - Look: one lamp. The dot on the "i" is lit. Night sections for pictures, warm paper for reading. Inter, square corners, round dots, our own flat drawings. No stock pictures in this public repository.
-- Edit `src/` and `docs/`, never `public/`. Run `npm run build` and commit both.
+- One app is one folder, `src/apps/<app>/`. Start it with `npm run new`. Never list an app by hand anywhere else.
+- The AI twin: apps and ideas only, never Russel's career (Russel, 1 January 2027). Never log or save what people type. After changing it, run `scripts/ask.mjs` on the preview and read the answers.
+- Edit `src/`, `docs/` and `functions/api/`, never `public/` or `functions/lib/`. Run `npm run build` and commit both.
 - Merging to `main` changes the live site, so Russel says yes first.
 
 ## Before a pull request

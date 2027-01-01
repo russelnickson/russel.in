@@ -1,0 +1,30 @@
+# Loan check, for developers
+
+The loan sums are one small file with no dependencies. Use them in your own thing.
+
+## Use the sums
+
+The file is [`/loan/sums.js`](/loan/sums.js).
+
+```js
+import { Sums } from "./sums.js";
+
+const emi  = Sums.emi(3500000, 8, 240);        // 29275.40
+const owed = Sums.owed(3500000, 8, 240, 60);   // after 5 years
+const now  = Sums.run(owed, 8, emi);           // months and interest left
+const more = Sums.run(owed, 8, emi, { more: 3000 });
+```
+
+## Files
+
+| File | What |
+| --- | --- |
+| `index.html` | The page |
+| `app.js` | The screen: inputs, chart, report and messages |
+| `sums.js` | The sums. It never touches the page |
+| `tests/loan.test.mjs` | The sums against a second method, on 200 made-up loans |
+| `tests/loan.spec.mjs` | The page, on a phone and a laptop |
+
+## What runs where
+
+Everything runs in the browser. There's no server part, and nothing you type is sent anywhere.
