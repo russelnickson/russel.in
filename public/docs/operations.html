@@ -21,7 +21,7 @@
 <li>In Domains, add <code>mail.russel.in</code>. Leave open and click tracking off.</li>
 <li>Add the DNS records it shows to russel.in in Cloudflare. They all sit under <code>mail.russel.in</code>, so the email on russel.in itself isn’t touched.</li>
 <li>When the domain says verified, make an API key with &quot;Sending access&quot; for that domain only.</li>
-<li>In Cloudflare, open Workers &amp; Pages, <code>russel-in</code>, Settings, Variables and Secrets. Add <code>RESEND_KEY</code> as a secret, for Production and Preview.</li>
+<li>In Cloudflare, open Workers &amp; Pages, <code>russel-in</code>, Settings, Variables and Secrets. Add <code>RESEND_KEY</code> as a secret under Production, then change the dropdown at the top right to Preview and add it there too. Each has its own list.</li>
 <li>Deploy again, then send yourself a report.</li>
 </ol>
 <p>To switch it off, delete the secret and deploy again.</p>
