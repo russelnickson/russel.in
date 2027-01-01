@@ -1,5 +1,5 @@
 """Makes src/report-parts.js: what a report needs to be drawn. Inter in two weights, cut to the characters reports use, and our drawings as paths.
-Run it only if the font, the robot or the wordmark changes: python3 scripts/report-parts.py (needs fonttools and brotli)."""
+Run it only if the font, Casper or the wordmark changes: python3 scripts/report-parts.py (needs fonttools and brotli)."""
 import base64, io, json, re
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -39,7 +39,16 @@ def art(file, classes={}):
         out.append([d, "", a["stroke"], float(a["stroke-width"])] if fill == "none" else [d, fill])
     return out
 
+# Casper, and the light around him: rings from the night to a warm brown.
+def casper():
+    of = {c: d for c, d in re.findall(r'<path class="(cs-[a-z]+)" d="([^"]+)"', open("src/assets/casper.svg").read())}
+    ears = re.findall(r'<path class="cs-ear" d="([^"]+)"', open("src/assets/casper.svg").read())
+    mix = lambda t: "#" + "".join(f"{round(a + (b - a) * t):02x}" for a, b in ((15, 78), (18, 48), (25, 34)))
+    glow = [[circle(97, 126, 250 - i * 11), mix(((i + 1) / 17) ** 1.7)] for i in range(17)]
+    return glow + [[of["cs-back"], "#d9a47c"], [of["cs-body"], "#fff4e2"], [of["cs-band"], "", "#a5493c", 8.0], *[[e, "#6a342f"] for e in ears], [of["cs-pad"], "#a5493c"],
+        [circle(79, 112, 6.5), "#0f1219"], [circle(115, 112, 6.5), "#0f1219"], [circle(66, 128, 6), "#f5c09c"], [circle(128, 128, 6), "#f5c09c"], [of["cs-smile"], "", "#0f1219", 3.6]]
+
 parts = {"regular": font(400, 14), "bold": font(600, 20)}
-pics = {"robot": art("src/assets/robot.svg"), "word": art("src/assets/word-tinker.svg", {"l": "#fff1dc", "i": "#f0735a", "d": "#f0735a"})}
+pics = {"casper": casper(), "word": art("src/assets/word-tinker.svg", {"l": "#fff1dc", "i": "#f0735a", "d": "#f0735a"})}
 open("src/report-parts.js", "w").write("// Written by scripts/report-parts.py. Don't edit it here. Inter is under the SIL Open Font License.\n"
     f"export const FONTS = {json.dumps(parts, ensure_ascii=False, separators=(',', ':'))};\nexport const ART = {json.dumps(pics, separators=(',', ':'))};\n")

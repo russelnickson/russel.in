@@ -34,7 +34,7 @@ export function layout(out, { title, date, foot, band = 272 }) {
     dots(pct, x, y, pitch, r, on, off) { for (let j = 0; j < 5; j++) { const n = Math.min(20, Math.max(0, pct - j * 20)); if (n) out.line(x, y + j * pitch, (n - 1) * pitch, r * 2, on, pitch); if (n < 20) out.line(x + n * pitch, y + j * pitch, (19 - n) * pitch, r * 2, off, pitch); } },
   };
   p.box(0, 0, W, H, INK.paper); p.box(0, 0, W, band, INK.night);
-  out.art('robot', W - 257, band - 292, 475 / 1300, [0, 0, W, band]);
+  out.art('casper', W - 224, 24, 1.04, [0, 0, W, band]);
   out.art('word', 40, 45, 0.1933, [0, 0, W, band]);
   p.text(title, 40, 74, { size: 11, bold: true, fill: INK.lamp }); p.text(date, 50 + width(title, 11, true), 74, { size: 11, fill: INK.soft });
   p.rule(H - 54);

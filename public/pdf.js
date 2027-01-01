@@ -1,6 +1,6 @@
 // A one-page A4 report in the Tinker Labs look, for any app. The same drawing makes the PDF, here or on the server, and the preview on the page (paper.js).
 // It touches neither the page nor the network, and the same numbers always make the same file.
-import { FONTS, ART } from './report-parts.js?v=5912a3f503bb';
+import { FONTS, ART } from './report-parts.js?v=64fa91493c04';
 export { ART };
 export const W = 595, H = 842;
 export const INK = { night: '#0f1219', raised: '#fdeedd', paper: '#fff8ee', ink: '#1b1a21', muted: '#6a4f4b', line: '#ecd3bd', deep: '#94585a', glow: '#e39a7e', lamp: '#fff1dc', soft: '#c9b3a5', link: '#a63a24', spark: '#f0735a', unlit: '#57383f' };
@@ -34,7 +34,7 @@ export function layout(out, { title, date, foot, band = 272 }) {
     dots(pct, x, y, pitch, r, on, off) { for (let j = 0; j < 5; j++) { const n = Math.min(20, Math.max(0, pct - j * 20)); if (n) out.line(x, y + j * pitch, (n - 1) * pitch, r * 2, on, pitch); if (n < 20) out.line(x + n * pitch, y + j * pitch, (19 - n) * pitch, r * 2, off, pitch); } },
   };
   p.box(0, 0, W, H, INK.paper); p.box(0, 0, W, band, INK.night);
-  out.art('robot', W - 257, band - 292, 475 / 1300, [0, 0, W, band]);
+  out.art('casper', W - 224, 24, 1.04, [0, 0, W, band]);
   out.art('word', 40, 45, 0.1933, [0, 0, W, band]);
   p.text(title, 40, 74, { size: 11, bold: true, fill: INK.lamp }); p.text(date, 50 + width(title, 11, true), 74, { size: 11, fill: INK.soft });
   p.rule(H - 54);

@@ -1,6 +1,7 @@
-import { grp, words, span, num, Sums } from './sums.js?v=5912a3f503bb';
-import { LIM, stand, change, report, plain, points, note, toLink, fromLink, about, page } from './report.js?v=5912a3f503bb';
-import { email } from '../send.js?v=5912a3f503bb';
+import { grp, words, span, num, Sums } from './sums.js?v=64fa91493c04';
+import { LIM, stand, change, report, plain, points, note, toLink, fromLink, about, page } from './report.js?v=64fa91493c04';
+import { email } from '../send.js?v=64fa91493c04';
+import { drawer } from '../casper.js?v=64fa91493c04';
 (function(){var $=function(i){return document.getElementById(i)},KEY='ct-loan',DEF={p:3500000,n:20,k:5,r:8,e:0,o:0,v1:0,v3:0,v4:.5},S,pct=0,whole=false;
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 function load(){S=Object.assign({},DEF);try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');for(var a in DEF)if(typeof j[a]=='number'&&isFinite(j[a]))S[a]=j[a]}catch(e){}}
@@ -45,7 +46,7 @@ var now=function(){return report(S,P)};
 function links(){if(!base)return;var m='mailto:?subject='+encodeURIComponent('My loan check')+'&body='+encodeURIComponent(plain(now()).replace(/\n/g,'\r\n'));document.querySelectorAll('[data-send=mail]').forEach(function(a){a.href=m});help();paper()}
 // take it with you: the page, and the message that goes with it. A phone can hand WhatsApp the PDF itself. A laptop can't, so there the message has a link that opens this report.
 var sheet=$('sheet'),seen=false,wait,kit,doc=null,phone=false,HOME=location.origin+'/loan/';
-var start=function(){return kit?Promise.resolve(kit):import('../paper.js?v=5912a3f503bb').then(function(k){return k.ready().then(function(){return kit=k})})};
+var start=function(){return kit?Promise.resolve(kit):import('../paper.js?v=64fa91493c04').then(function(k){return k.ready().then(function(){return kit=k})})};
 function make(){var R=now();return kit.file('my-loan-check.pdf',about(R),function(p){page(p,R)})}
 function paper(){doc=null;say();if(!seen)return;clearTimeout(wait);wait=setTimeout(function(){start().then(function(k){if(!base)return;var R=now();doc=make();phone=k.canShare(doc);say();return k.preview(sheet,about(R),function(p){page(p,R)})}).catch(function(){})},150)}
 function msg(){return note(now(),HOME+'?from=whatsapp'+(phone?'':toLink(S,P)),phone)}
@@ -62,7 +63,7 @@ document.querySelectorAll('.tip').forEach(function(t){var b=t.querySelector('but
 var ask=$('ask-me');function help(){ask.href=ask.dataset.wa+'?text='+encodeURIComponent('Hi Russel, I have a question about Loan check.'+($('inc').checked&&base?'\n\n'+plain(now(),1):''))}
 $('inc').addEventListener('change',help);
 // picture, percentages only
-var pc=$('pic');pc.addEventListener('click',function(e){if(e.target==pc||e.target.closest('[data-close]'))pc.close()});
+var pc=$('pic');pc.addEventListener('click',function(e){if(e.target.closest('[data-close]'))pc.close()});drawer(pc,pc.querySelector('.grip'),function(){pc.close()});
 var blob;$('mk').addEventListener('click',function(){document.fonts.ready.then(function(){var c=document.createElement('canvas');c.width=c.height=1080;var g=c.getContext('2d');g.fillStyle='#0f1219';g.fillRect(0,0,1080,1080);
  for(var j=0;j<100;j++){g.beginPath();g.arc(109+(j%20)*45.4,640+Math.floor(j/20)*45.4,17,0,7);g.fillStyle=j<pct?'#e39a7e':'#94585a';g.fill()}
  g.fillStyle='#fff1dc';g.font='600 78px Inter, sans-serif';try{g.letterSpacing='-3px'}catch(e){}(whole?['Out of every ₹100','I’ll pay on my loan,']:['Out of every ₹100','I’ve paid on my loan,']).forEach(function(t,i){g.fillText(t,90,200+i*92)});g.fillStyle='#e39a7e';g.fillText('₹'+pct+(whole?' is interest.':' went to interest.'),90,384);

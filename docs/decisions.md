@@ -54,3 +54,5 @@ What I chose and why, newest last.
 | D48 | 1 Jan 2027 | Casper's chat is one dark panel. One box to type in, with send inside it, which turns into stop while he answers | The old one had a label, a box, a button and three lines of small print, and they ran into each other |
 | D49 | 1 Jan 2027 | On a phone it's a drawer. It closes with the x, a tap outside, or a pull down, and the keyboard waits until you tap the box | Opening the keyboard straight away hid the questions he suggests |
 | D50 | 1 Jan 2027 | A long answer grows below your question, and he offers two things to ask next | You read from the top, at your own pace |
+| D51 | 1 Jan 2027 | The email screen asks one thing, in the same drawer as Casper's chat. Closing it while it's sending doesn't stop it: a line at the foot of the page says how it went | One pattern for everything that opens over a page, so it only has to be learned once |
+| D52 | 1 Jan 2027 | Casper is on the PDF and in the email, in place of the robot | The same ghost from the first page to the last |

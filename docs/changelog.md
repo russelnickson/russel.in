@@ -4,6 +4,8 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
+- Emailing a report is simpler: one box and Send. On a phone it slides up, and closes with the x, a tap outside or a pull down.
+- Casper is on the PDF and in the email now.
 - Casper's chat is calmer: one box, a way to stop him, and two things to ask next. On a phone it's a drawer you can pull down.
 - A new home page: a studio at night, with Casper as the only light. Move, and he follows. Press him, or type in the banner, and he answers.
 - A new wordmark, with a red leaf for the dot of the i.

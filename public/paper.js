@@ -1,5 +1,5 @@
 // The browser's side of a report: the page drawn on a canvas, for the preview, and the PDF saved or shared. The drawing itself is in pdf.js.
-import { layout, pdf, ART, W, H } from './pdf.js?v=5912a3f503bb';
+import { layout, pdf, ART, W, H } from './pdf.js?v=64fa91493c04';
 
 // Call it early, so nothing has to load between a tap and the share menu. Phones only allow sharing right after a tap.
 let fonts;

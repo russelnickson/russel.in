@@ -159,6 +159,20 @@ test("the report is emailed to the address you type", async ({ page }, info) => 
   await expect(page.locator("#mail")).toBeHidden();
 });
 
+test("closing the email screen while it sends doesn't lose the news", async ({ page }, info) => {
+  await page.goto("/loan/");
+  await expect(page.locator("#keep [data-how]")).toContainText("you type an address");
+  await page.click("#keep [data-send=mail]");
+  await page.fill("#mail-to", `away-${info.project.name.replace(" ", "")}@example.com`);
+  await page.mouse.click(8, 8); // outside
+  await expect(page.locator("#mail")).toBeHidden();
+  await page.click("#keep [data-send=mail]");
+  await expect(page.locator("#mail-to")).toHaveValue(/^away-/); // what was typed is still there
+  await page.click("#mail-go");
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await expect(page.locator(".toast")).toContainText("Your report is on its way to away-");
+});
+
 test("without a sender, the button opens your own email app", async ({ page }) => {
   await page.route("**/api/email", (r) => r.fulfill({ json: { ok: false } }));
   await page.goto("/loan/");
