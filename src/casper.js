@@ -107,18 +107,20 @@ function dock() {
     matchMedia("(max-width: 640px)").matches ? panel.showModal() : panel.show();
     side.classList.add("open"); chat.end(); chat.focus(); mood("happy", 1600);
   };
+  // The banner on the home page opens him too, sometimes with a question already typed.
+  document.addEventListener("ask-casper", ({ detail }) => { if (!panel.open) btn.click(); if (detail) chat.ask(detail); });
   shut.onclick = close;
   panel.addEventListener("close", () => { side.classList.remove("open"); mood("idle"); btn.focus({ preventScroll: true }); });
   panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
   panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
-  // One Casper at a time: while a bigger one is on the screen, the small one stays down. He also ducks while the page is moving, so he isn't in the way of reading.
+  // One Casper at a time: while a bigger one is on the screen, the small one stays down. He also fades while the page is moving, so he isn't in the way of reading.
   const bigger = new Set(), eye = new IntersectionObserver((list) => { for (const { target, isIntersecting } of list) bigger[isIntersecting ? "add" : "delete"](target); side.classList.toggle("away", !!bigger.size); }, { threshold: .5 });
-  for (const c of document.querySelectorAll("#main .cs")) eye.observe(c);
+  for (const c of document.querySelectorAll("#main .cs, .set")) eye.observe(c);
   let still;
   addEventListener("scroll", () => { if (calm.matches) return; side.classList.add("duck"); clearTimeout(still); still = setTimeout(() => side.classList.remove("duck"), 350); }, { passive: true });
   // One hello, on the first page of a visit, if it's the home page. It leaves by itself.
   if (location.pathname === "/" && !box.get("ct-hi")) setTimeout(() => {
-    if (panel.open) return;
+    if (panel.open || bigger.size) return;
     box.set("ct-hi", 1); hi = make("button", "cs-hi", "Hi, I\u2019m Casper. Ask me anything."); hi.type = "button"; hi.onclick = () => btn.click();
     side.prepend(hi); mood("happy", 2400); setTimeout(() => { hi.classList.add("off"); setTimeout(() => hi.remove(), 400); }, 9000);
   }, 2600);

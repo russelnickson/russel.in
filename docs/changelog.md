@@ -4,6 +4,10 @@ What changed on russel.in, newest first.
 
 ## 1 January 2027
 
+- A new home page: a studio at night, with Casper as the only light. Move, and he follows. Press him, or type in the banner, and he answers.
+- A new wordmark, with a red leaf for the dot of the i.
+- The small Casper in the corner is whole now. On phones he used to be cut off.
+- A smaller, quieter foot on every page.
 - The site is now called Tinker Labs: experiments in AI, architecture, and systems by Russel. Same address, same apps, same look. The i in Tinker is red and short, and stands under the arm of the T.
 - Casper lost his lamp and his circle. He peeks over the edge of the page, and ducks while you scroll.
 - Casper's card on the home page shows him answering a question.

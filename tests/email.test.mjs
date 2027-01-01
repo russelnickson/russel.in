@@ -28,7 +28,7 @@ test("it sends the right report, once, to one address", async () => {
   assert.equal(m.url, "https://api.resend.com/emails");
   assert.deepEqual(m.to, ["me@example.com"]);
   for (const t of [m.text, m.html]) for (const say of ["₹13.2 lakh", "₹6.1 lakh less interest", "3 years 9 months sooner", "not on any list"]) assert.ok(t.includes(say), say);
-  assert.ok(m.html.includes("https://russel.in/mail.png"));
+  assert.ok(m.html.includes("https://russel.in/mail.jpg"));
   const [pdf] = m.attachments;
   assert.equal(pdf.filename, "my-loan-check.pdf");
   assert.ok(atob(pdf.content).startsWith("%PDF-") && atob(pdf.content).length < 80000);

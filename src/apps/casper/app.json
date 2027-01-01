@@ -1,7 +1,7 @@
 {
   "order": 2,
   "name": "Casper",
-  "line": "A small, kind ghost who knows everything I’ve built and read. Ask him, and he’ll show you where the answer came from.",
+  "line": "He keeps the lab lit at night and answers visitors by day. Ask him about anything here, and he’ll show you his sources.",
   "live": "Say hello to Casper",
   "api": "/api/casper",
   "asks": ["What has Russel built so far?", "Big EMI or small EMI?", "Is my phone listening to me?", "Who are you, really?"],

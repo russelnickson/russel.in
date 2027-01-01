@@ -27,7 +27,8 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `functions/api/` | The server parts: Casper, his console, sending a report, saving feedback, and counting tagged links |
 | `functions/lib/` | `casper.js` is Casper's rules and how he finds his notes. The build writes the others: what he was built knowing, which apps have a report to send, and what each feedback box offers |
 | `src/style.css` | One stylesheet: colours, type and every component |
-| `src/assets/` | Fonts, the two wordmarks, the robot and the sharing pictures |
+| `src/assets/` | Fonts, the wordmarks, Casper and the sharing pictures |
+| `src/room/` | The 3D studio on the home page: its source, the bundle made from it, and four still pictures |
 | `src/site.json` | Name, menu, WhatsApp number and the list of site docs |
 | `docs/` | The docs about the site itself. The same files you read on GitHub |
 | `wrangler.toml` | Cloudflare settings |

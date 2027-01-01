@@ -26,7 +26,8 @@ for (const f of files) {
 // The home page tells search engines the site's name, and it must match the one on the page.
 const { name: NAME, line: LINE } = JSON.parse(readFileSync("src/site.json", "utf8")), home = text["public/index.html"];
 const told = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] ?? "{}");
-if (told.name !== NAME || !home.includes(`<title>${NAME}`) || !home.includes(`${LINE}</p>`)) bad.push("public/index.html: the name or line doesn't match src/site.json");
+if (told.name !== NAME || !home.includes(`<title>${NAME}`) || !home.replace(/<[^>]+>/g, "").includes(LINE)) bad.push("public/index.html: the name or line doesn't match src/site.json");
+for (const f of files) if (/class="ct-word"[\s\S]*class="ct-word"[\s\S]*class="ct-word"/.test(text[f])) bad.push(`${f}: a name is drawn more than once (top left, and the address at the foot, is enough)`);
 for (const f of files) if (/Curious Techi/.test(text[f])) bad.push(`${f}: has the old name`);
 // Every app has all its parts, and nothing left over from "npm run new".
 const apps = readdirSync("src/apps");

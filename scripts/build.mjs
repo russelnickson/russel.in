@@ -18,7 +18,7 @@ function parse(text) {
   return { meta, body: text.slice(m[0].length) };
 }
 const dots = (_, n) => '<i class="on"></i>'.repeat(n) + "<i></i>".repeat(100 - n);
-const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{name}}", svg("word-tinker-2")).replaceAll("{{robot}}", svg("robot")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
+const fill = (t) => t.replace(/\{\{dots (\d+)\}\}/g, dots).replaceAll("{{whatsapp}}", site.whatsapp).replaceAll("{{repo}}", site.repo).replaceAll("{{line}}", site.line).replaceAll("{{name}}", svg("word-tinker-2")).replaceAll("{{casper}}", svg("casper")).replaceAll("{{email}}", read("src/assets/email.html", "utf8").trim()).replace(/\{\{icon ([a-z]+)\}\}/g, (_, n) => svg(n));
 
 // The rating box. Its words come from "feedback" in the app's app.json. Casper gets brighter with each step.
 const LIGHT = ["Still dark", "A glimmer", "Getting there", "Clear", "Bright as day"];
@@ -32,10 +32,10 @@ const rate = (a) => `<section class="ct fb" id="fb" data-theme="night" data-app=
 const ASKS = ["What has Russel built so far?", "Big EMI or small EMI?", "Is my phone listening to me?"];
 
 // Tells search engines the name to show for the site. They read it from the home page only.
-const NAMED = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: { "@type": "Person", name: "Russel Nickson" } })}</script>\n`;
+const NAMED = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel Nickson`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: { "@type": "Person", name: "Russel Nickson" } })}</script>\n`;
 
 const pages = [];
-function page(path, { title, description, theme = "day", script, image = "/og.png", index = "yes", dock = "yes" }, body, asks = ASKS) {
+function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes" }, body, asks = ASKS) {
   const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
   const html = `<!DOCTYPE html>
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -45,7 +45,7 @@ ${path === "/" ? NAMED : ""}<meta name="theme-color" content="${theme === "night
 <body class="ct" data-theme="${theme}"${dock === "no" ? ' data-casper="no"' : ""} data-asks="${esc(JSON.stringify(asks))}"><a class="skip" href="#main">Skip to the page</a>
 <div class="w site-head"><header class="ct-header"><a href="/" aria-label="${site.name}, home">${svg("word-tinker")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
 <div id="main">${fill(body).trim()}</div>
-<div class="ct site-foot" data-theme="night"><div class="w"><footer class="ct-footer"><div>${svg("word-russel")}<p class="ct-small ct-muted">${site.name}. ${site.line}.</p></div><ul>${site.nav.map((n) => `<li><a href="${n[1]}">${n[0]}</a></li>`).join("")}<li><a href="/docs/privacy">Privacy</a></li><li><a href="${site.repo}">GitHub</a></li></ul></footer></div></div>
+<div class="ct site-foot" data-theme="night"><div class="w"><footer class="ct-footer"><div><a href="/" aria-label="${site.url.split("//")[1]}, home">${svg("word-address")}</a><p class="ct-small ct-muted">${site.close}</p></div><ul>${site.nav.map((n) => `<li><a href="${n[1]}">${n[0]}</a></li>`).join("")}<li><a href="/docs/privacy">Privacy</a></li><li><a href="${site.repo}">GitHub</a></li></ul></footer></div></div>
 </body></html>
 `;
   put(path.endsWith("/") ? `${path}index.html` : `${path}.html`, html);
@@ -55,8 +55,12 @@ ${path === "/" ? NAMED : ""}<meta name="theme-color" content="${theme === "night
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync("src/assets/fonts", `${OUT}/fonts`, { recursive: true });
-for (const f of ["mark.svg", "og.png", "og-loan.png", "mail.png", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
-for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+for (const f of ["mark.svg", "og.jpg", "og-loan.png", "mail.jpg", "mail-word.png"]) cpSync(`src/assets/${f}`, `${OUT}/${f}`);
+for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "studio.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
+// The 3D studio: the bundle and its still pictures (scripts/room.mjs).
+mkdirSync(`${OUT}/room`);
+for (const f of ["wide-dark", "wide-lit", "phone-dark", "phone-lit"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
+cpSync("src/room/room.min.js", `${OUT}/room/room.js`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const curl = (t) => t.replace(/(?<=\w)(?:'|&#39;)(?=\w)/g, "\u2019");

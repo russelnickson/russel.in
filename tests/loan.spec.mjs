@@ -3,7 +3,7 @@ import { test, expect, axe, overflow } from "./base.mjs";
 
 test("from the home page to where you stand", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Check my loan" }).click();
+  await page.locator('.shelf a[href="/loan/"]').click();
   await expect(page).toHaveURL(/\/loan\/$/);
   await expect(page.locator("#head")).toHaveText("Out of every ₹100 you’ve paid so far, ₹75 went to interest.");
   await page.fill("#p", "42 lakh");
