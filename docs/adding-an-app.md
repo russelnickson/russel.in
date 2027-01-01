@@ -30,8 +30,8 @@ You don't edit the home page, Docs, Dev, Help, the find box, the sitemap, the li
 
 - Nothing may send what a visitor types anywhere, unless the page says so next to the box and the [privacy page](privacy.md) explains it.
 - If it needs a server, add `functions/api/rate.js` and put `"api": "/api/rate"` in `app.json`. It must answer a plain visit with `{"ok":true}`, so the live check can watch it.
-- To let people email a report, add `report.js` with `fromNumbers`, `plain` and `html`, as Loan check does. Then put `{{email}}` at the end of `index.html` and call `email()` from `/send.js`. The report must be written from numbers or fixed choices, never from text someone typed.
-- To give people a PDF, draw one page with `paper()` from `/paper.js` and save it with `pdf()` and `save()`, as `src/apps/loan/page.js` does. Show that same page on the screen first. `bubble()` from `/bubble.js` shows a WhatsApp message as it will look.
+- To let people email a report, add `report.js` with `fromNumbers`, `plain`, `html`, `page` and `about`, as Loan check does. The PDF is attached for you. Then put `{{email}}` at the end of `index.html` and call `email()` from `/send.js`. The report must be written from numbers or fixed choices, never from text someone typed.
+- To give people a PDF, draw one page as `src/apps/loan/page.js` does. `preview()` from `/paper.js` shows it on the screen, and `file()` makes the PDF. Reports can use plain English letters, numbers and ₹. Anything else needs adding in `scripts/report-parts.py`. `bubble()` from `/bubble.js` shows a WhatsApp message as it will look.
 - Every app has `{{feedback}}` near the end of its page. The question and the choices come from `feedback` in `app.json`. `low` is for a rating of 1 to 3 and `high` for 4 or 5. Pick choices that would change what you build next.
 - If it adds a running cost, write the monthly cost in the pull request first.
 

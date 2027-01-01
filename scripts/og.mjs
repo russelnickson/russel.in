@@ -10,4 +10,12 @@ for (const [file, title, line] of [["og", "Curious<br>Techi", "Small things I bu
   await p.goto("file:///tmp/og.html"); await p.waitForTimeout(300);
   await p.screenshot({ path: `src/assets/${file}.png` });
 }
+// The wordmark and the robot in an emailed report. Email apps don't show SVG. The robot fades into the night above it.
+const word = readFileSync("src/assets/word-techi.svg", "utf8");
+for (const [file, w, h, body] of [["mail-word", 320, 64, word], ["mail", 1200, 560, `${robot}<i></i>`]]) {
+  const m = await b.newPage({ viewport: { width: w, height: h } });
+  writeFileSync("/tmp/og.html", `<meta charset="utf-8"><style>${css}body{width:${w}px;height:${h}px;overflow:hidden;position:relative}svg{position:absolute;left:250px;top:-36px;width:700px;overflow:visible}svg.ct-word{left:0;top:6px;width:300px;height:auto}i{position:absolute;inset:0 0 auto;height:200px;background:linear-gradient(#0f1219,#0f121900)}</style><body class="ct" data-theme="night">${body}`);
+  await m.goto("file:///tmp/og.html"); await m.waitForTimeout(300);
+  await m.screenshot({ path: `src/assets/${file}.png` });
+}
 await b.close();

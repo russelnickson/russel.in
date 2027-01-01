@@ -28,6 +28,10 @@ test("it sends the right report, once, to one address", async () => {
   assert.equal(m.url, "https://api.resend.com/emails");
   assert.deepEqual(m.to, ["me@example.com"]);
   for (const t of [m.text, m.html]) for (const say of ["₹13.2 lakh", "₹6.1 lakh less interest", "3 years 9 months sooner", "not on any list"]) assert.ok(t.includes(say), say);
+  assert.ok(m.html.includes("https://russel.in/mail.png"));
+  const [pdf] = m.attachments;
+  assert.equal(pdf.filename, "my-loan-check.pdf");
+  assert.ok(atob(pdf.content).startsWith("%PDF-") && atob(pdf.content).length < 80000);
   assert.ok(!m.key.includes("me@") && m.key.length <= 256);
 });
 
@@ -63,5 +67,5 @@ test("a sender that's off, used up or down says so", async () => {
 
 test("nothing is logged, and every report has its parts", () => {
   assert.doesNotMatch(readFileSync("functions/api/email.js", "utf8"), /console\./);
-  for (const [app, r] of Object.entries(REPORTS)) for (const f of ["fromNumbers", "plain", "html"]) assert.equal(typeof r[f], "function", `${app}.${f}`);
+  for (const [app, r] of Object.entries(REPORTS)) for (const f of ["fromNumbers", "plain", "html", "page", "about"]) assert.equal(typeof r[f], "function", `${app}.${f}`);
 });

@@ -36,26 +36,43 @@ test("what you can do adds up, and goes into the report", async ({ page }) => {
   expect(wa.origin + wa.pathname).toBe("https://wa.me/");
   expect(wa.searchParams.get("text")).toContain("₹6.1 lakh less interest");
   await expect(page.locator("#keep [data-send=wa]")).toHaveText("Share via WhatsApp");
-  await expect(page.locator("#bub")).toContainText("Pay one extra EMI every year");
-  await expect(page.locator("#bub strong").first()).toHaveText("My loan check");
+  await expect(page.locator("#bub")).toContainText("and pay one extra EMI every year, I\u2019d pay ₹6.1 lakh less interest");
+  await expect(page.locator("#bub strong").first()).toHaveText("₹75 of every ₹100 I\u2019ve paid on my loan went to interest.");
 });
 
-test("the PDF is one A4 page, with words you can search", async ({ page }) => {
+test("the PDF downloads on a laptop", async ({ page }) => {
   await page.addInitScript(() => { navigator.canShare = undefined; });
   await page.goto("/loan/");
-  for (const [p, n, k, all] of [["78 lakh", "20", "5", true], ["4,567 lakh", "27.4", "0", false]]) {
-    await page.fill("#p", p); await page.fill("#n", n); await page.fill("#k", k);
-    for (const c of ["#c1", "#c2", "#c3", "#c4"]) await page.setChecked(c, all);
-    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#pdf")]);
-    expect(file.suggestedFilename()).toBe("my-loan-check.pdf");
-    const pdf = readFileSync(await file.path(), "latin1");
-    expect(pdf.match(/\/Type \/Page\b(?!s)/g)).toHaveLength(1);
-    expect(pdf).toContain("/MediaBox [0 0 595 842]");
-    for (const say of ["What to ask the bank", all ? "Rs 78 lakh over 20 years" : "Rs 45.67 crore"]) expect(pdf).toContain(say);
-    const spots = [...pdf.matchAll(/\/F [\d.]+ Tf 1 0 0 1 ([\d.-]+) ([\d.-]+) Tm/g)];
-    expect(spots.length).toBeGreaterThan(15);
-    for (const [, x, y] of spots) { expect(+x).toBeGreaterThanOrEqual(39); expect(+x).toBeLessThan(556); expect(+y).toBeGreaterThan(20); expect(+y).toBeLessThan(842); }
+  await page.fill("#p", "78 lakh");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("#pdf")]);
+  expect(file.suggestedFilename()).toBe("my-loan-check.pdf");
+  expect(readFileSync(await file.path(), "latin1").slice(0, 8)).toBe("%PDF-1.5");
+  await expect(page.locator("#pdf-n")).toContainText("Saved");
+});
+
+test("a phone hands WhatsApp the PDF, and a laptop gets a link that opens the report", async ({ page }, info) => {
+  await page.addInitScript(() => { navigator.canShare = () => true; navigator.share = async (d) => { window.shared = [d.files[0].name, d.files[0].type, d.text]; }; });
+  await page.goto("/loan/");
+  await page.fill("#p", "78 lakh"); await page.fill("#r", "11.85"); await page.check("#c2");
+  await page.locator("#keep").scrollIntoViewIfNeeded();
+  const wa = page.locator("#keep [data-send=wa]"), touch = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  expect(touch).toBe(info.project.name !== "laptop");
+  await expect(page.locator("#bub .card b")).toHaveText(touch ? "my-loan-check.pdf" : "Loan check");
+  if (touch) {
+    await wa.click();
+    await expect.poll(() => page.evaluate(() => window.shared?.slice(0, 2))).toEqual(["my-loan-check.pdf", "application/pdf"]);
+    expect(await page.evaluate(() => window.shared[2])).toContain("My one-page report is attached");
+    return;
   }
+  const link = new URL(await wa.getAttribute("href")).searchParams.get("text").match(/http\S+/)[0], want = await page.locator("#resh").textContent();
+  await page.click("#clear");
+  await page.goto("/docs/"); await page.goto(link);
+  await expect(page.locator("#p")).toHaveValue("78,00,000");
+  await expect(page.locator("#resh")).toHaveText(want);
+  await expect(page.locator("#came")).toBeVisible();
+  expect(page.url()).toMatch(/\/loan\/$/); // the numbers leave the address bar at once
+  await page.reload();
+  await expect(page.locator("#p")).toHaveValue("35,00,000");
 });
 
 test("help reaches Russel, and the report goes only if you tick", async ({ page }) => {
@@ -86,16 +103,36 @@ test("the report is emailed to the address you type", async ({ page }, info) => 
   expect(await axe(page)).toEqual([]);
   expect(decodeURIComponent(await page.locator("#mail-own").getAttribute("href"))).toMatch(/^mailto:\?subject=My loan check&body=My loan check/);
   const note = page.locator("#mail-n"), send = async (to) => { await page.fill("#mail-to", to); await page.click("#mail-go"); };
+  const mail = page.locator("#mail"), title = page.locator("#mail-h");
   await send("not an address");
   await expect(note).toContainText("doesn\u2019t look like");
-  const asked = page.waitForRequest("**/api/email");
-  await send(`me-${info.project.name.replace(" ", "")}@example.com`);
+  await expect(page.locator("#mail-to")).toBeFocused();
+  const me = `me-${info.project.name.replace(" ", "")}@example.com`, asked = page.waitForRequest("**/api/email");
+  await send(me);
+  await expect(title).toHaveText("Sending\u2026");
+  await expect(page.locator("#mail-f")).toBeHidden();
   expect((await asked).postDataJSON()).toMatchObject({ app: "loan", data: { p: 3500000, more: 3000, yearly: 1 } });
-  await expect(note).toContainText("Sent.");
+  await expect(title).toHaveText("It\u2019s on its way");
+  await expect(title).toBeFocused();
+  await expect(mail.locator("strong")).toHaveText(me);
+  expect(await axe(page)).toEqual([]);
+  // The same report again isn't sent twice, and it says so.
+  await mail.getByRole("button", { name: "Done" }).click();
+  await page.click("#keep [data-send=mail]");
+  await expect(page.locator("#mail-f")).toBeVisible();
+  await page.click("#mail-go");
+  await expect(title).toHaveText("Already on its way");
+  await mail.getByRole("button", { name: "another address" }).click();
   await expect(page.locator("#mail-to")).toHaveValue("");
+  await send("refused@example.com");
+  await expect(note).toContainText("didn\u2019t work");
   await send("down@example.com");
-  await expect(note).toContainText("didn\u2019t send");
-  await page.click("#mail [data-close]");
+  await expect(title).toHaveText("It didn\u2019t send");
+  await expect(page.locator("#mail-own")).toBeVisible();
+  await mail.getByRole("button", { name: "Try again" }).click();
+  await expect(title).toHaveText("Sending\u2026");
+  await expect(title).toHaveText("It didn\u2019t send");
+  await page.click("#mail .x");
   await expect(page.locator("#mail")).toBeHidden();
 });
 

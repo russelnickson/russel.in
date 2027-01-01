@@ -11,7 +11,7 @@ for (const f of files) {
   for (const [, url] of t.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|data:|mailto:)/.test(url) || url === "#") continue;
     if (/\.md(#|$)/.test(url)) { bad.push(`${f}: ${url} points at a Markdown file`); continue; }
-    const [p, id] = url.split("#");
+    const [p, id] = url.replace(/\?v=\w+/, "").split("#");
     const target = p ? fileFor(p) : f;
     if (!target) bad.push(`${f}: ${url} goes nowhere`);
     else if (id && text[target] && !text[target].includes(`id="${id}"`)) bad.push(`${f}: ${url} has no such place`);
@@ -20,6 +20,7 @@ for (const f of files) {
   const d = t.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
   if (d.length < 20 || d.length > 200) bad.push(`${f}: description is ${d.length} characters`);
   if (/[\u2013\u2014]/.test(t)) bad.push(`${f}: has a long dash`);
+  if (/<script[^>]* src="\/[^"]+\.js"|stylesheet" href="[^"]+\.css"/.test(t)) bad.push(`${f}: a script or stylesheet has no version, so browsers could mix old and new`);
   if (/\{\{/.test(t)) bad.push(`${f}: has an unfilled {{value}}`);
 }
 // Every app has all its parts, and nothing left over from "npm run new".
@@ -34,5 +35,6 @@ for (const a of apps) {
   if (!order || !name || !line || !live) bad.push(`${a}/app.json: needs order, name, line and live`);
   else if (!text[`public/${a}/index.html`].includes(live)) bad.push(`${a}: the page doesn't say "${live}", so the live check would fail`);
 }
+for (const f of walk("public").filter((f) => f.endsWith(".js"))) if (/(?:from|import)\s*\(?\s*["']\.{1,2}\/[^"']+\.js["']/.test(readFileSync(f, "utf8"))) bad.push(`${f}: an import has no version`);
 if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
 console.log(`${files.length} pages and ${apps.length} apps checked.`);

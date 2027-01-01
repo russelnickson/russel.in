@@ -20,7 +20,7 @@ Until this is done, "Email it to me" opens the visitor's own email app.
 2. In Domains, add `mail.russel.in`. Leave open and click tracking off.
 3. Add the DNS records it shows to russel.in in Cloudflare. They all sit under `mail.russel.in`, so the email on russel.in itself isn't touched.
 4. When the domain says verified, make an API key with "Sending access" for that domain only.
-5. In Cloudflare, open Workers & Pages, `russel-in`, Settings, Variables and Secrets. Add `RESEND_KEY` as a secret, for Production and Preview.
+5. In Cloudflare, open Workers & Pages, `russel-in`, Settings, Variables and Secrets. Add `RESEND_KEY` as a secret under Production, then change the dropdown at the top right to Preview and add it there too. Each has its own list.
 6. Deploy again, then send yourself a report.
 
 To switch it off, delete the secret and deploy again.
@@ -58,6 +58,10 @@ node scripts/ask.mjs https://your-preview.russel-in.pages.dev
 ```
 
 That's 12 questions from the same daily allowance the live site uses.
+
+## Changing the robot, the wordmark or the font
+
+Run `node scripts/og.mjs` for the sharing and email pictures, and `python3 scripts/report-parts.py` for the PDF. Then build.
 
 ## Undoing a change
 

@@ -17,7 +17,9 @@ Each app is one folder that holds everything about it: the page, the sums, the d
 | `src/help.md` | Questions about the whole site |
 | `src/find.js` | The find box on Docs, Dev and Help |
 | `src/send.js` | "Email it to me", for any app |
-| `src/paper.js`, `src/bubble.js` | A one-page PDF in the site's look, and a WhatsApp message as it will look, for any app |
+| `src/pdf.js`, `src/paper.js` | A one-page PDF in the site's look, for any app, and its preview. The email uses the same one |
+| `src/report-parts.js` | The font and drawings a report needs. Made by `scripts/report-parts.py` |
+| `src/bubble.js` | A WhatsApp message as it will look |
 | `src/feedback.js` | The feedback box, for any app |
 | `db/` | The feedback table |
 | `functions/api/` | The server parts: the AI twin, sending a report, and saving feedback |
@@ -41,6 +43,8 @@ src/apps/loan/ ──> /loan/            the app
                    home, Docs, Dev and Help lists
                    find box, sitemap, live check, AI twin
 ```
+
+Every script and stylesheet address ends in the build's name, such as `?v=5d19633c213c`. So a browser can't run an old script on a new page.
 
 ## Rules I keep to
 
