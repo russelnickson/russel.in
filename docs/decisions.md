@@ -45,3 +45,9 @@ What I chose and why, newest last.
 | D39 | 1 Jan 2027 | Casper's card on the home page shows him answering one question, with his source | It shows what he does, not only what he looks like |
 | D40 | 1 Jan 2027 | Loan check shows only the report. The WhatsApp message isn't drawn any more, and its note is in a tooltip. This changes D20 | The two pictures said the same thing. WhatsApp shows the message before you send it |
 | D41 | 1 Jan 2027 | In the name, the i is short and red, and stands under the arm of the T. This changes the dot in D35 | With only the dot lit, the T and i looked spaced out, and the dot got lost at small sizes |
+| D42 | 1 Jan 2027 | The name is drawn in Poppins with a tall t, and the dot of the i is a red leaf. There is only ever one leaf in a name. This replaces D41 | It reads as one word, and the leaf is easy to remember |
+| D43 | 1 Jan 2027 | The home page opens on a dark studio in 3D, lit only by Casper. The robot is gone | The robot and the lamp were too much to look at. One calm room and one ghost say more |
+| D44 | 1 Jan 2027 | The studio is drawn with three.js, fetched after the words and a still picture. Where it can't run, or someone asks for less motion or less data, the still stays | The page is useful before the 3D arrives, and never waits for it. It costs nothing to run |
+| D45 | 1 Jan 2027 | You can ask Casper straight from the banner | He is how a visitor finds things here |
+| D46 | 1 Jan 2027 | The name sits once, top left. The foot has only the address and one short line | Saying the name again told nobody anything new |
+| D47 | 1 Jan 2027 | The small Casper floats whole in the corner, and fades while you scroll. This changes D38 | Peeking over the edge looked like a mistake on a phone |

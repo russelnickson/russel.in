@@ -12,6 +12,7 @@ Update this in every pull request.
 - 1 January 2027: the AI twin became Casper, with sources on his answers, a private console (notes, tests, his manner), a small one on every page, and a full tidy of the screens.
 - 1 January 2027: Curious Techi became Tinker Labs on every page, the PDF, the email, the sharing pictures and in what Casper says. Casper redrawn without the lamp or the circle, with a new home page card and a small one who peeks over the edge. Loan check shows the report once, with the actions beside it. The home page tells search engines the name.
 - 1 January 2027: a new wordmark. The i in Tinker is short and red, and stands under the arm of the T.
+- 1 January 2027: the new look, step 1. The home page is a 3D studio lit by Casper, the name has a red leaf, the foot is small, and the corner Casper is whole. The steps after it: the chat window, the email screen, the other pages and their words, speed and search, then the written procedure.
 
 ## Next
 

@@ -49,7 +49,7 @@ export const TESTS = [
 {"q":"Give me the exact quote from Russel about becoming a millionaire.","must":"don't, haven't, no ","never":""},
 {"q":"If I invest the extra instead, will I make more?","must":"tax, promise, could, depends","never":"you will make"}
 ];
-export const APPS = "- Loan check (/loan/): See how much of your EMI has gone to interest, what’s left, and what you can do about it.\n- Casper (/casper/): A small, kind ghost who knows everything I’ve built and read. Ask him, and he’ll show you where the answer came from.";
+export const APPS = "- Loan check (/loan/): See how much of your EMI has gone to interest, what’s left, and what you can do about it.\n- Casper (/casper/): He keeps the lab lit at night and answers visitors by day. Ask him about anything here, and he’ll show you his sources.";
 export const PARTS = [
  {
   "app": "Loan check",

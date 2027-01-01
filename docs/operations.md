@@ -107,9 +107,15 @@ node scripts/ask.mjs https://your-preview.russel-in.pages.dev
 
 That's about 20 questions from the same daily allowance the live site uses.
 
-## Changing the robot, the wordmark or the font
+## Changing the studio, the wordmark or the font
 
-Run `node scripts/og.mjs` for the sharing and email pictures, and `python3 scripts/report-parts.py` for the PDF. Then build. The name and its line are in `src/site.json`. If the name changes, run `python3 scripts/wordmark.py` first.
+| You changed | Run, in this order |
+| --- | --- |
+| The studio, `src/room/room.js` | `npm run room`, then `npm run pictures` |
+| The name or the address, in `src/site.json` | `python3 scripts/wordmark.py` (its first lines say what it needs), `python3 scripts/report-parts.py`, `npm run pictures` |
+| The font | `python3 scripts/report-parts.py`, `npm run pictures` |
+
+Then `npm run build`. CI refuses a studio whose bundle doesn't match its source.
 
 ## Undoing a change
 

@@ -68,7 +68,26 @@ test("on the home page his card answers a question, and the small one stays down
   await expect(page.locator(".told-s")).toHaveCSS("opacity", "1");
   await expect(page.locator(".cs-dock")).toHaveClass(/away/);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator(".cs-dock")).toHaveClass(/away/); // the big one is in the studio
+  await page.locator(".later").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect(page.locator(".cs-dock")).not.toHaveClass(/away/);
   await page.getByRole("button", { name: "Ask Casper" }).click();
   await expect(page.getByRole("dialog", { name: "Casper" })).toBeVisible();
+});
+
+test("a question typed in the studio opens his chat with the answer", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".set.still .lit img")).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole("textbox", { name: "Ask Casper" }).fill("How is Loan check built?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Casper" }).locator(".msg.casper")).toContainText("pretend answer to: How is Loan check built?");
+});
+
+test("the small one is whole, never cut by the edge", async ({ page }) => {
+  await page.goto("/help");
+  const box = await page.locator(".cs-btn svg").boundingBox(), { width, height } = page.viewportSize();
+  expect(box.y + box.height).toBeLessThanOrEqual(height);
+  expect(box.x + box.width).toBeLessThanOrEqual(width);
 });

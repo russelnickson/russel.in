@@ -9,14 +9,18 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
-    "check": "node scripts/build.mjs && git diff --exit-code --stat -- public functions/lib && node scripts/check.mjs",
+    "check": "node scripts/room.mjs check && node scripts/build.mjs && git diff --exit-code --stat -- public functions/lib && node scripts/check.mjs",
     "new": "node scripts/new.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "room": "node scripts/room.mjs",
+    "pictures": "node scripts/og.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.63.0",
-    "marked": "^18.4.5"
+    "esbuild": "0.28.2",
+    "marked": "^18.4.5",
+    "three": "0.188.0"
   }
 }

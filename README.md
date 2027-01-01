@@ -1,6 +1,6 @@
 # russel.in
 
-**Tinker Labs.** Experiments in AI, architecture, and systems by Russel.
+**Tinker Labs.** Experiments in AI, architecture, and systems by Russel Nickson.
 
 Small things Russel Nickson builds to work everyday stuff out. Free, no sign-up, no strings attached.
 

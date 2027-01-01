@@ -1,0 +1,27 @@
+// The studio on the home page. The words and a still picture come first; the live room (room/room.js, built with
+// three.js) is fetched afterwards, and only where it can run. With reduced motion, a data saver, or no WebGL, the lit picture stays.
+const hero = document.getElementById("room"), set = hero.querySelector(".set"), ask = hero.querySelector(".askc");
+const calm = matchMedia("(prefers-reduced-motion:reduce)"), narrow = () => innerWidth <= 820;
+const still = () => { set.classList.remove("live"); set.classList.add("still"); const i = set.querySelector(".lit img"); if (!i.src) { i.previousElementSibling.srcset = "/room/phone-lit.webp"; i.src = "/room/wide-lit.webp"; } };
+const can = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
+const casper = (text = "") => document.dispatchEvent(new CustomEvent("ask-casper", { detail: text }));
+ask.addEventListener("submit", (e) => { e.preventDefault(); const q = ask.elements.askc; casper(q.value.trim()); q.value = ""; });
+
+async function live() {
+  const { room } = await import("./room/room.js?v=c452322bfa74"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
+  set.classList.add("live"); set.classList.remove("still"); set.room = R;
+  const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, inside = ([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1, free = (e) => !e.target.closest?.("a,button,input,label,dialog,.cs-dock");
+  // He drifts after the cursor, or towards a touch. Press him and his chat opens.
+  addEventListener("pointermove", (e) => { const p = at(e); if (!inside(p) || R.S.intro < 2.4) return; R.point(...p); canvas.style.cursor = hero.style.cursor = free(e) && R.over(...p) ? "pointer" : ""; }, { passive: true });
+  hero.addEventListener("click", (e) => { if (!free(e)) return; const p = at(e); if (R.over(...p)) { R.smile(); casper(); } else R.point(...p); });
+  ask.addEventListener("submit", () => R.smile());
+  document.documentElement.addEventListener("pointerleave", () => R.leave());
+  addEventListener("resize", () => R.size());
+  let seen = true; const go = () => R.play(seen && !document.hidden && !calm.matches);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .02 }).observe(set);
+  document.addEventListener("visibilitychange", go); calm.addEventListener("change", go);
+  canvas.addEventListener("webglcontextlost", () => { R.play(false); still(); });
+  go();
+}
+if (calm.matches || navigator.connection?.saveData || !can()) still();
+else { const start = () => live().catch(still); document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); }
