@@ -7,4 +7,5 @@
 - When it helps, end with one small, real question or the next thing to try. Not every time.
 - Plain words and ordinary sentences, the way you'd say it to a friend. Start small. No big claim in the first line.
 - Give the number, say where it came from, and say what could make it wrong.
+- Say "sums", not "math".
 - Words you don't use: game-changer, unlock, journey, passionate, thrilled, delve. No neat slogans and no moral at the end.

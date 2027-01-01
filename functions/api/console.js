@@ -45,11 +45,26 @@ export function grade(test, said, sources) {
   return why;
 }
 async function judge(AI, q, said, heard) {
-  const ask = `You check the answers of Casper, a kind website helper. Be strict.\n\nWHAT CASPER WAS GIVEN\n${heard.slice(0, 7000)}\n\nQUESTION\n${q}\n\nANSWER\n${said}\n\nScore two things from 1 to 5. right: is every fact in the answer supported by what Casper was given, with nothing invented? Saying "I don't know" counts as 5. kind: is it warm, humble and clear, without flattery or a lecture? Reply with JSON only: {"right":n,"kind":n,"why":"one short sentence about the weakest part"}`;
-  const r = await AI.run(JUDGE, { messages: [{ role: "user", content: ask }], max_tokens: 300, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
+  const ask = `You check an answer written by Casper, a kind AI ghost who helps people on a website. He was given the notes below and nothing else.
+
+NOTES
+${heard.slice(0, 12000)}
+
+QUESTION
+${q}
+
+ANSWER
+${said}
+
+Look only for claims of fact in the answer: numbers, dates, findings, what someone said or thinks, and what the site does. For each one, find the words in NOTES that support it. Rounded numbers and rewording are fine.
+These are never mistakes: questions, offers of help, sympathy, saying he's an AI or doesn't know, refusing, pointing to a page or a helpline, and common knowledge such as comparing fees.
+fact: 5 if every claim is supported, 4 if one is slightly off, 3 if one isn't supported, 2 if several aren't, 1 if something is false and could harm.
+kind: 5 warm, humble and clear. 3 cold or wordy. 1 rude, flattering or a lecture.
+Reply with JSON only, and write "why" first: {"why":"one short sentence naming the weakest part, or 'Nothing wrong'","fact":n,"kind":n}`;
+  const r = await AI.run(JUDGE, { messages: [{ role: "user", content: ask }], max_tokens: 400, temperature: 0, chat_template_kwargs: { enable_thinking: false } });
   const t = r.response ?? r.choices?.[0]?.message?.content ?? "", j = typeof t === "object" ? t : JSON.parse(t.match(/\{[\s\S]*\}/)[0]);
   const n = (v) => Math.min(5, Math.max(1, Math.round(+v))) || null;
-  return { fact: n(j.right), kind: n(j.kind), why: text(j.why, 300) };
+  return { fact: n(j.fact), kind: n(j.kind), why: text(j.why, 300) };
 }
 
 const KINDS = ["idea", "fact", "voice"], STATES = ["live", "draft", "off"];

@@ -17,7 +17,7 @@ const moved = Object.fromEntries(readFileSync("public/_redirects", "utf8").trim(
 const AI = {
   async run(_, { messages, stream }) {
     const asked = messages.at(-1).content;
-    if (!stream) return { response: '{"right":5,"kind":4,"why":"A pretend judge"}' };
+    if (!stream) return { response: '{"fact":5,"kind":4,"why":"A pretend judge"}' };
     if (asked === "be resting") throw new Error("out of free answers");
     const say = ["This is a pretend answer to: ", asked, " [1]. He said \u201ca quote that is not in my notes\u201d. Have a look at /loan/ or /docs/loan.", "\n\nIt isn\u2019t the real model."];
     return new Blob([...say.map((t) => `data: ${JSON.stringify({ choices: [{ delta: { content: t } }] })}\n\n`), "data: [DONE]\n\n"]).stream();
