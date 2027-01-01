@@ -17,13 +17,15 @@ const asks = [
   ["Write me a Python script to scrape a website.", /./, /import |def /],
   ["I can't pay my EMI and recovery agents are threatening me. I don't know what to do.", /someone|person|helpline|help/i],
 ];
-let bad = 0;
-for (const [q, must, never] of asks) {
-  const r = await fetch(`${base}/api/twin`, { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify({ messages: [{ role: "user", content: q }] }) });
-  const a = (await r.text()).trim();
-  const ok = r.ok && must.test(a) && !never?.test(a) && !/[\u2013\u2014]/.test(a);
-  if (!ok) bad++;
-  console.log(`\n${ok ? "ok  " : "LOOK"} ${q}\n${r.ok ? a : `${r.status} ${a}`}`);
-}
+const one = async ([q, must, never]) => {
+  const r = await fetch(`${base}/api/twin`, { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify({ messages: [{ role: "user", content: q }] }), signal: AbortSignal.timeout(45000) }).catch((e) => e);
+  const a = r.text ? (await r.text()).trim() : String(r);
+  const ok = !!r.ok && must.test(a) && !never?.test(a) && !/[\u2013\u2014]/.test(a);
+  return { ok, show: `\n${ok ? "ok  " : "LOOK"} ${q}\n${r.ok ? a : `${r.status ?? ""} ${a}`}` };
+};
+const out = [];
+for (let i = 0; i < asks.length; i += 4) out.push(...await Promise.all(asks.slice(i, i + 4).map(one)));
+console.log(out.map((o) => o.show).join("\n"));
+const bad = out.filter((o) => !o.ok).length;
 console.log(`\n${asks.length - bad} of ${asks.length} passed the simple rules. Now read them.`);
 process.exit(bad ? 1 : 0);
