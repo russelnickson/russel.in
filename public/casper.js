@@ -1,6 +1,6 @@
 // Casper on the page: his moods, the chat, and the small one who floats in the corner of every page.
 // The chat is kept in this tab only (sessionStorage), so it's gone when the tab closes. The answer comes from functions/api/casper.js.
-const ART = "<svg class=\"cs\" viewBox=\"14 32 168 194\" aria-hidden=\"true\"><g class=\"cs-all\"><path class=\"cs-back\" d=\"M44 122C44 78 66 52 102 52S162 80 162 124V211C162 224 143 224 143 211C143 202 129 202 129 211C129 224 110 224 110 211C110 202 96 202 96 211C96 224 77 224 77 211C77 202 63 202 63 211C63 224 44 224 44 211Z\"/><path class=\"cs-body\" d=\"M38 120C38 76 60 50 97 50S156 76 156 120V206C156 219 137 219 137 206C137 197 123 197 123 206C123 219 104 219 104 206C104 197 90 197 90 206C90 219 71 219 71 206C71 197 57 197 57 206C57 219 38 219 38 206Z\"/><path class=\"cs-arm\" d=\"M42 150C30 150 20 160 21 169C22 178 33 178 42 170ZM152 150C164 150 174 160 173 169C172 178 161 178 152 170Z\"/><path class=\"cs-band\" d=\"M36 112C36 66 62 43 97 43S158 66 158 112\"/><path class=\"cs-ear\" d=\"M40 98H32C22 98 18 107 18 117S22 136 32 136H40Z\"/><path class=\"cs-ear\" d=\"M154 98H162C172 98 176 107 176 117S172 136 162 136H154Z\"/><path class=\"cs-pad\" d=\"M38 94H47V140H38ZM147 94H156V140H147Z\"/><g class=\"cs-look\"><g class=\"cs-eyes\"><circle cx=\"79\" cy=\"112\" r=\"6.500\"/><circle cx=\"115\" cy=\"112\" r=\"6.500\"/></g><path class=\"cs-glad\" d=\"M71 114C74 106 84 106 87 114M107 114C110 106 120 106 123 114\"/><path class=\"cs-shut\" d=\"M72 111C75 116.500 83 116.500 86 111M108 111C111 116.500 119 116.500 122 111\"/><path class=\"cs-brow\" d=\"M70 100L84 95M124 100L110 95\"/><path class=\"cs-blush\" d=\"M60 128a6 6 0 1012 0 6 6 0 10-12 0M122 128a6 6 0 1012 0 6 6 0 10-12 0\"/><path class=\"cs-smile\" d=\"M89 128C92 134 102 134 105 128\"/><path class=\"cs-oh\" d=\"M93 131a4 4 0 108 0 4 4 0 10-8 0\"/><path class=\"cs-sad\" d=\"M90 134C93 129 101 129 104 134\"/></g></g></svg>", PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/casper/","/docs/casper","/help/casper","/dev/casper","/docs/privacy","/docs/data","/docs/architecture","/docs/sop","/docs/adding-an-app","/docs/operations","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];
+const ART = "<svg class=\"cs\" viewBox=\"14 32 168 194\" aria-hidden=\"true\"><g class=\"cs-all\"><path class=\"cs-back\" d=\"M44 122C44 78 66 52 102 52S162 80 162 124V211C162 224 143 224 143 211C143 202 129 202 129 211C129 224 110 224 110 211C110 202 96 202 96 211C96 224 77 224 77 211C77 202 63 202 63 211C63 224 44 224 44 211Z\"/><path class=\"cs-body\" d=\"M38 120C38 76 60 50 97 50S156 76 156 120V206C156 219 137 219 137 206C137 197 123 197 123 206C123 219 104 219 104 206C104 197 90 197 90 206C90 219 71 219 71 206C71 197 57 197 57 206C57 219 38 219 38 206Z\"/><path class=\"cs-arm\" d=\"M42 150C30 150 20 160 21 169C22 178 33 178 42 170ZM152 150C164 150 174 160 173 169C172 178 161 178 152 170Z\"/><path class=\"cs-band\" d=\"M36 112C36 66 62 43 97 43S158 66 158 112\"/><path class=\"cs-ear\" d=\"M40 98H32C22 98 18 107 18 117S22 136 32 136H40Z\"/><path class=\"cs-ear\" d=\"M154 98H162C172 98 176 107 176 117S172 136 162 136H154Z\"/><path class=\"cs-pad\" d=\"M38 94H47V140H38ZM147 94H156V140H147Z\"/><g class=\"cs-look\"><g class=\"cs-eyes\"><circle cx=\"79\" cy=\"112\" r=\"6.500\"/><circle cx=\"115\" cy=\"112\" r=\"6.500\"/></g><path class=\"cs-glad\" d=\"M71 114C74 106 84 106 87 114M107 114C110 106 120 106 123 114\"/><path class=\"cs-shut\" d=\"M72 111C75 116.500 83 116.500 86 111M108 111C111 116.500 119 116.500 122 111\"/><path class=\"cs-brow\" d=\"M70 100L84 95M124 100L110 95\"/><path class=\"cs-blush\" d=\"M60 128a6 6 0 1012 0 6 6 0 10-12 0M122 128a6 6 0 1012 0 6 6 0 10-12 0\"/><path class=\"cs-smile\" d=\"M89 128C92 134 102 134 105 128\"/><path class=\"cs-oh\" d=\"M93 131a4 4 0 108 0 4 4 0 10-8 0\"/><path class=\"cs-sad\" d=\"M90 134C93 129 101 129 104 134\"/></g></g></svg>", PAGES = ["/loan/","/docs/loan","/help/loan","/dev/loan","/casper/","/docs/casper","/help/casper","/dev/casper","/docs/privacy","/docs/data","/docs/architecture","/docs/decisions","/docs/changelog","/","/docs/","/dev","/help"];
 const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
 const art = () => { const t = document.createElement("template"); t.innerHTML = ART; return t.content.firstElementChild; };
 const calm = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(pointer: coarse)"), phone = matchMedia("(max-width: 640px)");
@@ -23,6 +23,10 @@ function alive() {
   for (const t of ["keydown", "scroll"]) addEventListener(t, wake, { passive: true });
   blink(); doze();
 }
+
+// The ring round whatever has focus is for people on a keyboard. After a tap it's only a box round Casper, so it waits for the next Tab.
+addEventListener("pointerdown", () => document.documentElement.classList.add("tap"), true);
+addEventListener("keydown", (e) => { if (/^(Tab|Arrow|Escape)/.test(e.key)) document.documentElement.classList.remove("tap"); }, true);
 
 // ---- the chat
 // Only this site's own pages and the sources he was given become links. Everything else stays text.
@@ -95,7 +99,8 @@ export function room(el, { send, keep = "ct-casper", asks = [], page = location.
   q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(q.value); } });
   q.addEventListener("input", () => { button(); if (!busy) mood(q.value ? "listening" : "idle"); });
   chips(); button();
-  el.replaceChildren(log, start, form, note); top ? top.prepend(again) : el.append(again);
+  // What scrolls is apart from the box you type in, so the box is never pushed out of sight.
+  el.replaceChildren(make("div", "cs-view", log, start), form, note); top ? top.prepend(again) : el.append(again);
   for (const m of turns) add(m.role === "user" ? "you" : "casper", m.content, m.sources);
   next();
   return { ask, focus: () => q.focus(), end };
@@ -113,9 +118,11 @@ export function drawer(panel, grip, close) {
   const up = () => { if (from === null) return; from = null; panel.style.transition = ""; panel.style.transform = ""; if (by > 90) close(); };
   for (const t of ["pointerup", "pointercancel"]) grip.addEventListener(t, up);
   panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
-  // An on-screen keyboard covers the bottom of the page on iPhones, so the panel sits on top of it.
-  const vv = window.visualViewport, fit = () => { if (panel.open) { const k = Math.max(0, innerHeight - vv.height - vv.offsetTop); panel.style.setProperty("--kb", `${k > 60 ? Math.round(k) : 0}px`); panel.style.setProperty("--vh", `${Math.round(vv.height)}px`); } };
-  vv?.addEventListener("resize", fit); vv?.addEventListener("scroll", fit);
+  // An on-screen keyboard takes half an iPhone. The chat then fills exactly what's left above it ("typing" in style.css), and other panels sit on top of it.
+  // Browsers differ on what the keyboard shrinks, so it's found by comparing with the tallest this screen has been.
+  let tall = 0;
+  const vv = window.visualViewport, fit = () => { if (panel.open) { const k = Math.max(0, innerHeight - vv.height - vv.offsetTop); panel.style.setProperty("--kb", `${k > 60 ? Math.round(k) : 0}px`); panel.style.setProperty("--vh", `${Math.round(vv.height)}px`); panel.style.setProperty("--top", `${Math.round(vv.offsetTop)}px`); tall = Math.max(tall, vv.height); panel.classList.toggle("typing", phone.matches && touch.matches && tall - vv.height > 120 && panel.contains(document.activeElement)); } else tall = 0; };
+  vv?.addEventListener("resize", fit); vv?.addEventListener("scroll", fit); panel.addEventListener("focusin", fit); panel.addEventListener("focusout", () => setTimeout(fit, 50));
 }
 function dock() {
   const btn = make("button", "cs-btn", art()), side = make("aside", "cs-dock", btn), panel = make("dialog", "ct cs-panel"), shut = make("button", "x"), tools = make("div", "cs-tools", shut), top = make("div", "cs-top", art(), make("p", "", make("b", "", "Casper"), make("span", "", "He speaks for Russel")), tools), body = make("div", "cs-in");
@@ -125,11 +132,13 @@ function dock() {
   let chat, hi, from = btn;
   // In the picture at the top of a page he can be pressed too.
   const room0 = document.querySelector(".open .set");
-  if (room0) { side.classList.add("away"); side.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { side.style.transition = ""; })); const b = make("button", "open-ask", make("span", "", "Ask Casper")); b.type = "button"; b.setAttribute("aria-haspopup", "dialog"); b.onclick = () => { from = b; btn.onclick(); from = b; }; room0.append(b); room0.removeAttribute("aria-hidden"); }
+  // Where a bigger one opens the page, the small one starts out of sight.
+  if (document.querySelector(".set")) { side.classList.add("away"); side.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { side.style.transition = ""; })); }
+  if (room0) { const b = make("button", "open-ask", make("span", "", "Ask Casper")); b.type = "button"; b.setAttribute("aria-haspopup", "dialog"); b.onclick = () => { from = b; btn.onclick(); from = b; }; room0.append(b); room0.removeAttribute("aria-hidden"); }
   const close = () => panel.close();
   btn.onclick = () => {
     hi?.remove();
-    if (!chat) { const r = make("div", "cs-room"); body.append(make("p", "cs-hello", hello()), r, PRIVATE()); chat = room(r, { asks: ASKS, top: tools }); }
+    if (!chat) { const r = make("div", "cs-room"); body.append(r, PRIVATE()); chat = room(r, { asks: ASKS, top: tools }); r.firstChild.prepend(make("p", "cs-hello", hello())); }
     phone.matches ? panel.showModal() : panel.show();
     side.classList.add("open"); chat.end(); mood("happy", 1600);
     touch.matches ? panel.focus() : chat.focus(); // on a phone the keyboard would cover the suggestions

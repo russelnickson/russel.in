@@ -24,6 +24,10 @@ function alive() {
   blink(); doze();
 }
 
+// The ring round whatever has focus is for people on a keyboard. After a tap it's only a box round Casper, so it waits for the next Tab.
+addEventListener("pointerdown", () => document.documentElement.classList.add("tap"), true);
+addEventListener("keydown", (e) => { if (/^(Tab|Arrow|Escape)/.test(e.key)) document.documentElement.classList.remove("tap"); }, true);
+
 // ---- the chat
 // Only this site's own pages and the sources he was given become links. Everything else stays text.
 const ownPage = (bit) => { const p = bit.replace(/^(https?:\/\/)?(russel\.in)?/, ""); return PAGES.includes(p) ? p : PAGES.includes(p + "/") ? p + "/" : PAGES.includes(p.replace(/\/$/, "")) ? p.replace(/\/$/, "") : ""; };
@@ -95,7 +99,8 @@ export function room(el, { send, keep = "ct-casper", asks = [], page = location.
   q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(q.value); } });
   q.addEventListener("input", () => { button(); if (!busy) mood(q.value ? "listening" : "idle"); });
   chips(); button();
-  el.replaceChildren(log, start, form, note); top ? top.prepend(again) : el.append(again);
+  // What scrolls is apart from the box you type in, so the box is never pushed out of sight.
+  el.replaceChildren(make("div", "cs-view", log, start), form, note); top ? top.prepend(again) : el.append(again);
   for (const m of turns) add(m.role === "user" ? "you" : "casper", m.content, m.sources);
   next();
   return { ask, focus: () => q.focus(), end };
@@ -113,9 +118,11 @@ export function drawer(panel, grip, close) {
   const up = () => { if (from === null) return; from = null; panel.style.transition = ""; panel.style.transform = ""; if (by > 90) close(); };
   for (const t of ["pointerup", "pointercancel"]) grip.addEventListener(t, up);
   panel.addEventListener("click", (e) => { if (e.target === panel) close(); });
-  // An on-screen keyboard covers the bottom of the page on iPhones, so the panel sits on top of it.
-  const vv = window.visualViewport, fit = () => { if (panel.open) { const k = Math.max(0, innerHeight - vv.height - vv.offsetTop); panel.style.setProperty("--kb", `${k > 60 ? Math.round(k) : 0}px`); panel.style.setProperty("--vh", `${Math.round(vv.height)}px`); } };
-  vv?.addEventListener("resize", fit); vv?.addEventListener("scroll", fit);
+  // An on-screen keyboard takes half an iPhone. The chat then fills exactly what's left above it ("typing" in style.css), and other panels sit on top of it.
+  // Browsers differ on what the keyboard shrinks, so it's found by comparing with the tallest this screen has been.
+  let tall = 0;
+  const vv = window.visualViewport, fit = () => { if (panel.open) { const k = Math.max(0, innerHeight - vv.height - vv.offsetTop); panel.style.setProperty("--kb", `${k > 60 ? Math.round(k) : 0}px`); panel.style.setProperty("--vh", `${Math.round(vv.height)}px`); panel.style.setProperty("--top", `${Math.round(vv.offsetTop)}px`); tall = Math.max(tall, vv.height); panel.classList.toggle("typing", phone.matches && touch.matches && tall - vv.height > 120 && panel.contains(document.activeElement)); } else tall = 0; };
+  vv?.addEventListener("resize", fit); vv?.addEventListener("scroll", fit); panel.addEventListener("focusin", fit); panel.addEventListener("focusout", () => setTimeout(fit, 50));
 }
 function dock() {
   const btn = make("button", "cs-btn", art()), side = make("aside", "cs-dock", btn), panel = make("dialog", "ct cs-panel"), shut = make("button", "x"), tools = make("div", "cs-tools", shut), top = make("div", "cs-top", art(), make("p", "", make("b", "", "Casper"), make("span", "", "He speaks for Russel")), tools), body = make("div", "cs-in");
@@ -125,11 +132,13 @@ function dock() {
   let chat, hi, from = btn;
   // In the picture at the top of a page he can be pressed too.
   const room0 = document.querySelector(".open .set");
-  if (room0) { side.classList.add("away"); side.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { side.style.transition = ""; })); const b = make("button", "open-ask", make("span", "", "Ask Casper")); b.type = "button"; b.setAttribute("aria-haspopup", "dialog"); b.onclick = () => { from = b; btn.onclick(); from = b; }; room0.append(b); room0.removeAttribute("aria-hidden"); }
+  // Where a bigger one opens the page, the small one starts out of sight.
+  if (document.querySelector(".set")) { side.classList.add("away"); side.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { side.style.transition = ""; })); }
+  if (room0) { const b = make("button", "open-ask", make("span", "", "Ask Casper")); b.type = "button"; b.setAttribute("aria-haspopup", "dialog"); b.onclick = () => { from = b; btn.onclick(); from = b; }; room0.append(b); room0.removeAttribute("aria-hidden"); }
   const close = () => panel.close();
   btn.onclick = () => {
     hi?.remove();
-    if (!chat) { const r = make("div", "cs-room"); body.append(make("p", "cs-hello", hello()), r, PRIVATE()); chat = room(r, { asks: ASKS, top: tools }); }
+    if (!chat) { const r = make("div", "cs-room"); body.append(r, PRIVATE()); chat = room(r, { asks: ASKS, top: tools }); r.firstChild.prepend(make("p", "cs-hello", hello())); }
     phone.matches ? panel.showModal() : panel.show();
     side.classList.add("open"); chat.end(); mood("happy", 1600);
     touch.matches ? panel.focus() : chat.focus(); // on a phone the keyboard would cover the suggestions

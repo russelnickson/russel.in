@@ -65,7 +65,8 @@ They share one drawer, `drawer()` in `src/casper.js`. Don't write another.
 | --- | --- | --- |
 | Where it opens | From the bottom | Chat in the corner, email in the middle |
 | How it closes | The x, a tap outside, or a pull down | The x, a click outside, or Escape |
-| The keyboard | The drawer moves up to make room | It covers nothing |
+| The keyboard | The chat fills what is left of the screen. Other drawers move up | The box you type in shows, and nothing overlaps |
+| After a tap | No ring round the button it came from | The ring shows again at the next Tab |
 
 1. Ask for one thing on each screen.
 2. Closing never loses what someone typed or sends anything.
@@ -93,7 +94,8 @@ The build does most of this from the page itself: the address, the sitemap, the 
 3. Write each `##` heading in `help.md` in the words people use. Put the answer in its first sentence. That's what search and AI tools lift out.
 4. Make a sharing picture: add it to `scripts/og.mjs`, run `npm run pictures -- og-rate`, and put `image` and `alt` at the top of `index.html`.
 5. Keep a page for builders out of search by adding it to `quiet` in `src/site.json`. Dev pages are out already.
-6. Never hide a page with `robots.txt`. A page a search engine can't read can't say "leave me out".
+6. Keep anything about running the site off it. A new file in `docs/` isn't shown until `docs` in `src/site.json` lists it, and a line that ends in `<!-- admin -->` stays on GitHub.
+7. Never hide a page with `robots.txt`. A page a search engine can't read can't say "leave me out".
 
 AI search tools can read the site. Crawlers that collect text to train AI models are turned away, by a setting in Cloudflare (AI Crawl Control), not by this repository.
 

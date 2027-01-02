@@ -2,9 +2,17 @@
 
 What changed on russel.in, newest first.
 
+## 2 January 2027
+
+- The PDF, WhatsApp and email buttons are three equal rows, and each says what will happen.
+- On a phone, the box you type in stays in sight when you chat with Casper.
+- Casper is there the moment the home page opens.
+- The home page has two parts, Built so far and Next on the desk, with everything numbered under them.
+- Docs, Dev and Help are in clear parts, and every page shows the way back.
+
 ## 1 January 2027
 
-- The whole procedure is written down, in Step by step.
+- The whole procedure is written down, in Step by step. <!-- admin -->
 - Casper has his own picture when his page is shared, and the site has a proper icon on a phone's home screen.
 - The studio stays a picture on slow connections.
 - Every page opens in the lab at night now, with Casper by the window. Press him to ask something.

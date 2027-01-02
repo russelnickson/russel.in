@@ -19,13 +19,13 @@ your question ──> functions/api/casper.js
 | --- | --- |
 | `functions/lib/casper.js` | The rules, finding notes, checking quotes, and the model call |
 | `functions/api/casper.js` | The address visitors ask |
-| `functions/api/console.js` | The private console: sign-in, notes, tests and the judge |
+| `functions/api/console.js` | The private console: sign-in, notes, tests and the judge | <!-- admin -->
 | `src/casper.js` | On the page: his moods, the chat, and the small one in the corner |
 | `src/assets/casper.svg` | The drawing. Its moods are in `src/style.css` |
-| `src/apps/casper/notes.json`, `voice.md`, `tests.json` | The first set of notes, his manner and his tests. The database takes over once the console has been opened |
+| `src/apps/casper/notes.json`, `voice.md`, `tests.json` | The first set of notes, his manner and his tests. The live ones are in the database |
 | `functions/lib/know.js` | The docs and help, cut into parts. The build writes it. Don't edit it |
 | `db/0003_casper.sql` | The tables |
-| `tests/casper.*`, `tests/console.*` | The checks, with a pretend model |
+| `tests/casper.*` | The checks, with a pretend model |
 | `scripts/ask.mjs` | Asks the real model the test questions |
 
 ## The models

@@ -17,9 +17,8 @@ export async function stage(browser, width, height, scale = 1, { centre = false,
   await page.setContent('<!DOCTYPE html><style>*{margin:0}body{background:#07090e}canvas{display:block;width:100vw;height:100vh}</style><canvas></canvas>');
   await page.addScriptTag({ content: script });
   await page.evaluate(([centre, small]) => { window.R = room(document.querySelector("canvas"), { small, centre }); }, [centre, width < 820]);
-  const empty = () => page.evaluate(() => { R.S.pos.x = R.S.goal.x = R.S.tail.x = 9; R.step(.01); R.S.intro = 0; R.draw(); });
-  const lit = () => page.evaluate(([x, y]) => { const S = R.S; S.pos.set(1, 1.5, .5); S.tail.copy(S.pos); S.by = S.t + 99; R.aim(x, y); for (let i = 0; i < 150; i++) R.step(1 / 30); S.nextBlink = S.t + 9; S.blink = 9; R.step(.2); R.draw(); }, at);
-  return { page, empty, lit };
+  const lit = () => page.evaluate(([x, y]) => { const S = R.S; S.t = 0; S.pos.set(1, 1.5, .5); S.tail.copy(S.pos); S.by = S.t + 99; R.aim(x, y); for (let i = 0; i < 150; i++) R.step(1 / 30); S.nextBlink = S.t + 9; S.blink = 9; R.step(.2); R.draw(); }, at);
+  return { page, lit };
 }
 // Chrome makes the WebP, so nothing else needs installing.
 export async function webp(page, png, quality = .76) {
@@ -30,8 +29,8 @@ export const gl = { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshad
 if (process.argv[1].endsWith("room.mjs")) {
   const { chromium } = await import("@playwright/test"), b = await chromium.launch(gl);
   await Promise.all([["wide", 2080, 760, 1], ["phone", 390, 450, 2]].map(async ([name, w, h, s]) => {
-    const { page, empty, lit } = await stage(b, w, h, s, { centre: true });
-    for (const [kind, pose] of [["dark", empty], ["lit", lit]]) { await pose(); writeFileSync(`src/room/${name}-${kind}.webp`, await webp(page, await page.screenshot())); }
+    const { page, lit } = await stage(b, w, h, s, { centre: true });
+    await lit(); writeFileSync(`src/room/${name}-lit.webp`, await webp(page, await page.screenshot()));
   }));
   // The quieter pictures behind the title of every other page.
   await Promise.all([["band", 1680, 440, 1, [1.15, 1.45]], ["band-phone", 390, 300, 2, [.95, 1.5]]].map(async ([name, w, h, s, at]) => { const { page, lit } = await stage(b, w, h, s, { at }); await lit(); writeFileSync(`src/room/${name}.webp`, await webp(page, await page.screenshot(), .72)); }));

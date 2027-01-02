@@ -115,33 +115,34 @@ export function room(canvas, { still = false, small = false, centre = false } = 
   const aim = (x, y) => { x = clamp(x, lo, hi); S.goal.set(x, clamp(y, Math.min(low(x), top), top), Z); };
 
   // ---- life. Slow springs for anything with weight, easing for everything else.
-  const S = { t: 0, intro: still ? 9 : 0, goal: new V3(), pos: new V3(), vel: new V3(), tail: new V3(), tv: new V3(), by: -99, yaw: 0, pitch: 0, roll: 0, lid: 1, glad: 0, joy: 0, until: 7, look: 0, blink: 9, nextBlink: 3.5 }, led = () => S.t - S.by < 6;
+  const S = { t: 5.2, goal: new V3(), pos: new V3(), vel: new V3(), tail: new V3(), tv: new V3(), by: -99, yaw: 0, pitch: 0, roll: 0, lid: 1, glad: 0, joy: 0, until: 12.2, look: 0, blink: 9, nextBlink: 8.7 }, led = () => S.t - S.by < 6;
   const HOME = [.78, 1.5], SPOTS = [HOME, [1.15, 1.25], [.35, 1.68], [-.5, 1.62], [.9, 1.75], [-.2, 1.5]];
   function point(x, y) { const p = toWorld(x, y); if (!p) return; S.by = S.t; if (Math.hypot(p.x - S.pos.x, p.y - .16 - S.pos.y) > .2) aim(p.x, p.y - .16); }
   const over = (x, y) => { ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), cam); return ray.intersectObjects([ghost, ...garms], false).length > 0; }, smile = () => { S.joy = 1; };
   const ease = (k, v, rate, h) => (S[k] += (v - S[k]) * (1 - Math.exp(-rate * h))), F = new V3(), spring = (p, v, to, k, c, h) => { F.copy(to).sub(p).multiplyScalar(k).addScaledVector(v, -c); v.addScaledVector(F, h); p.addScaledVector(v, h); };
   let turn = 0;
   function tick(h) {
-    S.t += h; S.intro += h; if (!led() && S.t > S.until) { aim(...SPOTS[++turn % SPOTS.length]); S.until = S.t + 7 + Math.random() * 4; }
+    S.t += h; if (!led() && S.t > S.until) { aim(...SPOTS[++turn % SPOTS.length]); S.until = S.t + 7 + Math.random() * 4; }
     spring(S.pos, S.vel, S.goal, led() ? 9 : 1.6, led() ? 6 : 2.5, h); spring(S.tail, S.tv, S.pos, 45, 11, h);
     ease("yaw", clamp(-S.pos.x * .22 + S.vel.x * .45, -.6, .6), 3, h); ease("pitch", clamp(-S.vel.y * .14, -.2, .2), 3, h); ease("roll", clamp(-S.vel.x * .16, -.22, .22), 4, h);
     S.joy = Math.max(0, S.joy - h / 1.8); ease("glad", S.joy > .1 ? 1 : 0, 10, h); if (S.t > S.nextBlink) { S.blink = 0; S.nextBlink = S.t + 3 + Math.random() * 4; } S.blink += h / .24; ease("lid", S.blink < 1 ? 1 - Math.sin(S.blink * Math.PI) ** .7 * .94 : 1, 60, h);
   }
   const path = (u) => { const br = Math.floor(S.t / 9) % 3, n = [["user", "edge"], ["edge", "app"], ["app", ["model", "rules", "store"][br]], [["model", "rules", "store"][br], "seen"]], i = Math.min(3, Math.floor(u * 4)), q = u * 4 - i, [a, b] = n[i].map((k) => NODES[k]), x0 = a[0] + 60, x1 = b[0] - 60, m = (a[0] + b[0]) / 2, L = [m - x0, Math.abs(b[1] - a[1]), x1 - m], s = q * (L[0] + L[1] + L[2]); return s < L[0] ? [x0 + s, a[1]] : s < L[0] + L[1] ? [m, a[1] + Math.sign(b[1] - a[1]) * (s - L[0])] : [m + s - L[0] - L[1], b[1]]; };
   function pose() {
-    const t = S.t, wake = sm(.1, 2.4, S.intro), fl = Math.sin(t * 1.15) * .022 + Math.sin(t * .73 + 1) * .012;
+    const t = S.t, fl = Math.sin(t * 1.15) * .022 + Math.sin(t * .73 + 1) * .012;
     G.position.set(S.pos.x, S.pos.y + fl + Math.sin(S.joy * Math.PI) * .03, S.pos.z); gb.rotation.set(S.pitch, S.yaw, S.roll + Math.sin(t * .8) * .018);
     const dx = clamp(S.tail.x - S.pos.x, -.25, .25) / SC, dy = clamp(S.tail.y - S.pos.y, -.15, .15) / SC;
     for (let i = 0; i < base.length; i++) { const [r, q, y, v] = base[i], h = sm(.38, 1, v), rr = r + h * .016 * Math.sin(q * 5 + t * 1.5), g = h * h; gp[i * 3] = Math.cos(q) * rr + dx * g; gp[i * 3 + 1] = y + g * (.045 * Math.cos(q * 5) + .012 * Math.sin(t * 1.9 + q * 2) + dy * .6); gp[i * 3 + 2] = Math.sin(q) * rr; } gg.attributes.position.needsUpdate = true; gg.computeVertexNormals();
     garms.forEach((o, i) => { const s = i ? 1 : -1; o.rotation.set(-.35, 0, s * (.85 + Math.sin(t * 1.15 + .8 + i * .4) * .07 + S.glad * .4)); });
     for (const e of ge) e.scale.set(.92, 1.12 * Math.max(.001, S.lid * (1 - S.glad)), .4); glad.forEach((o) => { const k = Math.max(.001, S.glad); o.scale.set(1, k, k); });
-    const power = wake * (1 + Math.sin(t * 1.7) * .01) * (1 + Math.sin(S.joy * Math.PI) * .12); lamp.position.set(G.position.x, G.position.y + .12, G.position.z + .1); lamp.intensity = 7.5 * power; aura.material.opacity = power * .5; gm.uniforms.k.value = .3 + .7 * Math.min(1.1, power);
-    const u = (t % 9) / 7; dot.visible = u < 1; if (u < 1) { const [x, y] = path(u); dot.position.set((x / 1200 - .5) * .98, (.5 - y / 500) * .41, .002); dot.material.opacity = Math.sin(u * Math.PI) ** .4 * wake; }
+    const power = (1 + Math.sin(t * 1.7) * .01) * (1 + Math.sin(S.joy * Math.PI) * .12); lamp.position.set(G.position.x, G.position.y + .12, G.position.z + .1); lamp.intensity = 7.5 * power; aura.material.opacity = power * .5; gm.uniforms.k.value = .3 + .7 * Math.min(1.1, power);
+    const u = (t % 9) / 7; dot.visible = u < 1; if (u < 1) { const [x, y] = path(u); dot.position.set((x / 1200 - .5) * .98, (.5 - y / 500) * .41, .002); dot.material.opacity = Math.sin(u * Math.PI) ** .4; }
   }
   let rest = 0; const H1 = 1 / 120, step = (dt) => { rest += dt; while (rest >= H1) { tick(H1); rest -= H1; } pose(); }; function draw() { gl.render(scene, cam); }
   let on = false, raf = 0, before = 0, n = 0, slow = 0;
   const loop = (now) => { raf = on ? requestAnimationFrame(loop) : 0; const dt = clamp((now - before) / 1000, 0, .05); before = now; if (++n > 8 && n < 240 && dt > .026 && ++slow === 24 && dpr > 1) { dpr = 1; size(true); } step(dt); draw(); };
   size(true); aim(...HOME); S.pos.copy(S.goal); S.tail.copy(S.pos); pose(); draw(); // drawn once in view, so nothing is prepared mid-entrance
-  if (!still) { S.pos.set(hi + 1.1, Math.min(1.8, top), Z); S.tail.copy(S.pos); pose(); draw(); }
+  // He starts where the still picture has him, so nothing jumps when the live room takes over.
+  if (!still) { aim(...HOME); S.pos.copy(S.goal); S.tail.copy(S.pos); pose(); draw(); }
   return { point, over, smile, size, aim, S, step, draw, play(v) { if (still) return; on = v; if (on && !raf) { before = performance.now(); raf = requestAnimationFrame(loop); } }, leave() { S.by = -99; S.until = S.t + 1.5; } };
 }

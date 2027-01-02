@@ -35,7 +35,7 @@ test("what you can do adds up, and goes into the report", async ({ page }) => {
   const wa = new URL(await page.locator("#keep [data-send=wa]").getAttribute("href"));
   expect(wa.origin + wa.pathname).toBe("https://wa.me/");
   expect(wa.searchParams.get("text")).toContain("₹6.1 lakh less interest");
-  await expect(page.locator("#keep [data-send=wa]")).toHaveText("Share via WhatsApp");
+  await expect(page.locator("#keep [data-send=wa]")).toContainText("Share via WhatsApp");
   expect(wa.searchParams.get("text")).toContain("and pay one extra EMI every year, I\u2019d pay ₹6.1 lakh less interest");
   expect(wa.searchParams.get("text")).toContain("₹75 of every ₹100 I\u2019ve paid on my loan went to interest.");
 });
@@ -58,14 +58,11 @@ test("a phone hands WhatsApp the PDF, and a laptop gets a link that opens the re
   const wa = page.locator("#keep [data-send=wa]"), touch = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
   expect(touch).toBe(info.project.name !== "laptop");
   const how = page.locator("#wa-how");
-  await expect(how).toContainText(touch ? "The PDF goes with the message" : "a link that opens this report");
-  await expect(how).toBeHidden();
-  const tip = page.getByRole("button", { name: "What WhatsApp will send" });
-  await tip.click();
-  await expect(how).toBeVisible();
-  expect(await overflow(page)).toBeLessThanOrEqual(0);
-  await page.keyboard.press("Escape");
-  await expect(how).toBeHidden();
+  await expect(how).toContainText(touch ? "Sends the PDF" : "a link to this report");
+  // Three equal rows, one under the other, each with a line that says what will happen.
+  const rows = await Promise.all((await page.locator(".act").all()).map((r) => r.boundingBox()));
+  expect(rows.length).toBe(3);
+  for (const r of rows) { expect(r.x).toBe(rows[0].x); expect(r.width).toBe(rows[0].width); expect(Math.abs(r.height - rows[0].height)).toBeLessThan(3); }
   if (touch) {
     await wa.click();
     await expect.poll(() => page.evaluate(() => window.shared?.slice(0, 2))).toEqual(["my-loan-check.pdf", "application/pdf"]);
@@ -119,7 +116,7 @@ test("the picture to share has no amounts to leak", async ({ page }) => {
 
 test("the report is emailed to the address you type", async ({ page }, info) => {
   await page.goto("/loan/");
-  await expect(page.locator("#keep [data-how]")).toContainText("you type an address");
+  await expect(page.locator("#keep [data-how]")).toContainText("To any address, once");
   await page.check("#c2");
   await page.click("#keep [data-send=mail]");
   await expect(page.locator("#mail-to")).toBeFocused();
@@ -161,7 +158,7 @@ test("the report is emailed to the address you type", async ({ page }, info) => 
 
 test("closing the email screen while it sends doesn't lose the news", async ({ page }, info) => {
   await page.goto("/loan/");
-  await expect(page.locator("#keep [data-how]")).toContainText("you type an address");
+  await expect(page.locator("#keep [data-how]")).toContainText("To any address, once");
   await page.click("#keep [data-send=mail]");
   await page.fill("#mail-to", `away-${info.project.name.replace(" ", "")}@example.com`);
   await page.mouse.click(8, 8); // outside
@@ -176,7 +173,7 @@ test("closing the email screen while it sends doesn't lose the news", async ({ p
 test("without a sender, the button opens your own email app", async ({ page }) => {
   await page.route("**/api/email", (r) => r.fulfill({ json: { ok: false } }));
   await page.goto("/loan/");
-  await expect(page.locator("#keep [data-how]")).toContainText("your own email app opens");
+  await expect(page.locator("#keep [data-how]")).toContainText("Opens your email app");
   expect(decodeURIComponent(await page.locator("#keep [data-send=mail]").getAttribute("href"))).toMatch(/^mailto:\?subject=My loan check&body=/);
   await expect(page.locator("#keep [data-send=mail]")).not.toHaveAttribute("aria-haspopup");
 });
