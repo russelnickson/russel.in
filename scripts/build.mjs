@@ -46,7 +46,7 @@ const NAMED = facts({ "@type": "WebSite", name: site.name, alternateName: [`${si
 // Every page but the home page opens in the same dark room, then turns to paper for reading. His light is part of the picture.
 const opening = (title, lead, before = "") => `<div class="open ct" data-theme="night"><div class="set" aria-hidden="true"></div><div class="w">{{crumbs}}${before}<h1 class="ct-display">${title}</h1><p class="ct-lead">${lead}</p></div></div>`;
 // The 3D studio. src/studio.js brings it to life.
-const STUDIO = `<div class="set" role="img" aria-label="A dark studio at night: a desk with two screens, a chair left turned, and a city outside the window. Casper, a small ghost in headphones, floats by and lights the room."><picture><source media="(max-width:820px)" srcset="/room/phone-lit.webp"><img src="/room/wide-lit.webp" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas></div>`;
+const STUDIO = `<div class="set" role="img" aria-label="A dark studio at night: a desk with two screens, a chair left turned, and a city outside the window. Casper, a small ghost in headphones, floats by and lights the room."><picture><source media="(max-width:820px)" srcset="/room/phone-lit.webp"><img src="/room/wide-lit.webp" srcset="/room/wide-lit.webp 1x, /room/wide-lit-2x.webp 2x" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas></div>`;
 
 const pages = [];
 function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes", alt = `${site.name}: a dark studio at night, lit by Casper, a small ghost in headphones.`, know = "", steps }, body, asks = ASKS) {
@@ -74,7 +74,7 @@ for (const f of ["mark.svg", "og.jpg", "og-loan.png", "og-casper.jpg", "icon-180
 for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "studio.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 // The 3D studio: the bundle and its still pictures (scripts/room.mjs).
 mkdirSync(`${OUT}/room`);
-for (const f of ["wide-lit", "phone-lit", "band", "band-phone"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
+for (const f of ["wide-lit", "wide-lit-2x", "phone-lit", "band", "band-phone"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
 cpSync("src/room/room.min.js", `${OUT}/room/room.js`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

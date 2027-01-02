@@ -28,9 +28,9 @@ export async function webp(page, png, quality = .76) {
 export const gl = { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] };
 if (process.argv[1].endsWith("room.mjs")) {
   const { chromium } = await import("@playwright/test"), b = await chromium.launch(gl);
-  await Promise.all([["wide", 2080, 760, 1], ["phone", 390, 450, 2]].map(async ([name, w, h, s]) => {
+  await Promise.all([["wide-lit", 2080, 760, 1], ["wide-lit-2x", 2080, 760, 2], ["phone-lit", 390, 450, 2]].map(async ([name, w, h, s]) => {
     const { page, lit } = await stage(b, w, h, s, { centre: true });
-    await lit(); writeFileSync(`src/room/${name}-lit.webp`, await webp(page, await page.screenshot()));
+    await lit(); writeFileSync(`src/room/${name}.webp`, await webp(page, await page.screenshot()));
   }));
   // The quieter pictures behind the title of every other page.
   await Promise.all([["band", 1680, 440, 1, [1.15, 1.45]], ["band-phone", 390, 300, 2, [.95, 1.5]]].map(async ([name, w, h, s, at]) => { const { page, lit } = await stage(b, w, h, s, { at }); await lit(); writeFileSync(`src/room/${name}.webp`, await webp(page, await page.screenshot(), .72)); }));

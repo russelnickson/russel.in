@@ -8,9 +8,13 @@ const can = () => { try { return !!document.createElement("canvas").getContext("
 const casper = (text = "") => { const q = document.getElementById("q"); if (!ask && q) q.focus(); else document.dispatchEvent(new CustomEvent("ask-casper", { detail: text })); };
 ask?.addEventListener("submit", (e) => { e.preventDefault(); const q = ask.elements.askc; casper(q.value.trim()); q.value = ""; });
 
+// Where the mouse was before the room was ready, so he can go to it.
+let last; const track = (e) => { last = e; }; addEventListener("pointermove", track, { passive: true });
+
 async function live() {
-  const { room } = await import("./room/room.js?v=f24bce0f153a"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
-  set.classList.add("live"); set.room = R;
+  const { room } = await import("./room/room.js?v=474d76d3891e"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
+  // Same pose, same sharpness, and he keeps still until the swap is over, so there is never a blurred or doubled Casper.
+  await R.warm(); set.classList.add("live"); await new Promise((done) => setTimeout(done, 300));
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, inside = ([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1, free = (e) => !e.target.closest?.("a,button,input,textarea,label,dialog,.cs-dock,.log");
   // He drifts after the cursor, or towards a touch. Press him and his chat opens.
   addEventListener("pointermove", (e) => { const p = at(e); if (!inside(p)) return; R.point(...p); canvas.style.cursor = hero.style.cursor = free(e) && R.over(...p) ? "pointer" : ""; }, { passive: true });
@@ -22,7 +26,9 @@ async function live() {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .02 }).observe(set);
   document.addEventListener("visibilitychange", go); calm.addEventListener("change", go);
   canvas.addEventListener("webglcontextlost", () => { R.play(false); still(); });
-  go();
+  // A quick dash across and back, then over to the mouse if it's in the room.
+  R.greet(); removeEventListener("pointermove", track); if (last?.pointerType === "mouse" && inside(at(last))) R.point(...at(last));
+  go(); set.room = R;
 }
 if (calm.matches || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType) || !can()) still();
 else { const start = () => live().catch(still); document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); }

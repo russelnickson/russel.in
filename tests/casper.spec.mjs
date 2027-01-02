@@ -79,7 +79,7 @@ test("a question typed in the studio opens his chat with the answer", async ({ p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   // He is in the first picture, so someone who scrolls at once has still met him.
-  expect(await page.locator(".set img").evaluate((i) => i.currentSrc)).toMatch(/-lit\.webp$/);
+  expect(await page.locator(".set img").evaluate((i) => i.currentSrc)).toMatch(/-lit(-2x)?\.webp$/);
   expect(await axe(page)).toEqual([]);
   await page.getByRole("textbox", { name: "Ask Casper" }).fill("How is Loan check built?");
   await page.keyboard.press("Enter");

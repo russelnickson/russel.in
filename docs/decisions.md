@@ -68,3 +68,4 @@ What was chosen and why, newest last.
 | D62 | 2 Jan 2027 | Casper is in the first picture the page shows, not brought in by the 3D room | Someone who scrolls at once would miss him |
 | D63 | 2 Jan 2027 | Pages for running the site are only on GitHub. Single lines can be kept there too | Visitors don't need them. The old addresses lead to GitHub | <!-- admin -->
 | D64 | 2 Jan 2027 | The ring round a button shows for people using a keyboard, not after a tap | On a phone it was only an orange box round Casper |
+| D65 | 2 Jan 2027 | The live room replaces the picture in the same pose and at a sharpness chosen before it shows. Then Casper makes one quick dash, and goes to the cursor or the touch | The change looked hazy. The dash shows people that he moves |

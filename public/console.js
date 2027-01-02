@@ -1,6 +1,6 @@
 // Russel's console: what Casper knows, how he speaks, his tests, and what people said. Nothing here works without signing in (functions/api/console.js).
 // Everything that comes back is shown as text, never as HTML.
-import { room } from "./casper.js?v=f24bce0f153a";
+import { room } from "./casper.js?v=474d76d3891e";
 const root = document.getElementById("con");
 const el = (tag, o = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(o)) k in n && k !== "list" ? (n[k] = v) : n.setAttribute(k, v); n.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false)); return n; };
 const post = (b) => fetch("/api/console", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });

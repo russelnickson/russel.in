@@ -4,6 +4,8 @@ What changed on russel.in, newest first.
 
 ## 2 January 2027
 
+- Casper dashes across the room and back when he first sees you, then comes to your cursor or your touch.
+- The home page is sharp from the start, with no blur as the room comes to life.
 - The PDF, WhatsApp and email buttons are three equal rows, and each says what will happen.
 - On a phone, the box you type in stays in sight when you chat with Casper.
 - Casper is there the moment the home page opens.
