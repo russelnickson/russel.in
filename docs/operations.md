@@ -128,7 +128,7 @@ Then `npm run build`. CI refuses a studio whose bundle doesn't match its source.
 
 The live check also runs every morning. It opens the home page and every app, with its docs, help and dev pages. If one of them or the version is wrong, it opens one issue labelled `outage`, and closes it when the site is well again.
 
-Every Monday, `.github/workflows/links.yml` looks for pages on other sites that we point at and that have gone. If one has, it fails, and GitHub emails the owner. Put a new source in its place, or take the claim out.
+Every Monday, `.github/workflows/links.yml` looks for pages on other sites that we point at and that have gone. If one has, it fails, and GitHub emails the owner. Put a new source in its place, or take the claim out. If it opens fine in a browser, the site is only shy of robots: add it to `SHY` in `scripts/links.mjs`.
 
 GitHub pauses scheduled checks in a public repository after 60 days with no activity. Switch it back on in the Actions tab.
 
