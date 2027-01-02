@@ -1,6 +1,6 @@
 // "Email it to me", for any app. Put {{email}} at the end of its page and a mailto link with data-send="mail" where it's offered.
 // If the sender isn't connected, those links keep opening the visitor's own email app.
-import { drawer } from "./casper.js?v=f24bce0f153a";
+import { drawer } from "./casper.js?v=f0466f92b007";
 const $ = (i) => document.getElementById(i);
 export function toast(text, act) {
   document.querySelector(".toast")?.remove();

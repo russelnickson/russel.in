@@ -17,6 +17,7 @@ Update this in every pull request.
 - 1 January 2027: the new look, step 4. Every page opens in the studio, Casper's page is the live studio, and the words no longer say "I".
 - 1 January 2027: the new look, step 5. Page load, search, AI answers, sharing pictures, and checks for all of them.
 - 1 January 2027: the new look, step 6. The whole procedure is in `docs/sop.md`.
+- 2 January 2027: a sharp, steady start to the home page, and a quick dash from Casper that shows he moves.
 
 ## Next
 

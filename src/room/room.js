@@ -115,15 +115,22 @@ export function room(canvas, { still = false, small = false, centre = false } = 
   const aim = (x, y) => { x = clamp(x, lo, hi); S.goal.set(x, clamp(y, Math.min(low(x), top), top), Z); };
 
   // ---- life. Slow springs for anything with weight, easing for everything else.
-  const S = { t: 5.2, goal: new V3(), pos: new V3(), vel: new V3(), tail: new V3(), tv: new V3(), by: -99, yaw: 0, pitch: 0, roll: 0, lid: 1, glad: 0, joy: 0, until: 12.2, look: 0, blink: 9, nextBlink: 8.7 }, led = () => S.t - S.by < 6;
+  const S = { t: 5.2, goal: new V3(), pos: new V3(), vel: new V3(), tail: new V3(), tv: new V3(), by: -99, yaw: 0, pitch: 0, roll: 0, lid: 1, glad: 0, joy: 0, until: 12.2, look: 0, blink: 9, nextBlink: 8.7, dash: -1, want: null }, led = () => S.t - S.by < 6;
   const HOME = [.78, 1.5], SPOTS = [HOME, [1.15, 1.25], [.35, 1.68], [-.5, 1.62], [.9, 1.75], [-.2, 1.5]];
-  function point(x, y) { const p = toWorld(x, y); if (!p) return; S.by = S.t; if (Math.hypot(p.x - S.pos.x, p.y - .16 - S.pos.y) > .2) aim(p.x, p.y - .16); }
+  // Once, when he's first seen: a quick dash across the room and back, so people notice he can move. A cursor or a touch meanwhile is where he goes next.
+  const DASH = [.62, 1.55];
+  function dash(h) {
+    const was = S.dash; S.dash += h;
+    if (was === 0) { aim(-1.1, 1.72); S.joy = 1; } else if (was < DASH[0] && S.dash >= DASH[0]) aim(...HOME);
+    if (S.dash >= DASH[1]) { S.dash = -1; S.until = S.t + 2.5; if (S.want) point(...S.want); }
+  }
+  function point(x, y) { if (S.dash >= 0) { S.want = [x, y]; return; } const p = toWorld(x, y); if (!p) return; S.by = S.t; if (Math.hypot(p.x - S.pos.x, p.y - .16 - S.pos.y) > .2) aim(p.x, p.y - .16); }
   const over = (x, y) => { ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), cam); return ray.intersectObjects([ghost, ...garms], false).length > 0; }, smile = () => { S.joy = 1; };
   const ease = (k, v, rate, h) => (S[k] += (v - S[k]) * (1 - Math.exp(-rate * h))), F = new V3(), spring = (p, v, to, k, c, h) => { F.copy(to).sub(p).multiplyScalar(k).addScaledVector(v, -c); v.addScaledVector(F, h); p.addScaledVector(v, h); };
   let turn = 0;
   function tick(h) {
-    S.t += h; if (!led() && S.t > S.until) { aim(...SPOTS[++turn % SPOTS.length]); S.until = S.t + 7 + Math.random() * 4; }
-    spring(S.pos, S.vel, S.goal, led() ? 9 : 1.6, led() ? 6 : 2.5, h); spring(S.tail, S.tv, S.pos, 45, 11, h);
+    S.t += h; if (S.dash >= 0) dash(h); else if (!led() && S.t > S.until) { aim(...SPOTS[++turn % SPOTS.length]); S.until = S.t + 7 + Math.random() * 4; }
+    const quick = S.dash >= 0; spring(S.pos, S.vel, S.goal, quick ? 34 : led() ? 9 : 1.6, quick ? 9.5 : led() ? 6 : 2.5, h); spring(S.tail, S.tv, S.pos, 45, 11, h);
     ease("yaw", clamp(-S.pos.x * .22 + S.vel.x * .45, -.6, .6), 3, h); ease("pitch", clamp(-S.vel.y * .14, -.2, .2), 3, h); ease("roll", clamp(-S.vel.x * .16, -.22, .22), 4, h);
     S.joy = Math.max(0, S.joy - h / 1.8); ease("glad", S.joy > .1 ? 1 : 0, 10, h); if (S.t > S.nextBlink) { S.blink = 0; S.nextBlink = S.t + 3 + Math.random() * 4; } S.blink += h / .24; ease("lid", S.blink < 1 ? 1 - Math.sin(S.blink * Math.PI) ** .7 * .94 : 1, 60, h);
   }
@@ -139,10 +146,13 @@ export function room(canvas, { still = false, small = false, centre = false } = 
     const u = (t % 9) / 7; dot.visible = u < 1; if (u < 1) { const [x, y] = path(u); dot.position.set((x / 1200 - .5) * .98, (.5 - y / 500) * .41, .002); dot.material.opacity = Math.sin(u * Math.PI) ** .4; }
   }
   let rest = 0; const H1 = 1 / 120, step = (dt) => { rest += dt; while (rest >= H1) { tick(H1); rest -= H1; } pose(); }; function draw() { gl.render(scene, cam); }
-  let on = false, raf = 0, before = 0, n = 0, slow = 0;
-  const loop = (now) => { raf = on ? requestAnimationFrame(loop) : 0; const dt = clamp((now - before) / 1000, 0, .05); before = now; if (++n > 8 && n < 240 && dt > .026 && ++slow === 24 && dpr > 1) { dpr = 1; size(true); } step(dt); draw(); };
-  size(true); aim(...HOME); S.pos.copy(S.goal); S.tail.copy(S.pos); pose(); draw(); // drawn once in view, so nothing is prepared mid-entrance
-  // He starts where the still picture has him, so nothing jumps when the live room takes over.
-  if (!still) { aim(...HOME); S.pos.copy(S.goal); S.tail.copy(S.pos); pose(); draw(); }
-  return { point, over, smile, size, aim, S, step, draw, play(v) { if (still) return; on = v; if (on && !raf) { before = performance.now(); raf = requestAnimationFrame(loop); } }, leave() { S.by = -99; S.until = S.t + 1.5; } };
+  let on = false, raf = 0, before = 0, age = 0;
+  const loop = (now) => { raf = on ? requestAnimationFrame(loop) : 0; const dt = clamp((now - before) / 1000, 0, .05); before = now; age += dt; step(dt * sm(0, .35, age)); draw(); }; // he sets off gently from the pose in the still picture
+  // Before the room is shown: draw a few frames out of sight and time them, so the sharpness is settled once and never changes in view.
+  const px = new Uint8Array(4), timed = () => new Promise((done) => requestAnimationFrame(() => { const t = performance.now(), c = gl.getContext(); draw(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, px); done(performance.now() - t); }));
+  // The first two carry the setting up, so they don't count. One very slow frame after that is answer enough.
+  const warm = async () => { await timed(); await timed(); const ms = []; while (ms.length < 5) { ms.push(await timed()); if (ms.at(-1) > 60) break; } if (ms.sort((a, b) => a - b)[ms.length >> 1] > 20 && dpr > 1.25) { dpr = 1.25; size(true); } };
+  // He starts in the very pose the still picture has him in, so nothing jumps when the live room takes over.
+  size(true); aim(...HOME); S.pos.copy(S.goal); S.tail.copy(S.pos); S.yaw = -S.pos.x * .22; pose(); draw();
+  return { point, over, smile, size, aim, S, step, draw, warm, play(v) { if (still) return; on = v; if (on && !raf) { before = performance.now(); raf = requestAnimationFrame(loop); } }, greet() { S.dash = 0; }, leave() { S.want = null; S.by = -99; S.until = S.t + 1.5; } };
 }
