@@ -21,10 +21,10 @@ Casper can't see your Loan check numbers.
 - **Share via WhatsApp:** on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a "#", a part browsers don't send to any server. Nothing goes until you send it, and it goes to whoever you choose.
 - **Email it to me:** you type an email address. Your numbers and that address go to this site's server, which writes the report, makes the PDF and hands both to [Resend](https://resend.com/security/gdpr), the service that delivers it. Neither one is saved here, and there's no mailing list. Resend keeps a copy of the email for 30 days, where Russel could see it, and then it's deleted. If you'd rather not, choose "Use your own email app instead". If sending is switched off, the button opens your own email app.
 - **Message Russel:** this opens a WhatsApp chat. He'll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. It's used to answer you, and deleted if you ask.
-- **Copy a link with my numbers:** the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a "#", so they aren't sent to this site's server.
+- **Copy a link:** the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a "#", so they aren't sent to this site's server.
 - **Get the PDF:** it's made on your device. Nothing is uploaded.
 - **Rate an app:** your rating is saved when you tap it. If you add a choice or a note, that's saved too. They're kept with the day and the app's name, and nothing about who you are. They're deleted after a year. Your loan numbers are never added. Please don't put private details in a note. There's no way to tell which rating is yours, so it can't be found and deleted later.
-- **Make a picture to share:** the picture shows a share out of ₹100. It never has your amounts.
+- **Make a picture:** the picture shows a share out of ₹100. It never has your amounts.
 
 ## Cookies and tracking
 

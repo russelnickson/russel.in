@@ -78,7 +78,8 @@ test("on the home page his card answers a question, and the small one stays down
 test("a question typed in the studio opens his chat with the answer", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".set.still .lit img")).toBeVisible();
+  // He is in the first picture, so someone who scrolls at once has still met him.
+  expect(await page.locator(".set img").evaluate((i) => i.currentSrc)).toMatch(/-lit\.webp$/);
   expect(await axe(page)).toEqual([]);
   await page.getByRole("textbox", { name: "Ask Casper" }).fill("How is Loan check built?");
   await page.keyboard.press("Enter");
@@ -123,4 +124,42 @@ test("his panel closes with the x, a tap outside, and a pull down on a phone", a
   const top = await panel.boundingBox();
   await page.mouse.move(top.x + 150, top.y + 12); await page.mouse.down(); await page.mouse.move(top.x + 150, top.y + 160, { steps: 4 }); await page.mouse.up();
   await expect(panel).toBeHidden();
+});
+
+test("with a phone keyboard up, the box you type in shows and nothing overlaps", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phones only");
+  // The browser here has no keyboard, so the visible part of the page is made shorter, the way a phone does it.
+  await page.addInitScript(() => { const d = Object.getOwnPropertyDescriptor(VisualViewport.prototype, "height"); window.kb = 0; Object.defineProperty(VisualViewport.prototype, "height", { get() { return d.get.call(this) - window.kb; } }); });
+  await page.goto("/help");
+  await page.getByRole("button", { name: "Ask Casper" }).click();
+  await page.evaluate(() => visualViewport.dispatchEvent(new Event("resize")));
+  await page.locator("#q").tap();
+  await page.evaluate(() => { window.kb = Math.round(innerHeight * .46); visualViewport.dispatchEvent(new Event("resize")); });
+  const panel = page.locator(".cs-panel"), seen = await page.evaluate(() => visualViewport.height);
+  await expect(panel).toHaveClass(/typing/);
+  const good = async () => {
+    const box = await page.locator(".say2").boundingBox(), view = await page.locator(".cs-view").boundingBox(), top = await page.locator(".cs-top").boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(seen);
+    expect(view.y + view.height).toBeLessThanOrEqual(box.y);
+    expect(view.y).toBeGreaterThanOrEqual(top.y + top.height - 1);
+    expect(view.height).toBeGreaterThan(90);
+  };
+  await good();
+  await page.fill("#q", "Big EMI or small EMI?"); await page.keyboard.press("Enter");
+  await expect(page.locator(".msg.casper")).toContainText("pretend answer");
+  await good();
+});
+
+test("after a tap there is no ring round him, and with the keyboard there is", async ({ page }) => {
+  await page.goto("/help");
+  const btn = page.locator(".cs-btn"), ring = () => btn.evaluate((b) => getComputedStyle(b).outlineStyle);
+  await page.locator(".site-foot").scrollIntoViewIfNeeded();
+  await btn.click();
+  await page.fill("#q", "hello"); // typing is what makes a phone draw the ring afterwards
+  await page.locator(".cs-panel").getByRole("button", { name: "Close" }).click();
+  await expect(btn).toBeFocused();
+  expect(await ring()).toBe("none");
+  await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
+  await expect(btn).toBeFocused();
+  expect(await ring()).toBe("solid");
 });

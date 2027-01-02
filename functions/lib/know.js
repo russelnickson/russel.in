@@ -147,7 +147,7 @@ export const PARTS = [
   "url": "/help/loan#can-i-save-or-share-my-numbers-as-a-link",
   "source": "Help with Loan check",
   "title": "Can I save or share my numbers as a link?",
-  "text": "Yes. Tap \"Copy a link with my numbers\". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn’t replace the numbers saved on that device unless something is changed."
+  "text": "Yes. Tap \"Copy a link\". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn’t replace the numbers saved on that device unless something is changed."
  },
  {
   "app": "Loan check",
@@ -168,7 +168,7 @@ export const PARTS = [
   "url": "/docs/casper#what-he-knows",
   "source": "How Casper works",
   "title": "What he knows",
-  "text": "- Everything in the docs and help pages on this site, for every app. - Notes Russel has checked: how he looks at things, and facts from his reading, each with its source. Read the first set. For each question he gets the few that fit best, not the whole lot. His notes are added to and fixed in a private console, and only the ones marked as live reach you."
+  "text": "- Everything in the docs and help pages on this site, for every app. - Notes Russel has checked: how he looks at things, and facts from his reading, each with its source. Read the first set. For each question he gets the few that fit best, not the whole lot. Each note is checked by Russel before it reaches you."
  },
  {
   "app": "Casper",
@@ -308,7 +308,7 @@ export const PARTS = [
   "url": "/docs/privacy#when-something-else-leaves-your-device",
   "source": "Privacy",
   "title": "When something else leaves your device",
-  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to this site’s server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. Neither one is saved here, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where Russel could see it, and then it’s deleted. If you’d rather not, choose \"Use your own email app instead\". If sending is switched off, the button opens your own email app. - Message Russel: this opens a WhatsApp chat. He’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. It’s used to answer you, and deleted if you ask. - Copy a link with my numbers: the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a \" \", so they aren’t se"
+  "text": "- Share via WhatsApp: on a phone, this hands your own WhatsApp the PDF and a short message. On a computer, the message has a link that opens your report. Your loan numbers are inside that link, so whoever has it can see them. They come after a \" \", a part browsers don’t send to any server. Nothing goes until you send it, and it goes to whoever you choose. - Email it to me: you type an email address. Your numbers and that address go to this site’s server, which writes the report, makes the PDF and hands both to Resend, the service that delivers it. Neither one is saved here, and there’s no mailing list. Resend keeps a copy of the email for 30 days, where Russel could see it, and then it’s deleted. If you’d rather not, choose \"Use your own email app instead\". If sending is switched off, the button opens your own email app. - Message Russel: this opens a WhatsApp chat. He’ll see your number, your WhatsApp name and what you write. Your loan report is added only if you tick the box. It’s used to answer you, and deleted if you ask. - Copy a link: the link opens Loan check with your numbers and ticks. Anyone who has it can see them. They come after a \" \", so they aren’t sent to this site’"
  },
  {
   "app": "",
@@ -343,7 +343,7 @@ export const PARTS = [
   "url": "/docs/data#everything-else",
   "source": "Where the data lives",
   "title": "Everything else",
-  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and Russel, in his Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Russel A message you send Russel WhatsApp, on his phone and yours Until one of us deletes it You and him Visits from a tagged link: the day, the page, where it was posted, and a total A Cloudflare database One year Russel, as totals Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Russel, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. Russel sees totals, not people The code and these docs GitHub For good Everyone Casper’s notes, his tests and how he speaks A Cloudflare database Until they’re changed Russel. The notes marked live reach you through his answers The way in to the console: Russel’s address, codes and sign-ins, all scrambled A Cloudflare database Codes for 10 minutes, a sign-in for 14 days Nobody can read them b"
+  "text": "What Where it sits How long Who can see it An emailed report, with the address it went to Resend, the service that delivers it 30 days The person who gets it, and Russel, in his Resend account Your rating, and a note if you write one A Cloudflare database, with the day and the app. No name, IP address or device One year Russel A message you send Russel WhatsApp, on his phone and yours Until one of us deletes it You and him Visits from a tagged link: the day, the page, where it was posted, and a total A Cloudflare database One year Russel, as totals Visits: the page, country, type of device and where you came from Cloudflare Web Analytics, with no cookies Set by Cloudflare Russel, as totals Technical details, such as your IP address Cloudflare, which hosts the site Set by Cloudflare Cloudflare. Russel sees totals, not people The code and these docs GitHub For good Everyone Casper’s notes, his tests and how he speaks A Cloudflare database Until they’re changed Russel. The notes marked live reach you through his answers Keys Cloudflare’s secret store Until they’re changed Nobody can read them back"
  },
  {
   "app": "",
@@ -364,7 +364,7 @@ export const PARTS = [
   "url": "/docs/architecture#where-things-are",
   "source": "How it’s built",
   "title": "Where things are",
-  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/pdf.js , src/paper.js A one-page PDF in the site’s look, for any app, and its preview. The email uses the same one src/report-parts.js The font and drawings a report needs. Made by scripts/report-parts.py src/feedback.js The feedback box, for any app src/from.js Counts a visit from a tagged link, on every page src/casper.js Casper on the page: his moods, the chat, and the small one in the corner src/console.js The private console at /console . See Running it db/ The tables: feedback, visits from tagged links, and Casper’s notes, tests and sign-ins functions/api/ The server parts: Casper, his console, sending a report, saving feedback, and counting tagged links functions/lib/ casper.js is Casper’s rules and how he finds his notes. The build writes the others: what he was built knowing, which apps have a report to send, and what each feedback box offers src/style.css One stylesheet: colours, type and every component src/asset"
+  "text": "Path What src/apps/<app>/ Everything about one app. See Adding an app src/pages/ The home, docs, dev, help and not-found pages src/help.md Questions about the whole site src/find.js The find box on Docs, Dev and Help src/send.js \"Email it to me\", for any app src/pdf.js , src/paper.js A one-page PDF in the site’s look, for any app, and its preview. The email uses the same one src/report-parts.js The font and drawings a report needs. Made by scripts/report-parts.py src/feedback.js The feedback box, for any app src/from.js Counts a visit from a tagged link, on every page src/casper.js Casper on the page: his moods, the chat, and the small one in the corner db/ The tables: feedback, visits from tagged links, and Casper’s notes, tests and sign-ins functions/api/ The server parts: Casper, sending a report, saving feedback, and counting tagged links functions/lib/ casper.js is Casper’s rules and how he finds his notes. The build writes the others: what he was built knowing, which apps have a report to send, and what each feedback box offers src/style.css One stylesheet: colours, type and every component src/assets/ Fonts, the wordmarks, Casper and the sharing pictures src/room/ The 3D stu"
  },
  {
   "app": "",
@@ -385,6 +385,6 @@ export const PARTS = [
   "url": "/docs/architecture#how-it-goes-live",
   "source": "How it’s built",
   "title": "How it goes live",
-  "text": "See Running it."
+  "text": ""
  }
 ];

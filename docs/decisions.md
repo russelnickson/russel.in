@@ -34,8 +34,8 @@ What was chosen and why, newest last.
 | D28 | 1 Jan 2027 | The AI twin is now Casper, a small ghost who speaks for Russel. This replaces D10's name and look, and keeps D11 to D13 | People talk to someone kind more easily than to a tool |
 | D29 | 1 Jan 2027 | Casper is our own drawing, with no film art, lines or tagline | The name belongs to a well-known film character, and its owner holds trademarks. Changing the name later touches one folder |
 | D30 | 1 Jan 2027 | Casper numbers his sources, and the code takes quotation marks off words that aren't in his notes | An AI can sound sure and be wrong. You should be able to check |
-| D31 | 1 Jan 2027 | What he knows lives in the database, edited in a private console | A note can be fixed in a minute, without a release |
-| D32 | 1 Jan 2027 | The way in to the console is a code sent by email, with no password | There's nothing to remember or leak, and it uses the sender we already have |
+| D31 | 1 Jan 2027 | What he knows lives in the database, edited in a private console | A note can be fixed in a minute, without a release | <!-- admin -->
+| D32 | 1 Jan 2027 | The way in to the console is a code sent by email, with no password | There's nothing to remember or leak, and it uses the sender we already have | <!-- admin -->
 | D33 | 1 Jan 2027 | The judge of his tests is a different maker's model | Whoever did the work shouldn't be the one who checks it |
 | D34 | 1 Jan 2027 | Small movements only: they never block a tap, and they stop if your device asks for less motion | They should be felt, not noticed |
 | D35 | 1 Jan 2027 | The site is called Tinker Labs, with the line "Experiments in AI, architecture, and systems by Russel". The lit dot moves to the i in Tinker | It says what this is: things are tried, and the working is shown. It leaves room for more than money apps |
@@ -63,4 +63,8 @@ What was chosen and why, newest last.
 | D57 | 1 Jan 2027 | Every page tells search engines and AI tools what it is in schema.org form, and `/llms.txt` holds the apps and help in plain text. Both are written by the build from the page itself | Nobody has to remember it for a new app, and it can't say something the page doesn't. No proof yet that AI tools read llms.txt, but it costs nothing |
 | D58 | 1 Jan 2027 | On a slow connection (2G or 3G) the studio stays a picture | The 3D room is about 200 KB to fetch. The words and the apps matter more |
 | D59 | 1 Jan 2027 | The check before every merge also covers titles, descriptions, sharing pictures, the sitemap and page weight (260 KB before compression). Links to other sites are checked every Monday | What isn't checked drifts |
-| D60 | 1 Jan 2027 | One procedure, [Step by step](sop.md), from a question to looking after a live app, with a "done when" for each step | So the tenth app gets the same care as the first, whoever builds it |
+| D60 | 1 Jan 2027 | One procedure, [Step by step](sop.md), from a question to looking after a live app, with a "done when" for each step | So the tenth app gets the same care as the first, whoever builds it | <!-- admin -->
+| D61 | 2 Jan 2027 | Each way to take a report away is a row with its own line of explanation. The tooltip is gone. This changes D40 | A question mark beside one button made the three uneven, and hid what people need to know |
+| D62 | 2 Jan 2027 | Casper is in the first picture the page shows, not brought in by the 3D room | Someone who scrolls at once would miss him |
+| D63 | 2 Jan 2027 | Pages for running the site are only on GitHub. Single lines can be kept there too | Visitors don't need them. The old addresses lead to GitHub | <!-- admin -->
+| D64 | 2 Jan 2027 | The ring round a button shows for people using a keyboard, not after a tap | On a phone it was only an orange box round Casper |

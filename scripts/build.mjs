@@ -34,7 +34,9 @@ const ASKS = ["What has Russel built so far?", "Big EMI or small EMI?", "Is my p
 // What a page is, in the form search engines and AI answers read (schema.org). It only ever repeats what the page says.
 const BY = { "@type": "Person", name: "Russel Nickson" };
 const facts = (o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replaceAll("<", "\\u003c")}</script>\n`;
-const trail = (...steps) => facts({ "@type": "BreadcrumbList", itemListElement: steps.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site.url}${path}` })) });
+// The way back, at the top of every inner page. The same steps, in schema.org form, go to search engines.
+const crumbs = (steps) => steps ? `<nav class="crumbs" aria-label="Breadcrumb"><ol>${steps.map(([name, path], i) => `<li>${i === steps.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${path}">${esc(name)}</a>`}</li>`).join("")}</ol></nav>` : "";
+const trail = (steps) => facts({ "@type": "BreadcrumbList", itemListElement: steps.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site.url}${path}` })) });
 // Pages for people who build, kept out of search engines: they'd compete with the pages a visitor is looking for.
 const quiet = (path) => path.startsWith("/dev") || site.quiet.includes(path);
 
@@ -42,12 +44,13 @@ const quiet = (path) => path.startsWith("/dev") || site.quiet.includes(path);
 const NAMED = facts({ "@type": "WebSite", name: site.name, alternateName: [`${site.name} by Russel Nickson`, "russel.in"], url: `${site.url}/`, description: site.line, inLanguage: "en-GB", author: BY });
 
 // Every page but the home page opens in the same dark room, then turns to paper for reading. His light is part of the picture.
-const opening = (title, lead, before = "") => `<div class="open ct" data-theme="night"><div class="set" aria-hidden="true"></div><div class="w">${before}<h1 class="ct-display">${title}</h1><p class="ct-lead">${lead}</p></div></div>`;
+const opening = (title, lead, before = "") => `<div class="open ct" data-theme="night"><div class="set" aria-hidden="true"></div><div class="w">{{crumbs}}${before}<h1 class="ct-display">${title}</h1><p class="ct-lead">${lead}</p></div></div>`;
 // The 3D studio. src/studio.js brings it to life.
-const STUDIO = `<div class="set" role="img" aria-label="A dark studio at night: a desk with two screens, a chair left turned, and a city outside the window. Casper, a small ghost in headphones, floats by and lights the room."><picture class="dark"><source media="(max-width:820px)" srcset="/room/phone-dark.webp"><img src="/room/wide-dark.webp" fetchpriority="high" alt=""></picture><picture class="lit"><source media="(max-width:820px)"><img alt=""></picture><canvas aria-hidden="true"></canvas></div>`;
+const STUDIO = `<div class="set" role="img" aria-label="A dark studio at night: a desk with two screens, a chair left turned, and a city outside the window. Casper, a small ghost in headphones, floats by and lights the room."><picture><source media="(max-width:820px)" srcset="/room/phone-lit.webp"><img src="/room/wide-lit.webp" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas></div>`;
 
 const pages = [];
-function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes", alt = `${site.name}: a dark studio at night, lit by Casper, a small ghost in headphones.`, know = "" }, body, asks = ASKS) {
+function page(path, { title, description, theme = "day", script, image = "/og.jpg", index = "yes", dock = "yes", alt = `${site.name}: a dark studio at night, lit by Casper, a small ghost in headphones.`, know = "", steps }, body, asks = ASKS) {
+  if (steps) { steps = [["Home", "/"], ...steps]; know += trail(steps); }
   const here = ([, href]) => (path === href || (href.length > 3 && path.startsWith(href.replace(/\/$/, "") + "/")) ? ' aria-current="page"' : "");
   const html = `<!DOCTYPE html>
 <html lang="en-GB" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -56,7 +59,7 @@ function page(path, { title, description, theme = "day", script, image = "/og.jp
 ${path === "/" ? NAMED : ""}${know}<meta name="theme-color" content="#07090e"><link rel="icon" href="/mark.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest">${body.includes('class="open') || body.includes("{{open}}") ? '<link rel="preload" as="image" href="/room/band-phone.webp" media="(max-width:820px)" fetchpriority="high"><link rel="preload" as="image" href="/room/band.webp" media="(min-width:821px)" fetchpriority="high">' : ""}<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script type="module" src="/from.js"></script><script type="module" src="/casper.js"></script>${script ? `<script type="module" src="${script}"></script>` : ""}</head>
 <body class="ct" data-theme="${theme}"${dock === "no" ? ' data-casper="no"' : ""} data-asks="${esc(JSON.stringify(asks))}"><a class="skip" href="#main">Skip to the page</a>
 <div class="w site-head"><header class="ct-header" data-theme="night"><a href="/" aria-label="${site.name}, home">${svg("word-tinker")}</a><nav aria-label="Main">${site.nav.map((n) => `<a href="${n[1]}"${here(n)}>${n[0]}</a>`).join("")}</nav></header></div>
-<div id="main">${fill(body).trim()}</div>
+<div id="main">${fill(body).replace("{{crumbs}}", () => crumbs(steps)).trim()}</div>
 <div class="ct site-foot" data-theme="night"><div class="w"><footer class="ct-footer"><div><a href="/" aria-label="${site.url.split("//")[1]}, home">${svg("word-address")}</a><p class="ct-small ct-muted">${site.close}</p></div><ul>${site.nav.map((n) => `<li><a href="${n[1]}">${n[0]}</a></li>`).join("")}<li><a href="/docs/privacy">Privacy</a></li><li><a href="${site.repo}">GitHub</a></li></ul></footer></div></div>
 </body></html>
 `;
@@ -71,7 +74,7 @@ for (const f of ["mark.svg", "og.jpg", "og-loan.png", "og-casper.jpg", "icon-180
 for (const f of ["style.css", "find.js", "send.js", "paper.js", "pdf.js", "report-parts.js", "feedback.js", "from.js", "studio.js", "console.js", "_headers", "_redirects"]) cpSync(`src/${f}`, `${OUT}/${f}`);
 // The 3D studio: the bundle and its still pictures (scripts/room.mjs).
 mkdirSync(`${OUT}/room`);
-for (const f of ["wide-dark", "wide-lit", "phone-dark", "phone-lit", "band", "band-phone"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
+for (const f of ["wide-lit", "phone-lit", "band", "band-phone"]) cpSync(`src/room/${f}.webp`, `${OUT}/room/${f}.webp`);
 cpSync("src/room/room.min.js", `${OUT}/room/room.js`);
 
 const id = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -81,10 +84,10 @@ const html = (md) => curl(marked.parse(md).replace(/<code>\{\{/g, "<code>&#123;&
  
   .replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${id(t.replace(/<[^>]+>|&[a-z#0-9]+;/g, ""))}">${t}</h2>`)
   .replace(/href="(?:\.\.\/)*src\/apps\/([a-z0-9-]+)\/(docs|help|dev)\.md(#[^"]*)?"/g, (_, s, k, h = "") => `href="/${k}/${s}${h}"`)
-  .replace(/href="([a-z0-9-]+)\.md(#[^"]*)?"/g, (_, s, h = "") => `href="/docs/${s}${h}"`)
+  .replace(/href="([a-z0-9-]+)\.md(#[^"]*)?"/g, (_, s, h = "") => `href="${Object.values(site.docs).flat().includes(s) ? `/docs/${s}${h}` : `${site.repo}/blob/main/docs/${s}.md${h}`}"`)
   .replace(/<table>/g, '<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>").replace(/<pre>/g, '<pre tabindex="0">');
-// A Markdown page is "# title", a one-line summary, then the rest.
-const md = (file) => { const [, title, lead, rest] = curl(read(file, "utf8")).match(/^# (.+)\n\n(.+)\n\n([\s\S]*)$/); return { file, title, lead, rest }; };
+// A Markdown page is "# title", a one-line summary, then the rest. A line that ends in <!-- admin --> is for whoever runs the site: it stays on GitHub and isn't shown here.
+const md = (file) => { const [, title, lead, rest] = curl(read(file, "utf8").replace(/^.*<!-- admin -->\n/gm, "")).match(/^# (.+)\n\n(.+)\n\n([\s\S]*)$/); return { file, title, lead, rest }; };
 const sections = (rest) => rest.split(/^## /m).slice(1).map((s) => [s.slice(0, s.indexOf("\n")).trim(), s.slice(s.indexOf("\n")).trim()]);
 
 // Apps: every folder in src/apps. Its docs.md, help.md and dev.md become /docs/<app>, /help/<app> and /dev/<app>.
@@ -101,41 +104,50 @@ const tabs = (a, on) => `<nav class="tabs" aria-label="${esc(a.name)}"><a href="
 const askMe = (text) => `<h2 class="ct-heading">Still stuck?</h2><p class="ct-lead">Say what you were trying to do, and what looked wrong. It opens WhatsApp, so Russel will see your number.</p><div class="pair"><a class="ct-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${svg("whatsapp")}Message Russel</a><a class="ct-btn quiet" href="${site.repo}/issues">Report a bug on GitHub</a></div>`;
 const find = `<div class="find" hidden><label for="find">Find something</label><input id="find" type="search" autocomplete="off"><p class="ct-small" id="find-n" role="status"></p><ul class="rows" id="find-r"></ul></div>`;
 
+const HUB = { docs: ["Docs", "/docs/"], help: ["Help", "/help"], dev: ["Dev", "/dev"] };
 for (const a of apps) {
   const { meta, body } = parse(read(`src/apps/${a.slug}/index.html`, "utf8"));
-  meta.know = facts({ "@type": "WebApplication", name: a.name, url: `${site.url}/${a.slug}/`, description: meta.description, applicationCategory: a.category, operatingSystem: "Any", browserRequirements: "Needs JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" }, inLanguage: "en-GB", image: `${site.url}${meta.image || "/og.jpg"}`, author: BY }) + trail([site.name, "/"], [a.name, `/${a.slug}/`]);
+  meta.know = facts({ "@type": "WebApplication", name: a.name, url: `${site.url}/${a.slug}/`, description: meta.description, applicationCategory: a.category, operatingSystem: "Any", browserRequirements: "Needs JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" }, inLanguage: "en-GB", image: `${site.url}${meta.image || "/og.jpg"}`, author: BY });
+  meta.steps = [[a.name, `/${a.slug}/`]];
   page(`/${a.slug}/`, meta, body.replace("{{feedback}}", () => rate(a)), a.asks);
   for (const f of readdirSync(`src/apps/${a.slug}`)) if (!SOURCE.includes(f)) cpSync(`src/apps/${a.slug}/${f}`, `${OUT}/${a.slug}/${f}`);
   for (const k of ["docs", "help", "dev"]) {
     const d = a[k];
     const inside = k === "help" ? qa(d.rest) + askMe(`Hi Russel, I have a question about ${a.name}.`) : `<div class="md">${html(d.rest)}</div>${github(d.file)}`;
     const path = `/${k}/${a.slug}`, app = { image: read(`src/apps/${a.slug}/index.html`, "utf8").match(/^image: (.+)$/m)?.[1], alt: read(`src/apps/${a.slug}/index.html`, "utf8").match(/^alt: (.+)$/m)?.[1] };
-    const know = trail([site.name, "/"], [a.name, `/${a.slug}/`], [d.title, path]) + (k === "help" ? faq(d.rest) : k === "docs" ? article(d, path) : "");
-    page(path, { title: `${d.title}, ${site.name}`, description: d.lead, know, ...app }, `<main>${opening(esc(d.title), esc(d.lead), tabs(a, k))}<div class="w page${k === "help" ? " qa" : ""}">${inside}</div></main>`, a.asks);
+    const know = k === "help" ? faq(d.rest) : k === "docs" ? article(d, path) : "", steps = [HUB[k], [a.name, path]];
+    page(path, { title: `${d.title}, ${site.name}`, description: d.lead, know, steps, ...app }, `<main>${opening(esc(d.title), esc(d.lead), tabs(a, k))}<div class="w page${k === "help" ? " qa" : ""}">${inside}</div></main>`, a.asks);
   }
 }
 
 // The site's own docs, then the three hubs. Hubs list the apps themselves, so a new app needs no edit here.
-const docs = site.docs.map((slug) => ({ slug, ...md(`docs/${slug}.md`) }));
+// Which ones, and under which heading, is in src/site.json. The rest of docs/ is for whoever runs the site, and stays on GitHub.
+const docs = Object.values(site.docs).flat().map((slug) => ({ slug, ...md(`docs/${slug}.md`) }));
 // docs/data.md has one row for each app, from "data" in its app.json.
 const held = `| App | What it keeps | What leaves your device |\n| --- | --- | --- |\n${apps.map((a) => `| ${a.name} | ${a.data.keeps} | ${a.data.sends} |`).join("\n")}`;
 for (const d of docs) d.rest = d.rest.replace("<!-- apps -->", () => held);
-for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead, know: trail([site.name, "/"], ["Docs", "/docs/"], [d.title, `/docs/${d.slug}`]) + article(d, `/docs/${d.slug}`) }, `<main>${opening(esc(d.title), esc(d.lead), '<p><a class="ct-link lk" href="/docs/">All docs</a></p>')}<div class="w page"><div class="md">${html(d.rest)}</div>${github(d.file)}</div></main>`);
+for (const d of docs) page(`/docs/${d.slug}`, { title: `${d.title}, ${site.name}`, description: d.lead, know: article(d, `/docs/${d.slug}`), steps: [HUB.docs, [d.title, `/docs/${d.slug}`]] }, `<main>${opening(esc(d.title), esc(d.lead))}<div class="w page"><div class="md">${html(d.rest)}</div>${github(d.file)}</div></main>`);
 const general = md("src/help.md");
-const hub = { find, apps: (k) => rows(apps.map((a) => [`/${k}/${a.slug}`, a.name, a[k].lead])), docs: rows(docs.map((d) => [`/docs/${d.slug}`, d.title, d.lead])), help: qa(general.rest), ask: askMe("Hi Russel, I have a question about something on russel.in.") };
+// One part of a hub: its heading on the left, what's in it on the right.
+const group = (name, inner) => `<section class="grp"><h2 class="ct-title">${esc(name)}</h2><div>${inner}</div></section>`;
+const hub = { find, apps: (k) => rows(apps.map((a) => [`/${k}/${a.slug}`, a.name, a[k].lead])), docs: Object.entries(site.docs).map(([name, list]) => group(name, rows(docs.filter((d) => list.includes(d.slug)).map((d) => [`/docs/${d.slug}`, d.title, d.lead])))).join(""),
+  // Help opens with each app's first questions, so most people are one tap from the answer.
+  questions: apps.map((a) => { const all = sections(a.help.rest); return group(a.name, `<ul class="rows qs">${all.slice(0, 4).map(([q]) => `<li><a href="/help/${a.slug}#${id(q)}"><b>${esc(q)}</b></a></li>`).join("")}</ul><p><a class="ct-link lk" href="/help/${a.slug}">All ${all.length} answers about ${esc(a.name)}</a></p>`); }).join(""), help: qa(general.rest), ask: askMe("Hi Russel, I have a question about something on russel.in.") };
 const shelf = `<ul class="shelf">${apps.map((a) => `<li><a href="/${a.slug}/"><div><h3 class="ct-heading">${esc(a.name)}</h3><p>${esc(a.line)}</p><span class="tap ct-link">Open it</span></div>${fill(read(`src/apps/${a.slug}/card.html`, "utf8").trim())}</a></li>`).join("")}</ul>`;
 for (const [file, path] of [["index", "/"], ["docs", "/docs/"], ["dev", "/dev"], ["help", "/help"], ["404", "/404"], ["console", "/console"]]) {
   const { meta, body } = parse(read(`src/pages/${file}.html`, "utf8"));
+  const own = Object.values(HUB).find(([, p]) => p === path);
+  if (own) meta.steps = [own];
   if (path === "/help") meta.know = faq(general.rest);
   if (path === "/") meta.know = facts({ "@type": "ItemList", name: "Apps", itemListElement: apps.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name, url: `${site.url}/${a.slug}/` })) });
-  page(path, meta, body.replace("{{shelf}}", () => shelf).replace("{{find}}", () => hub.find).replace(/\{\{apps (docs|help|dev)\}\}/, (_, k) => hub.apps(k)).replace("{{docs}}", () => hub.docs).replace("{{help}}", () => hub.help).replace("{{ask}}", () => hub.ask));
+  page(path, meta, body.replace("{{shelf}}", () => shelf).replace("{{find}}", () => hub.find).replace(/\{\{apps (docs|help|dev)\}\}/, (_, k) => hub.apps(k)).replace("{{docs}}", () => hub.docs).replace("{{questions}}", () => hub.questions).replace("{{help}}", () => hub.help).replace("{{ask}}", () => hub.ask));
 }
 
 // Every section of every page: the find box reads find.json, and Casper reads functions/lib/know.js.
 const all = [...apps.flatMap((a) => ["docs", "help", "dev"].map((k) => ({ app: a.name, kind: k, path: `/${k}/${a.slug}`, ...a[k] }))), { app: "", kind: "help", path: "/help", ...general }, ...docs.map((d) => ({ app: "", kind: "docs", path: `/docs/${d.slug}`, ...d }))];
 const parts = all.flatMap((d) => sections(d.rest).map(([title, text]) => ({ app: d.app, kind: d.kind, path: d.path, page: d.title, title, text: plain(text) })));
 put("find.json", JSON.stringify([...apps.map((a) => ({ t: a.name, p: "App", u: `/${a.slug}/`, x: a.line })), ...parts.map((p) => ({ t: p.title, p: p.page, u: `${p.path}#${id(p.title)}`, x: p.text }))]));
-const know = parts.filter((p) => p.kind !== "dev" && !/\/(changelog|decisions|operations|adding-an-app|sop)$/.test(p.path)).map(({ app, path, page, title, text }) => ({ app, url: `${path}#${id(title)}`, source: page, title, text: text.slice(0, 1200) }));
+const know = parts.filter((p) => p.kind !== "dev" && !/\/(changelog|decisions)$/.test(p.path)).map(({ app, path, page, title, text }) => ({ app, url: `${path}#${id(title)}`, source: page, title, text: text.slice(0, 1200) }));
 mkdirSync("functions/lib", { recursive: true });
 writeFileSync("functions/lib/know.js", `// Written by scripts/build.mjs from the docs and help pages. Don't edit it here.
 // NOTES, VOICE and TESTS are the first set. Once the console has been opened, the database has the current ones.

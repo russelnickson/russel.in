@@ -32,7 +32,7 @@ On a phone, tap "Share via WhatsApp", pick WhatsApp in the menu, then choose who
 
 ## Can I save or share my numbers as a link?
 
-Yes. Tap "Copy a link with my numbers". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn't replace the numbers saved on that device unless something is changed.
+Yes. Tap "Copy a link". The link opens Loan check with the same numbers and ticks. Anyone who has the link can see them, so share it with care. Opening it doesn't replace the numbers saved on that device unless something is changed.
 
 ## What happens to my rating?
 

@@ -45,3 +45,20 @@ test("an old address still works", async ({ page }) => {
   await page.goto("/docs/how-loan-check-works");
   await expect(page).toHaveURL(/\/docs\/loan$/);
 });
+
+test("every inner page shows the way back, and it matches what search engines read", async ({ page }) => {
+  for (const [path, want] of [["/docs/privacy", ["Home", "Docs", "Privacy"]], ["/help/loan", ["Home", "Help", "Loan check"]], ["/dev", ["Home", "Dev"]], ["/loan/", ["Home", "Loan check"]], ["/casper/", ["Home", "Casper"]]]) {
+    await page.goto(path);
+    await expect(page.locator(".crumbs li")).toHaveText(want);
+    const told = await page.locator('script[type="application/ld+json"]').evaluateAll((l) => l.map((s) => JSON.parse(s.textContent)).find((o) => o["@type"] === "BreadcrumbList").itemListElement.map((i) => i.name));
+    expect(told).toEqual(want);
+  }
+});
+
+test("pages for running the site stay out of it", async ({ page, request }) => {
+  for (const s of ["operations", "sop", "adding-an-app"]) expect((await request.get(`/docs/${s}`, { maxRedirects: 0 })).headers().location).toBe(`https://github.com/russelnickson/russel.in/blob/main/docs/${s}.md`);
+  for (const path of ["/", "/docs/", "/dev", "/help", "/docs/decisions", "/docs/data", "/docs/architecture", "/docs/casper", "/dev/casper"]) {
+    await page.goto(path);
+    expect(await page.locator("body").innerText()).not.toMatch(/console/i);
+  }
+});

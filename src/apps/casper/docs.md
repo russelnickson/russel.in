@@ -13,7 +13,7 @@ His nature is borrowed from an old idea: a ghost who would rather make friends t
 - Everything in the docs and help pages on this site, for every app.
 - Notes Russel has checked: how he looks at things, and facts from his reading, each with its source. [Read the first set](https://github.com/russelnickson/russel.in/blob/main/src/apps/casper/notes.json).
 
-For each question he gets the few that fit best, not the whole lot. His notes are added to and fixed in a private console, and only the ones marked as live reach you.
+For each question he gets the few that fit best, not the whole lot. Each note is checked by Russel before it reaches you.
 
 ## Where his answers come from
 

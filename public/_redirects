@@ -6,3 +6,6 @@
 /dev/twin /dev/casper 301
 /og.png /og.jpg 301
 /mail.png /mail.jpg 301
+/docs/sop https://github.com/russelnickson/russel.in/blob/main/docs/sop.md 302
+/docs/operations https://github.com/russelnickson/russel.in/blob/main/docs/operations.md 302
+/docs/adding-an-app https://github.com/russelnickson/russel.in/blob/main/docs/adding-an-app.md 302

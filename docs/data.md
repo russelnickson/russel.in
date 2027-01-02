@@ -24,7 +24,7 @@ Each app says this about itself in its `app.json`, and the checks refuse an app 
 | Technical details, such as your IP address | Cloudflare, which hosts the site | Set by [Cloudflare](https://www.cloudflare.com/privacypolicy/) | Cloudflare. Russel sees totals, not people |
 | The code and these docs | [GitHub](https://github.com/russelnickson/russel.in) | For good | Everyone |
 | Casper's notes, his tests and how he speaks | A Cloudflare database | Until they're changed | Russel. The notes marked live reach you through his answers |
-| The way in to the console: Russel's address, codes and sign-ins, all scrambled | A Cloudflare database | Codes for 10 minutes, a sign-in for 14 days | Nobody can read them back |
+| The way in to the console: Russel's address, codes and sign-ins, all scrambled | A Cloudflare database | Codes for 10 minutes, a sign-in for 14 days | Nobody can read them back | <!-- admin -->
 | Keys | Cloudflare's secret store | Until they're changed | Nobody can read them back |
 
 ## What can be counted
