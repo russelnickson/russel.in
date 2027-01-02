@@ -2,6 +2,8 @@ import { test, expect } from "./base.mjs";
 
 // The only tests that run the 3D studio, in its own project ("studio" in playwright.config.mjs). Everywhere else 3D is off,
 // and the home page shows its still picture, as it does in a browser that can't draw it.
+// One after the other: two rooms drawn at once by the processor of a CI machine are too slow for both.
+test.describe.configure({ mode: "default" });
 test("the studio comes alive, and pressing him opens his chat", async ({ page }) => {
   await page.goto("/");
   await page.waitForFunction(() => document.querySelector(".set").room, null, { timeout: 60000 });

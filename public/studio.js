@@ -12,7 +12,7 @@ ask?.addEventListener("submit", (e) => { e.preventDefault(); const q = ask.eleme
 let last; const track = (e) => { last = e; }; addEventListener("pointermove", track, { passive: true });
 
 async function live() {
-  const { room } = await import("./room/room.js?v=474d76d3891e"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
+  const { room } = await import("./room/room.js?v=f0466f92b007"), canvas = set.querySelector("canvas"), R = room(canvas, { small: narrow() });
   // Same pose, same sharpness, and he keeps still until the swap is over, so there is never a blurred or doubled Casper.
   await R.warm(); set.classList.add("live"); await new Promise((done) => setTimeout(done, 300));
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }, inside = ([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1, free = (e) => !e.target.closest?.("a,button,input,textarea,label,dialog,.cs-dock,.log");

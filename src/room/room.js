@@ -150,7 +150,8 @@ export function room(canvas, { still = false, small = false, centre = false } = 
   const loop = (now) => { raf = on ? requestAnimationFrame(loop) : 0; const dt = clamp((now - before) / 1000, 0, .05); before = now; age += dt; step(dt * sm(0, .35, age)); draw(); }; // he sets off gently from the pose in the still picture
   // Before the room is shown: draw a few frames out of sight and time them, so the sharpness is settled once and never changes in view.
   const px = new Uint8Array(4), timed = () => new Promise((done) => requestAnimationFrame(() => { const t = performance.now(), c = gl.getContext(); draw(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, px); done(performance.now() - t); }));
-  const warm = async () => { const ms = []; for (let i = 0; i < 7; i++) ms.push(await timed()); if (ms.slice(2).sort((a, b) => a - b)[2] > 20 && dpr > 1.25) { dpr = 1.25; size(true); } await timed(); };
+  // The first two carry the setting up, so they don't count. One very slow frame after that is answer enough.
+  const warm = async () => { await timed(); await timed(); const ms = []; while (ms.length < 5) { ms.push(await timed()); if (ms.at(-1) > 60) break; } if (ms.sort((a, b) => a - b)[ms.length >> 1] > 20 && dpr > 1.25) { dpr = 1.25; size(true); } };
   // He starts in the very pose the still picture has him in, so nothing jumps when the live room takes over.
   size(true); aim(...HOME); S.pos.copy(S.goal); S.tail.copy(S.pos); S.yaw = -S.pos.x * .22; pose(); draw();
   return { point, over, smile, size, aim, S, step, draw, warm, play(v) { if (still) return; on = v; if (on && !raf) { before = performance.now(); raf = requestAnimationFrame(loop); } }, greet() { S.dash = 0; }, leave() { S.want = null; S.by = -99; S.until = S.t + 1.5; } };
